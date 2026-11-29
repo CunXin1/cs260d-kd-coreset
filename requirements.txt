@@ -1,0 +1,6 @@
+# Tested with torch 2.11.0, transformers 5.24.1, datasets 5.2.0 (Python 3.12, Apple M3, macOS 14.6).
+# On macOS 14, torch >= 2.15 crashes on MPS matmul; use torch 2.11 there (or upgrade to macOS 15).
+torch>=2.3
+transformers>=4.45
+datasets>=2.20
+huggingface_hub
