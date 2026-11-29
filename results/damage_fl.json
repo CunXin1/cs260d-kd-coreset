@@ -1,0 +1,140 @@
+{
+  "config": {
+    "model": "facebook/opt-125m",
+    "device": "mps",
+    "keep": 0.5,
+    "pool": 2000,
+    "budget": 128,
+    "seq_len": 512,
+    "steps": 150,
+    "batch_size": 4,
+    "lr": 0.0001,
+    "wiki_segments": 40,
+    "methods": [
+      "damage_fl",
+      "damage_fl:s1",
+      "high_kl:s1"
+    ],
+    "out": "results/damage_fl.json"
+  },
+  "runs": {
+    "damage_fl": {
+      "n_selected": 128,
+      "grad_error": 1.4874,
+      "mean_kl_selected": 1.7212,
+      "max_weight": null,
+      "train_seed": 0,
+      "ppl_wikitext": 55.034,
+      "ppl_c4": 43.527,
+      "kd_loss_history": [
+        [
+          25,
+          0.8011784553527832
+        ],
+        [
+          50,
+          0.776814877986908
+        ],
+        [
+          75,
+          0.4390435814857483
+        ],
+        [
+          100,
+          0.4167438745498657
+        ],
+        [
+          125,
+          0.4398914575576782
+        ],
+        [
+          150,
+          0.25493770837783813
+        ]
+      ],
+      "minutes": 7.2
+    },
+    "damage_fl:s1": {
+      "n_selected": 128,
+      "grad_error": 1.4874,
+      "mean_kl_selected": 1.7212,
+      "max_weight": null,
+      "train_seed": 1,
+      "ppl_wikitext": 55.339,
+      "ppl_c4": 43.504,
+      "kd_loss_history": [
+        [
+          25,
+          1.6148170232772827
+        ],
+        [
+          50,
+          0.9504154920578003
+        ],
+        [
+          75,
+          0.44470906257629395
+        ],
+        [
+          100,
+          0.2891101837158203
+        ],
+        [
+          125,
+          0.39002278447151184
+        ],
+        [
+          150,
+          0.279410183429718
+        ]
+      ],
+      "minutes": 7.2
+    },
+    "high_kl:s1": {
+      "n_selected": 128,
+      "grad_error": 1.6157,
+      "mean_kl_selected": 1.9322,
+      "max_weight": null,
+      "train_seed": 1,
+      "ppl_wikitext": 54.326,
+      "ppl_c4": 43.761,
+      "kd_loss_history": [
+        [
+          25,
+          1.3737645149230957
+        ],
+        [
+          50,
+          0.6356818675994873
+        ],
+        [
+          75,
+          0.5243359208106995
+        ],
+        [
+          100,
+          0.4396880567073822
+        ],
+        [
+          125,
+          0.37997955083847046
+        ],
+        [
+          150,
+          0.453927606344223
+        ]
+      ],
+      "minutes": 7.3
+    }
+  },
+  "dense": {
+    "params_M": 125.24,
+    "ppl_wikitext": 27.569,
+    "ppl_c4": 26.712
+  },
+  "pruned_no_recovery": {
+    "params_M": 96.91,
+    "ppl_wikitext": 89.828,
+    "ppl_c4": 66.033
+  }
+}

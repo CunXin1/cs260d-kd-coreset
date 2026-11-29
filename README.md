@@ -14,7 +14,8 @@ See [proposal.md](proposal.md) for motivation, related work, preliminary results
 |---|---|---|
 | no recovery | 89.8 | 66.0 |
 | random (2 seeds) | 63.6 – 65.5 | 43.0 – 43.4 |
-| highest KL | **54.0** | 43.6 |
+| highest KL (2 seeds) | **54.0 – 54.3** | 43.6 – 43.8 |
+| damage-weighted coverage (2 seeds, [results/damage_fl.json](results/damage_fl.json)) | 55.0 – 55.3 | 43.5 |
 | CRAIG-KD, weighted | 67.4 | 48.4 |
 | CRAIG-KD, unweighted | 58.4 | 43.5 |
 | whole pool (reference) | 51.4 | 40.8 |
@@ -79,9 +80,10 @@ Selection methods in `run_prelim.py`:
 | `kmeans_emb` | point nearest each k-means centroid in teacher-embedding space | uniform |
 | `craig_kd` | facility location in KD-gradient space (**ours**) | cluster sizes |
 | `craig_kd_unweighted` | same subset as `craig_kd` (ablation) | uniform |
+| `damage_fl` | damage-weighted coverage: facility location with each pool point weighted by its KL | uniform |
 | `full_pool` | no selection: stream through the whole pool (reference, uses more data) | uniform |
 
-All methods use the same number of KD steps, so compute is equal and only the data differs.
+All methods use the same number of KD steps, so compute is equal and only the data differs. Append `:sN` to a method name to rerun it with training seed N, e.g. `--methods high_kl:s1 damage_fl:s1`.
 
 ## Team
 

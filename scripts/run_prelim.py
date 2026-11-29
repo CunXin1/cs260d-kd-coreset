@@ -27,6 +27,7 @@ from kdcore.features import kd_features  # noqa: E402
 from kdcore.prune import prune_mlp_channels  # noqa: E402
 
 ALL_METHODS = ["random_s0", "random_s1", "high_kl", "kmeans_emb", "craig_kd", "craig_kd_unweighted", "full_pool"]
+# also available: damage_fl; append ":sN" to any method to change its training seed (e.g. high_kl:s1)
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", default="facebook/opt-125m")
@@ -107,29 +108,40 @@ def choose(method):
     if method == "craig_kd_unweighted":
         idx, _ = select.facility_location(feats["grad"], B)
         return idx, None
+    if method == "damage_fl":  # damage-weighted coverage, unweighted training
+        idx, _ = select.facility_location(feats["grad"], B, point_weights=feats["kl"])
+        return idx, None
     if method == "full_pool":
         return torch.arange(len(pool)), None
     raise ValueError(method)
 
 
-for method in args.methods:
+for run_name in args.methods:
+    # "name:sN" reruns a method with training seed N (selection unchanged), e.g. high_kl:s1
+    method, _, train_seed = run_name.partition(":s")
     t0 = time.time()
     idx, weights = choose(method)
     info = {"n_selected": len(idx),
             "grad_error": round(select.gradient_error(feats["grad"], idx, weights), 4),
             "mean_kl_selected": round(float(feats["kl"][idx].mean()), 4),
             "max_weight": None if weights is None else int(weights.max())}
-    log(f"[{method}] {info}")
+    if train_seed:
+        seed = int(train_seed)
+    elif method.startswith("random_s"):
+        seed = int(method[len("random_s"):])
+    else:
+        seed = 0
+    info["train_seed"] = seed
+    log(f"[{run_name}] {info}")
     student = copy.deepcopy(pruned)
-    seed = int(method[len("random_s"):]) if method.startswith("random_s") else 0
     hist = distill(student, teacher, pool[idx], dev, weights=weights, steps=args.steps,
                    batch_size=args.batch_size, lr=args.lr, seed=seed, log=log)
     info.update(evaluate(student))
     info["kd_loss_history"] = hist
     info["minutes"] = round((time.time() - t0) / 60, 1)
-    results["runs"][method] = info
+    results["runs"][run_name] = info
     save()
-    log(f"[{method}] wikitext {info['ppl_wikitext']}  c4 {info['ppl_c4']}  ({info['minutes']} min)")
+    log(f"[{run_name}] wikitext {info['ppl_wikitext']}  c4 {info['ppl_c4']}  ({info['minutes']} min)")
     del student
     if dev.type == "mps":
         torch.mps.empty_cache()

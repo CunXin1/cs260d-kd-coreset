@@ -35,16 +35,21 @@ def kmeans_nearest(X, budget, seed=0, iters=25):
     return torch.tensor(chosen), None
 
 
-def facility_location(X, budget):
-    """CRAIG: greedily maximize F(S) = sum_i max_{j in S} (d_max - ||x_i - x_j||).
-    Weights = number of pool points whose closest selected point is j (cluster sizes)."""
+def facility_location(X, budget, point_weights=None):
+    """CRAIG: greedily maximize F(S) = sum_i a_i * max_{j in S} (d_max - ||x_i - x_j||).
+
+    a_i = 1 gives plain CRAIG. Setting a_i to the teacher-student KL of point i ("damage-weighted
+    coverage") makes the subset cover where the pruned model is broken rather than the data
+    distribution; F stays monotone submodular for any a_i >= 0, so greedy keeps its (1 - 1/e) bound.
+    Returned weights = number of pool points whose closest selected point is j (cluster sizes)."""
     X = X.double()
     D = torch.cdist(X, X)
     S = D.max() - D
+    a = torch.ones(len(X), dtype=S.dtype) if point_weights is None else point_weights.double().clamp(min=0)
     cur = torch.zeros(len(X), dtype=S.dtype)
     chosen = []
     for _ in range(budget):
-        gains = (S - cur[:, None]).clamp(min=0).sum(0)
+        gains = (a[:, None] * (S - cur[:, None]).clamp(min=0)).sum(0)
         if chosen:
             gains[chosen] = -1
         j = int(gains.argmax())
