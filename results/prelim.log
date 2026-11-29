@@ -1,0 +1,62 @@
+loading data ...
+pool (2000, 512), calib (16, 512), c4 held-out (20, 2048), wikitext (40, 2048)
+dense: {'params_M': 125.24, 'ppl_wikitext': 27.569, 'ppl_c4': 26.712}
+pruned, no recovery: {'params_M': 96.91, 'ppl_wikitext': 89.828, 'ppl_c4': 66.033}
+features computed in 620s
+[random_s0] {'n_selected': 128, 'grad_error': 0.165, 'mean_kl_selected': 1.0074, 'max_weight': None}
+    step   25  kd loss 0.9306  2.98s/step
+    step   50  kd loss 0.4515  3.38s/step
+    step   75  kd loss 0.2797  3.09s/step
+    step  100  kd loss 0.2384  2.88s/step
+    step  125  kd loss 0.3083  2.78s/step
+    step  150  kd loss 0.3174  2.71s/step
+[random_s0] wikitext 65.536  c4 42.985  (7.9 min)
+[random_s1] {'n_selected': 128, 'grad_error': 0.1563, 'mean_kl_selected': 1.0795, 'max_weight': None}
+    step   25  kd loss 0.6853  2.36s/step
+    step   50  kd loss 0.3848  2.39s/step
+    step   75  kd loss 0.3083  2.40s/step
+    step  100  kd loss 0.2559  2.40s/step
+    step  125  kd loss 0.1839  2.40s/step
+    step  150  kd loss 0.2177  2.40s/step
+[random_s1] wikitext 63.597  c4 43.379  (7.1 min)
+[high_kl] {'n_selected': 128, 'grad_error': 1.6157, 'mean_kl_selected': 1.9322, 'max_weight': None}
+    step   25  kd loss 1.3673  2.34s/step
+    step   50  kd loss 0.6459  2.41s/step
+    step   75  kd loss 0.6596  2.43s/step
+    step  100  kd loss 0.3081  2.46s/step
+    step  125  kd loss 0.3296  2.45s/step
+    step  150  kd loss 0.3275  2.45s/step
+[high_kl] wikitext 54.007  c4 43.622  (7.2 min)
+[kmeans_emb] {'n_selected': 128, 'grad_error': 0.1833, 'mean_kl_selected': 1.0145, 'max_weight': None}
+    step   25  kd loss 0.8905  2.37s/step
+    step   50  kd loss 0.5174  2.43s/step
+    step   75  kd loss 0.3236  2.46s/step
+    step  100  kd loss 0.2487  2.47s/step
+    step  125  kd loss 0.2546  2.47s/step
+    step  150  kd loss 0.4262  2.48s/step
+[kmeans_emb] wikitext 65.263  c4 43.372  (7.3 min)
+[craig_kd] {'n_selected': 128, 'grad_error': 0.2394, 'mean_kl_selected': 1.3615, 'max_weight': 186}
+    step   25  kd loss 1.7281  2.57s/step
+    step   50  kd loss 0.3731  2.58s/step
+    step   75  kd loss 0.4358  2.64s/step
+    step  100  kd loss 0.2112  2.52s/step
+    step  125  kd loss 0.0619  2.46s/step
+    step  150  kd loss 0.1764  2.42s/step
+[craig_kd] wikitext 67.369  c4 48.39  (7.1 min)
+[craig_kd_unweighted] {'n_selected': 128, 'grad_error': 0.8303, 'mean_kl_selected': 1.3615, 'max_weight': None}
+    step   25  kd loss 0.6218  2.08s/step
+    step   50  kd loss 0.6212  2.17s/step
+    step   75  kd loss 0.3795  2.18s/step
+    step  100  kd loss 0.5665  2.18s/step
+    step  125  kd loss 0.2818  2.19s/step
+    step  150  kd loss 0.2968  2.19s/step
+[craig_kd_unweighted] wikitext 58.424  c4 43.542  (6.5 min)
+[full_pool] {'n_selected': 2000, 'grad_error': 0.0, 'mean_kl_selected': 1.024, 'max_weight': None}
+    step   25  kd loss 0.5403  2.09s/step
+    step   50  kd loss 0.4980  2.15s/step
+    step   75  kd loss 0.5608  2.18s/step
+    step  100  kd loss 0.3929  2.43s/step
+    step  125  kd loss 0.7410  2.54s/step
+    step  150  kd loss 0.4315  2.51s/step
+[full_pool] wikitext 51.361  c4 40.83  (7.4 min)
+done

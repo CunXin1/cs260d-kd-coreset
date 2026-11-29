@@ -6,7 +6,18 @@ We structurally prune a small language model, which really makes it smaller and 
 
 We adapt CRAIG (gradient coresets, Lecture 8) to the KD loss. The per-token gradient of `KL(p_teacher || p_student)` with respect to the student's logits is `p_s − p_t`, the analogue of CRAIG's `p − y`. We pick a weighted subset of the data whose gradients represent the whole pool, using facility location and greedy selection.
 
-See [proposal.md](proposal.md) for motivation, related work, preliminary results and the plan.
+See [proposal.md](proposal.md) for motivation, related work, preliminary results and the plan. [summary_onepage.md](summary_onepage.md) is the one-page version for the Nov 30 Bruinlearn submission.
+
+**Preliminary results** ([results/prelim.json](results/prelim.json)). OPT-125M with 50% of MLP channels removed; 128 of 2,000 C4 chunks; 150 KD steps.
+
+| Recovery data | WikiText-2 ppl | C4 ppl |
+|---|---|---|
+| no recovery | 89.8 | 66.0 |
+| random (2 seeds) | 63.6 – 65.5 | 43.0 – 43.4 |
+| highest KL | **54.0** | 43.6 |
+| CRAIG-KD, weighted | 67.4 | 48.4 |
+| CRAIG-KD, unweighted | 58.4 | 43.5 |
+| whole pool (reference) | 51.4 | 40.8 |
 
 ## Layout
 
