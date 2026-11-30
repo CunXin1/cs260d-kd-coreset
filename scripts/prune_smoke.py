@@ -19,7 +19,7 @@ from kdcore.evaluate import perplexity  # noqa: E402
 from kdcore.pruning import bos_first, latency, load_calibration, load_model, prune, summary  # noqa: E402
 
 p = argparse.ArgumentParser()
-p.add_argument("--models", nargs="+", default=["Qwen/Qwen3-0.6B"], help="any of kdcore.models.PRUNED_MODELS")
+p.add_argument("--models", nargs="+", default=["Qwen/Qwen3-1.7B"], help="any of kdcore.models.PRUNED_MODELS")
 p.add_argument("--methods", nargs="+", default=["dense", "width", "depth", "2:4"])
 p.add_argument("--target", type=float, default=0.25, help="fraction of block params removed (width / depth)")
 p.add_argument("--n_calib", type=int, default=32)

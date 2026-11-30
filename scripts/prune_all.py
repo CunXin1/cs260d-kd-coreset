@@ -1,7 +1,7 @@
 """Prune every model in PRUNED_MODELS with every method and level, and save the recipes.
 
-    python scripts/prune_all.py                          # 8 models x (width, depth at 4 levels + 2:4) = 72 recipes
-    python scripts/prune_all.py --models Qwen/Qwen3-0.6B --methods width --targets 0.25
+    python scripts/prune_all.py                          # 6 models x GRID (width / depth at 3 levels + 2:4) = 42 recipes
+    python scripts/prune_all.py --models Qwen/Qwen3-1.7B --methods width
 
 For each configuration: checkpoints/pruned/<model>/<tag>.pt (full recipe, local) and results/pruning/<model>/<tag>.json
 (recipe without 2:4 masks, size, WikiText-2 perplexity, latency). Existing recipes are skipped, so the run resumes.
@@ -22,12 +22,11 @@ from kdcore.evaluate import perplexity  # noqa: E402
 from kdcore.models import PRUNED_MODELS  # noqa: E402
 from kdcore.pruning import bos_first, latency, live_layers, load_calibration, load_model, prune, summary  # noqa: E402
 from kdcore.pruning.arch import mlp_projections  # noqa: E402
-from kdcore.pruning.recipe import recipe_path, tag, to_json  # noqa: E402
+from kdcore.pruning.recipe import GRID, recipe_path, tag, to_json  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--models", nargs="+", default=PRUNED_MODELS)
-p.add_argument("--methods", nargs="+", default=["width", "depth", "2:4"])
-p.add_argument("--targets", nargs="+", type=float, default=[0.15, 0.25, 0.35, 0.45])
+p.add_argument("--methods", nargs="+", default=["width", "depth", "2:4"], help="subset of the methods in GRID")
 p.add_argument("--calib", default="c4")
 p.add_argument("--n_calib", type=int, default=64)
 p.add_argument("--wiki_segments", type=int, default=8)
@@ -47,7 +46,7 @@ def write(name, t, row):
     out.write_text(json.dumps(row, indent=1), encoding="utf-8")
 
 
-configs = [(m, t) for m in args.methods for t in ([None] if m == "2:4" else args.targets)]
+configs = [(m, t) for m, t in GRID if m in args.methods]
 for name in args.models:
     todo = [(m, t) for m, t in configs if not recipe_path(name, m, t, args.calib).exists()]
     dense_json = Path(args.out_dir) / name.replace("/", "__") / "dense.json"

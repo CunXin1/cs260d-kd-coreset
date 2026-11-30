@@ -10,36 +10,36 @@ See [proposal.md](proposal.md) for the full design, related work and plan, and [
 
 ## Approach
 
-- **Models.** Four open families, 0.6B to 8B, all with gated MLPs. For the multimodal Gemma 4 and Ministral 3 checkpoints, the text study prunes only the language model.
+- **Models.** Three open families, a small and a large model each, 1.7B to 8B, all with gated MLPs. For the multimodal Gemma 4 and Ministral 3 checkpoints, the text study prunes only the language model.
 
   | Family | Checkpoints |
   |---|---|
-  | Qwen3 | 0.6B, 8B (non-thinking mode) |
-  | Llama-3 | 3.2-3B, 3.1-8B (Instruct) |
+  | Qwen3 | 1.7B, 8B (non-thinking mode) |
   | Gemma 4 | E2B, E4B (it) |
-  | Ministral 3 | 3B, 8B (Instruct-2512-BF16) |
+  | Ministral 3 | 3B, 8B (Instruct-2512-BF16); themselves pruned and distilled from Mistral Small 3.1 |
 
-  NVIDIA's Llama-3.1-Minitron-4B (Width / Depth) and their parent Llama-3.1-8B serve as an industrial pruned-and-distilled reference. They are only evaluated, never pruned or trained.
+  Two industrial prune-and-distill references, each with its parent, are only evaluated, never pruned or trained: NVIDIA's Llama-3.1-Minitron-4B (Width / Depth) with Llama-3.1-8B, and Mistral Small 3.1 (24B, evaluated in 4-bit on the 4090), the parent of Ministral 3. Qwen3-0.6B, Llama-3.2-3B and Llama-3.1-8B-Instruct were dropped; their results stay in `results/`.
 - **Pruning.** Three methods, all used in practice and all giving real speed-ups.
-  - **Depth:** remove whole layers by Block Influence.
-  - **Width:** remove MLP channels by Wanda-sp score.
+  - **Depth:** remove whole layers greedily, one at a time, by the smallest increase in calibration loss.
+  - **Width:** remove MLP channels by Wanda-sp score, with FLAP bias compensation.
   - **2:4 semi-structured:** Wanda score, run on sparse tensor cores.
 
-  Methods are compared at matched removal of decoder-block parameters: 15 / 25 / 35 / 45% for depth and width, and the fixed 50% for 2:4.
-- **Damage map.** For every capability, measure the retained fraction against the dense model, with multiple-choice scores taken above chance. Also record latency and memory.
+  Methods are compared at matched removal of decoder-block parameters: 20 / 30 / 40% for width, 10 / 20 / 30% for depth, and the fixed 50% for 2:4 (7 settings per model, `GRID` in `kdcore/pruning/recipe.py`).
+- **Damage map.** For every capability, measure the retained fraction against the dense model on a fixed 680-question suite (`data/eval_suite.jsonl`), shown as 10-axis radar charts. Also record WikiText-2 perplexity, latency and memory.
 
-  | Capability | Benchmark (lm-eval task) |
-  |---|---|
-  | Knowledge | MMLU (`mmlu`) |
-  | Commonsense / reasoning | ARC-Challenge (`arc_challenge`), HellaSwag (`hellaswag`) |
-  | Math | GSM8K (`gsm8k`) |
-  | Code | MBPP (`mbpp`), HumanEval (`humaneval`) |
-  | Instruction following | IFEval (`ifeval`) |
-  | Language modeling | WikiText-2 (`wikitext`), held-out C4 (`kdcore/evaluate.py`) |
+  | Capability | Questions | Source |
+  |---|---|---|
+  | Knowledge | 120 | MMLU |
+  | Reasoning | 100 | ARC-Easy, ARC-Challenge |
+  | Language | 100 | HellaSwag, Winogrande |
+  | Math | 100 | GSM8K |
+  | Calculation | 100 | arithmetic, up to 4×3-digit multiplication |
+  | Code | 100 | HumanEval, MBPP (executed against unit tests) |
+  | Instruction following | 60 | IFEval |
 
 - **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned student is then trained with bf16 LoRA on these answers (cross-entropy, optionally plus KL to the stored top-20). Teacher and student never share the GPU, so every model fits on one RTX 4090.
 - **Damage-aware data allocation.** Under a fixed budget of N prompts: uniform, damage-proportional, highest-damage, and damage-weighted coverage, F(S) = Σ_i d_i · max_{j∈S} s_ij.
-- **Recovery laws.** Recovered fraction (score_rec − score_pruned) / (score_dense − score_pruned) as a function of family × size × pruning method and level × budget (1k / 4k / 16k) × allocation rule.
+- **Recovery laws.** Recovered fraction (score_rec − score_pruned) / (score_dense − score_pruned). The damage map picks two candidates per model (accuracy-first and speed-first); each is recovered at budgets of 1k / 4k / 16k prompts, and the allocation rules are compared on two models.
 - **Vision extension** (Yidian Chen). What pruning does to vision in Gemma 4 / Ministral 3 (POPE, TextVQA, ChartQA, DocVQA, MMBench, MMMU via lmms-eval): language model vs. vision encoder vs. visual-token pruning, and whether text-only recovery brings vision back.
 
 ## Pilot (done)
@@ -62,10 +62,11 @@ Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the dat
 
 - [x] Pilot on OPT-125M
 - [x] v2 proposal and summary
-- [x] Environment (Windows 11, RTX 4090, CUDA) and model downloads for the 8 v2 checkpoints and 3 references
-- [x] Pruning for the gated-MLP models (`kdcore/pruning/`: depth, width, 2:4), smoke-tested
-- [x] Evaluation suite: 680 fixed questions, 7 categories, easy / medium / hard (`data/eval_suite.jsonl`)
-- [ ] Damage map (dense baselines running; four small models first, then the 8B-class models and the references)
+- [x] Environment (Windows 11, RTX 4090, CUDA) and model downloads for the 6 pruned models and 4 references
+- [x] Pruning for the gated-MLP models (`kdcore/pruning/`: greedy loss-based depth, width with bias compensation, 2:4)
+- [x] Evaluation suite: 680 fixed questions, 7 categories, easy / medium / hard (`data/eval_suite.jsonl`); dense baselines
+- [x] Recovery prompt pool: 55k train-split prompts in the same 7 capabilities (`data/recovery_pool.jsonl`)
+- [ ] Damage map: 6 models x 7 settings (running), then Mistral Small 3.1
 - [ ] Offline teacher answers + top-20 probabilities; bf16 LoRA recovery grid
 - [ ] Vision extension
 - [ ] Recovery curves and final report (Dec 11)
@@ -74,15 +75,18 @@ Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the dat
 
 ```
 kdcore/
-  models.py      PRUNED_MODELS (8) and REFERENCE_MODELS (3, evaluation only)
-  pruning/       v2 pruning for Qwen3 / Llama-3 / Gemma 4 / Ministral 3; prune(model, method, calib, target=...)
-  eval/          suite.py (build/load the 680-question suite), runner.py (scoring), codeexec.py (run code tests)
+  models.py      PRUNED_MODELS (6) and REFERENCE_MODELS (4, evaluation only)
+  pruning/       v2 pruning for Qwen3 / Gemma 4 / Ministral 3; prune(model, method, calib, target=...)
+  eval/          suite.py (build/load the 680-question suite), runner.py (scoring), codeexec.py (run code tests),
+                 fewshot.py (worked examples for base models)
+  recovery/      pool.py (recovery prompt pool from train splits)
     arch.py        load models; locate the language model, decoder layers and MLP projections
     calibration.py calibration data (C4, GSM8K, MBPP, WikiText) for pruning scores
-    width.py       remove MLP channels (Wanda-sp score), physically shrinking the model
-    depth.py       remove whole decoder layers (Block Influence)
-    semistructured.py  2:4 sparsity (Wanda score)
+    width.py       remove MLP channels (Wanda-sp score, FLAP bias compensation), physically shrinking the model
+    depth.py       remove whole decoder layers (greedy calibration loss; Block Influence as an option)
+    semistructured.py  N:M sparsity, used as 2:4 (Wanda score)
     stats.py       parameter counts and latency
+    recipe.py      save / re-apply pruning decisions; GRID of pruning settings
   data.py        C4 pool / calibration / held-out splits, WikiText-2
   evaluate.py    perplexity
   select.py      random, top-k, k-means, facility location (+ weights), gradient error
@@ -91,13 +95,19 @@ kdcore/
   prune.py       pilot: OPT-only MLP-channel pruning
   sparsegpt.py   pilot: one-shot SparseGPT and magnitude pruning
 scripts/
-  download_models.py     download the 8 pruned + 3 reference models (~125GB)
+  download_models.py     download the pruned and reference models
   prune_smoke.py         dense vs. width / depth / 2:4 on each model
+  prune_all.py           prune every model at every GRID setting, save recipes -> results/pruning/
   build_eval_suite.py    rebuild data/eval_suite.jsonl (seeded, deterministic)
+  relabel_difficulty.py  language difficulty by how many dense models answer each item
   run_eval.py            evaluate a dense or pruned model -> results/eval/<model>/<config>.json
+  run_damage_map.py      evaluate every saved recipe
+  plot_damage_map.py     10-axis radars and score tables -> results/damage_map/
+  build_recovery_pool.py rebuild data/recovery_pool.jsonl
   run_prelim.py          pilot experiment: prune -> select -> distill -> evaluate
   oneshot_calibration.py pilot: one-shot unstructured pruning baselines
-results/                 pilot results (prelim.json, damage_fl.json, logs)
+results/                 pilot results (prelim.json, damage_fl.json, logs); eval/, pruning/ (pruning_v1/: first
+                         pruning version, Block Influence depth and no width compensation), damage_map/
 ```
 
 ## Setup
@@ -109,27 +119,32 @@ python -m venv .venv
 .venv/Scripts/activate            # Linux / macOS: source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cu132
 pip install -r requirements.txt
-huggingface-cli login             # the Llama repos are gated
+huggingface-cli login             # the Llama reference repos are gated
 ```
 
 Windows notes:
 - Open text files with `encoding="utf-8"`; the default codec is GBK.
 - Triton and vLLM do not run natively; the "triton not found" warning is harmless. Use HF `generate`, or WSL for vLLM.
-- lm-eval's code-execution metric (HumanEval / MBPP) does not support Windows; run those two tasks in WSL.
+- lm-eval's code-execution metric does not support Windows, so the suite runs code tests in its own subprocess runner.
 
 ## Run
 
 ```bash
 # Download all v2 models into the HF cache, or name specific repos
 python scripts/download_models.py
-python scripts/download_models.py Qwen/Qwen3-0.6B
+python scripts/download_models.py Qwen/Qwen3-1.7B
 
 # Pruning smoke test on one model
-python scripts/prune_smoke.py --models Qwen/Qwen3-0.6B --out results/prune_smoke.json
+python scripts/prune_smoke.py --models Qwen/Qwen3-1.7B --out results/prune_smoke.json
 
-# Evaluation suite (680 questions; ~5 min for Qwen3-0.6B on a 4090)
-python scripts/run_eval.py --model Qwen/Qwen3-0.6B
-python scripts/run_eval.py --model Qwen/Qwen3-8B --method width --target 0.25
+# Evaluation suite (680 questions; ~6 min for Qwen3-1.7B on a 4090)
+python scripts/run_eval.py --model Qwen/Qwen3-1.7B
+python scripts/run_eval.py --model Qwen/Qwen3-8B --method width --target 0.2
+
+# Damage map: prune everything, evaluate every recipe, plot
+python scripts/prune_all.py
+python scripts/run_damage_map.py
+python scripts/plot_damage_map.py
 
 # Pilot: smoke test (~1 min on a 4090), and the full run
 python scripts/run_prelim.py --pool 40 --budget 8 --steps 4 --wiki_segments 2 --out /tmp/tiny.json
@@ -140,7 +155,6 @@ python scripts/run_prelim.py --out results/prelim.json
 
 | Member | Responsibility |
 |---|---|
-| _TBD_ | pruning pipeline and damage map |
-| _TBD_ | offline teacher and LoRA recovery |
-| _TBD_ | data allocation and selection |
+| Ruibo Sun | |
+| Jingyu Huang | |
 | Yidian Chen | vision extension (§2.6) |

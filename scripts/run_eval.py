@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.eval.runner import evaluate_suite, summarize  # noqa: E402
 from kdcore.eval.suite import load_suite  # noqa: E402
 from kdcore.pruning import load_calibration, load_model, prune, summary  # noqa: E402
+from kdcore.models import QUANTIZED_4BIT  # noqa: E402
 from kdcore.pruning.recipe import apply_recipe, recipe_path, tag  # noqa: E402
 import torch  # noqa: E402
 
@@ -30,7 +31,8 @@ p.add_argument("--out_dir", default="results/eval")
 args = p.parse_args()
 
 t0 = time.time()
-model, tok = load_model(args.model)
+load_4bit = args.model in QUANTIZED_4BIT
+model, tok = load_model(args.model, load_4bit=load_4bit)
 info = {}
 if args.method != "dense":
     path = recipe_path(args.model, args.method, args.target, args.calib)
@@ -50,6 +52,7 @@ summ = summarize(items, results)
 out = Path(args.out_dir) / args.model.replace("/", "__") / f"{tag(args.method, args.target, args.calib)}.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({"model": args.model, "method": args.method, "target": args.target, "calib": args.calib,
+                           "weights": "nf4" if load_4bit else "bf16",
                            "pruning": info, "size": summary(model), "minutes": round((time.time() - t0) / 60, 1),
                            "summary": summ, "items": results}, indent=1, ensure_ascii=False), encoding="utf-8")
 print(f"done in {(time.time() - t0) / 60:.1f} min -> {out}")

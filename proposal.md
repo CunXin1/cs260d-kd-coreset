@@ -8,39 +8,40 @@ Structured pruning removes whole channels, heads or layers. Unlike unstructured 
 1. **What exactly breaks?** Is the damage uniform, or do some capabilities (math, code, factual knowledge, instruction following) collapse long before others? Does the pattern depend on model size, and on the model family?
 2. **What brings it back, and how much does it take?** How does recovery depend on model size, pruning ratio, amount of recovery data, and *which* data is used?
 
-We answer both questions systematically across four open model families, from 0.6B to 8B parameters. We then turn the answers into practical rules: how far a model of a given size can be pruned, how much recovery data it needs, and how to allocate that data across capabilities.
+We answer both questions systematically across three open model families, from 1.7B to 8B parameters. We then turn the answers into practical rules: how far a model of a given size can be pruned, how much recovery data it needs, and how to allocate that data across capabilities.
 
 ## 2. Approach
 
 ### 2.1 Models
-Four families with different architectures and training recipes, all instruction-tuned and capped at 8B parameters:
+Three families with different architectures and training recipes, a small and a large model each, all instruction-tuned and capped at 8B parameters:
 
-| Family | Models | Notes |
-|---|---|---|
-| Qwen3 | 0.6B, 8B | Text-only, SwiGLU MLP, GQA. Used in non-thinking mode. Apache-2.0 |
-| Llama-3 | Llama-3.2-3B, Llama-3.1-8B (Instruct) | Text-only, SwiGLU MLP, GQA. Gated on HuggingFace (license approval) |
-| Gemma 4 | E2B, E4B (it) | GeGLU MLP; multimodal checkpoints (5.1B / 8.0B stored parameters, about 2B / 4B "effective"). Apache-2.0 |
-| Ministral 3 (Mistral AI) | 3B, 8B (Instruct-2512, BF16 release) | Multimodal checkpoints (3.9B / 8.9B including the vision encoder). Apache-2.0 |
+| Family | Models | How the vendor built them | Notes |
+|---|---|---|---|
+| Qwen3 | 1.7B, 8B | Trained independently; the small models learn from larger Qwen3 models by strong-to-weak distillation (Qwen3 technical report) | Text-only, SwiGLU MLP, GQA. Used in non-thinking mode. Apache-2.0 |
+| Gemma 4 | E2B, E4B (it) | Not stated in the Gemma 4 technical report. Per-layer embeddings as in Gemma 3n; KV cache shared by 20 of 35 (E2B) and 18 of 42 (E4B) layers | GeGLU MLP; multimodal checkpoints (5.1B / 8.0B stored parameters, about 2B / 4B "effective"). Apache-2.0 |
+| Ministral 3 (Mistral AI) | 3B, 8B (Instruct-2512, BF16 release) | Pruned (layers and MLP width) and distilled from Mistral Small 3.1, 24B → 14B → 8B → 3B ("cascade distillation", Ministral 3 paper) | Multimodal checkpoints (3.9B / 8.9B including the vision encoder). Apache-2.0 |
 
-- **One pruning implementation.** All four families use gated MLPs (gate / up / down projections), so a single implementation covers them.
+- **Why these six.** Qwen3-0.6B collapsed to chance-level scores after removing only 15% of its block parameters (§4), so it says little about recovery; Qwen3-1.7B replaces it. Llama-3.2-3B / 3.1-8B were dropped to keep the grid affordable. Ministral 3 adds a contrast: its models have already been pruned once by their vendor, so we can ask whether a pruned-and-distilled model is more fragile when pruned again.
+- **One pruning implementation.** All three families use gated MLPs (gate / up / down projections), so a single implementation covers them.
 - **Multimodal checkpoints.** For Gemma 4 and Ministral 3 the main study prunes and evaluates only the language model and leaves the vision and audio encoders untouched. Section 2.6 studies what pruning does to vision.
-- **What the four families buy us.** They tell us whether a damage pattern is a property of scale or of a particular training recipe.
+- **What the three families buy us.** They tell us whether a damage pattern is a property of scale or of a particular training recipe.
 - **Size axis for Gemma 4.** Its "effective" size differs from its stored size, so we report both and use effective size on the scaling axis.
-- **Reference points (evaluation only).** NVIDIA's Llama-3.1-Minitron-4B Width and Depth, pruned from Llama-3.1-8B and distilled at scale, and their parent Llama-3.1-8B base model. We run the damage-map benchmarks on them but do not prune or train them. They show how far industrial-scale recovery gets.
-  - Minitron starts from the base model, while we prune Llama-3.1-8B-Instruct.
-  - So we compare retained fractions, each relative to its own dense parent, not absolute scores.
+- **Reference points (evaluation only).** Two industrial prune-and-distill results, each with its parent. We run the damage-map benchmarks on them but do not prune or train them. They show how far industrial-scale recovery gets.
+  - NVIDIA's Llama-3.1-Minitron-4B Width and Depth, pruned from the Llama-3.1-8B base model and distilled at scale. As base models they are evaluated with few-shot prompts.
+  - Mistral Small 3.1 (24B), the parent of Ministral 3 3B / 8B. In bf16 it needs 48GB, so on the RTX 4090 we evaluate it in 4-bit (NF4) as a provisional baseline, and in bf16 on the school cluster.
+  - We compare retained fractions, each relative to its own dense parent, not absolute scores.
 
 ### 2.2 Damage map
 - **Pruning methods.** Three methods, from coarse to fine (`kdcore/pruning/`). All are used in practice and all give real speed-ups.
-  - **Depth.** Remove whole decoder layers, chosen by Block Influence, 1 − cos(x_in, x_out) (ShortGPT; NVIDIA's Minitron-Depth).
-  - **Width.** Remove MLP channels in every layer, scored ‖W_down[:, c]‖ · ‖h_c‖ (Wanda-sp; Minitron-Width, FLAP).
+  - **Depth.** Remove whole decoder layers greedily, one at a time: try skipping each remaining layer and remove the one whose absence raises the calibration loss least (the PPL criterion of Shortened LLaMA). One-shot Block Influence, 1 − cos(x_in, x_out) (ShortGPT; Minitron-Depth), ignores how removed layers interact: on Qwen3-1.7B at 20% removal it gives WikiText-2 perplexity 107 against 24 for the greedy criterion, and on Gemma 4 it removes the layers that reuse earlier layers' K/V and the model collapses.
+  - **Width.** Remove MLP channels in every layer, scored ‖W_down[:, c]‖ · ‖h_c‖ (Wanda-sp; Minitron-Width, FLAP). The removed channels' mean contribution is folded into a down-projection bias (FLAP's bias compensation); on Qwen3-1.7B at 20% removal this lowers perplexity from 25.8 to 23.6.
   - **2:4 semi-structured.** Zero 2 of every 4 consecutive weights, chosen by the Wanda score |W| · ‖X‖. These run on the sparse tensor cores of Ampere-and-newer GPUs, including the RTX 4090.
-- **Pruning levels.** Methods are compared at matched removal of decoder-block parameters, not at matched ratios.
-  - Width and depth remove 15 / 25 / 35 / 45% of block parameters.
-  - 2:4 has a fixed level of 50%.
+- **Pruning levels.** Methods are compared at matched removal of decoder-block parameters, not at matched ratios. Pruning takes minutes per setting, so the grid is set by evaluation and recovery cost: 7 settings per model.
+  - Width removes 20 / 30 / 40% of block parameters (it degrades slowly), depth 10 / 20 / 30% (it collapses early). They meet at 20% and 30%.
+  - 2:4 has a fixed level of 50%. Other N:M patterns (e.g. 3:4, 25%) have no hardware support, so they would not run faster or use less memory.
 - **Not included.** Attention heads are not pruned: in GQA models, attention holds a small share of the parameters.
 - **Calibration data.** Pruning scores use 64 C4 chunks. An ablation swaps in math (GSM8K) or code (MBPP) text, to test whether the calibration data decides which capabilities survive.
-- **Capabilities.** Knowledge (MMLU), commonsense (ARC-C, HellaSwag), math (GSM8K), code (MBPP/HumanEval), instruction following (IFEval), plus WikiText-2/C4 perplexity, all through lm-eval.
+- **Capabilities.** A fixed 680-question suite in 7 capabilities, each with easy / medium / hard items: knowledge (MMLU), reasoning (ARC-Easy / Challenge), language (HellaSwag, Winogrande), math (GSM8K), calculation (arithmetic, up to 4×3-digit multiplication), code (HumanEval, MBPP, executed against unit tests), instruction following (IFEval). Plus WikiText-2 perplexity. Multiple choice is scored by log-likelihood; the rest by greedy generation with the model's chat template. We report it as a 10-axis radar chart per model.
 - **Damage metric.** Retained fraction per capability, score(pruned) / score(dense), plotted against model size, pruning method and level, and family.
   - We do not use perplexity as a damage measure for Gemma 4. The instruction-tuned checkpoints score about 220 on WikiText-2 even when dense, and pruning can lower that number.
   - For every configuration we also record prefill latency, decode throughput and peak memory.
@@ -64,7 +65,11 @@ Given a fixed recovery budget of N prompts, how should they be split across capa
 - **Damage-weighted coverage:** facility location over prompt embeddings, with each prompt weighted by its damage, F(S) = Σ_i d_i · max_{j∈S} s_ij. This keeps diversity while focusing on damage.
 
 ### 2.5 Recovery laws
-We vary family, model size, pruning method and level, budget N ∈ {1k, 4k, 16k} prompts, LoRA rank, and the allocation rule. For each capability we measure the **recovered fraction**, (score_rec − score_pruned) / (score_dense − score_pruned). We want to know:
+Pruning one setting takes minutes, recovering it takes hours, so we do not recover all 42 settings. The damage map picks two candidates per model:
+- **accuracy-first:** the most compressed setting that keeps about 90% of the dense score (likely a width setting);
+- **speed-first:** depth or 2:4, which lose more but run faster. Depth-pruned models look worse right after pruning and can recover a lot (Minitron), so judging them before recovery would be misleading.
+
+We recover both candidates of every model at N ∈ {1k, 4k, 16k} prompts (36 runs), compare the four allocation rules on two models at one budget (8 runs), and report each model's best setting after recovery. For each capability we measure the **recovered fraction**, (score_rec − score_pruned) / (score_dense − score_pruned). We want to know:
 - Do larger models lose less to pruning, and do they recover faster per example? Is this the same across families?
 - Which capabilities come back first, and which never fully come back?
 - Where is the limit: at which pruning level does LoRA recovery stop working? Does this limit move with size, and does it differ between depth, width and 2:4?
@@ -115,26 +120,30 @@ What we learned:
 3. **Gains depend on the evaluation domain.** Damage-based selection helps a lot on WikiText but not on C4. A single perplexity number cannot tell us what was repaired. This is the main reason for the per-capability damage map.
 4. **Classic coreset weighting fails here.** CRAIG's cluster-size weights (up to 186× the mean) let a few sequences dominate Adam updates, and the result is the worst of all methods.
 
+**First v2 findings** (680-question suite; first pruning version: one-shot Block Influence for depth, no bias compensation for width):
+1. **Small models have no slack to prune.** Qwen3-0.6B (dense 0.535 overall) falls to 0.16 after removing only 15% of block parameters by width. MMLU and ARC drop to chance, and code and arithmetic to 0; the model also stops obeying the non-thinking mode. WikiText-2 perplexity only rises from 17.8 to 36.5, so it hides the collapse. Removing 25–45% stays at the same floor (0.13–0.14). We therefore study Qwen3 at 1.7B and 8B.
+2. **Depth hurts more than width, even after industrial recovery.** Relative to Llama-3.1-8B, Minitron-4B-Width keeps 87% of GSM8K accuracy (0.48 vs. 0.55) and Minitron-4B-Depth 47% (0.26).
+3. **One-shot layer selection is fragile.** With Block Influence, depth pruning at 35% removal pushes WikiText-2 perplexity above 1,000 for 7 of the 8 models we pruned, and both Gemma 4 models collapse at 25%. This led us to the greedy loss-based criterion of §2.2.
+
 ## 5. Plan until Dec 11
 | Dates | Work |
 |---|---|
-| Nov 29 (done) | Pruning ported to all four families: depth, width and 2:4, including the language model of the multimodal checkpoints. Smoke-tested on Qwen3-0.6B, Llama-3.2-3B, Gemma-4-E2B and Ministral-3-3B |
-| Nov 30 – Dec 2 | Set up lm-eval; damage map for the four small models (Qwen3-0.6B, Llama-3.2-3B, Gemma-4-E2B, Ministral-3-3B) |
-| Dec 3 – 5 | Damage map for the four 8B-class models and the three reference checkpoints; generate and store teacher answers and top-k probabilities |
-| Dec 5 – 9 | LoRA recovery grid: full grid for width pruning on Qwen3 (size × level × budget × allocation), selected points for depth, 2:4 and the other three families; denser grids on the school cluster if granted |
+| Nov 29 (done) | Depth (greedy, loss-based), width (with bias compensation) and 2:4 pruning for all models, including the language model of the multimodal checkpoints; 680-question evaluation suite; dense baselines; 42 pruning recipes (6 models × 7 settings); a 55k-prompt recovery pool from train splits |
+| Nov 30 – Dec 2 | Damage map for all 6 models and the reference checkpoints; pick two recovery candidates per model |
+| Dec 3 – 5 | Generate and store teacher answers and top-k probabilities |
+| Dec 5 – 9 | LoRA recovery: 2 candidates × 6 models × 3 budgets, allocation rules on two models; 8B runs on the school cluster if granted |
 | Dec 10 – 11 | Fit recovery curves, cross-family comparison, final report |
 | In parallel (Dec 1 – 9) | Vision extension (2.6, Yidian Chen): lmms-eval setup; vision damage map for Gemma 4 and Ministral 3; language-model vs. vision-encoder vs. visual-token pruning; text-only vs. image–text recovery |
 
 **Compute.** One RTX 4090 (24GB) covers:
-- the full damage map for all 8 models, plus the three reference checkpoints;
-- the full recovery grid for Qwen3-0.6B and the 2–4B models;
+- the full damage map for all 6 models, plus the reference checkpoints (Mistral Small 3.1 in 4-bit);
+- the recovery runs for the 1.7–4B models;
 - selected 8B points with bf16 LoRA.
 
 We are requesting time on the school cluster for denser recovery grids on the 8B models and the other families.
 
 **Risks and fallbacks.**
 - If LoRA cannot recover heavy pruning, that limit becomes a reported result, and we add full fine-tuning for the small models.
-- Block Influence can remove layers that other layers depend on. On Gemma-4-E2B, it removes the last layers that reuse earlier layers' K/V, and the model collapses. If this holds for other models, we switch depth pruning to a loss-based layer score: the perplexity increase when a layer is skipped.
 - If time is short, we cut in this order:
   1. the recovery points for depth and 2:4 (their damage maps stay);
   2. the calibration-data ablation;

@@ -6,17 +6,22 @@ audio towers are left untouched.
 """
 import torch
 import torch.nn as nn
-from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 
 
-def load_model(name, dtype=torch.bfloat16, device="cuda"):
+def load_model(name, dtype=torch.bfloat16, device="cuda", load_4bit=False):
+    """`load_4bit` loads NF4 weights (bitsandbytes) for references too large for the GPU in bf16. Never prune these."""
     # Ministral 3 ships a tokenizer regex that mis-tokenizes some text unless this flag is set
     tok_kw = {"fix_mistral_regex": True} if "mistral" in name.lower() else {}
     tok = AutoTokenizer.from_pretrained(name, **tok_kw)
+    kw = {"dtype": dtype, "device_map": device}
+    if load_4bit:
+        kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                                       bnb_4bit_compute_dtype=dtype)
     try:
-        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, device_map=device)
-    except ValueError:  # Ministral 3 only registers an image-text-to-text class
-        model = AutoModelForImageTextToText.from_pretrained(name, dtype=dtype, device_map=device)
+        model = AutoModelForCausalLM.from_pretrained(name, **kw)
+    except ValueError:  # Ministral 3 / Mistral Small 3.1 only register an image-text-to-text class
+        model = AutoModelForImageTextToText.from_pretrained(name, **kw)
     model.eval()
     return model, tok
 

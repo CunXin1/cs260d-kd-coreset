@@ -3,7 +3,7 @@
     python scripts/plot_damage_map.py
 Reads results/eval/<model>/*.json and writes to results/damage_map/:
     <model>.png      three radars (width / depth / 2:4), dense vs. every pruning level
-    overview.png     all 8 models, dense vs. width 25% / depth 25% / 2:4
+    overview.png     all pruned models, dense vs. width 20% / depth 20% / 2:4
     scores.md        accuracy per axis, and retained fraction (pruned / dense)
 """
 import json
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.eval.suite import load_suite  # noqa: E402
 from kdcore.models import PRUNED_MODELS  # noqa: E402
-from kdcore.pruning.recipe import tag  # noqa: E402
+from kdcore.pruning.recipe import GRID, tag  # noqa: E402
 
 EVAL, OUT = Path("results/eval"), Path("results/damage_map")
 AXES = {  # axis -> which suite items it averages
@@ -34,7 +34,7 @@ AXES = {  # axis -> which suite items it averages
     "MBPP": lambda it: it["source"] == "mbpp",
     "IFEval": lambda it: it["source"] == "ifeval",
 }
-TARGETS = [0.15, 0.25, 0.35, 0.45]
+TARGETS = {m: [t for g, t in GRID if g == m] for m in ("width", "depth")}
 SHORT = {m: m.split("/")[1].replace("-Instruct-2512-BF16", "").replace("-Instruct", "").replace("-it", "")
          for m in PRUNED_MODELS}
 
@@ -68,7 +68,7 @@ def radar(ax, series, title):
 
 
 DENSE = {"color": "black", "lw": 2, "fill": True}
-LEVEL = plt.cm.autumn_r(np.linspace(0.25, 1, len(TARGETS)))
+LEVEL = plt.cm.autumn_r(np.linspace(0.3, 1, 3))
 OUT.mkdir(parents=True, exist_ok=True)
 lines = ["# Damage map (dense vs. pruned, 680-question suite)", "",
          "Axes: " + ", ".join(f"{a} ({len(ids)})" for a, ids in members.items()) + ". Numbers are accuracy; "
@@ -87,7 +87,7 @@ for name in PRUNED_MODELS:
             if s:
                 series.append(("2:4 (50%)", s, {"color": "tab:red", "lw": 1.5}))
         else:
-            for t, c in zip(TARGETS, LEVEL):
+            for t, c in zip(TARGETS[method], LEVEL):
                 s = scores(name, method, t)
                 if s:
                     series.append((f"{method} {int(t * 100)}%", s, {"color": c, "lw": 1.5}))
@@ -100,7 +100,7 @@ for name in PRUNED_MODELS:
 
     lines += [f"## {SHORT[name]}", "", "| config | " + " | ".join(AXES) + " | mean |",
               "|---|" + "---|" * (len(AXES) + 1)]
-    configs = [("dense", None)] + [(m, t) for m in ("width", "depth") for t in TARGETS] + [("2:4", None)]
+    configs = [("dense", None)] + GRID
     for method, t in configs:
         s = scores(name, method, t)
         if s is None:
@@ -112,13 +112,13 @@ for name in PRUNED_MODELS:
             lines.append(f"| ↳ ret | " + " | ".join(f"{ret[a]:.2f}" for a in AXES) + f" | {np.nanmean(list(ret.values())):.3f} |")
     lines.append("")
 
-# overview: one radar per model at the matched 25% level
-fig, axs = plt.subplots(2, 4, figsize=(20, 10), subplot_kw={"polar": True})
+# overview: one radar per model at the matched 20% level
+fig, axs = plt.subplots(2, 3, figsize=(15, 10), subplot_kw={"polar": True})
 for ax, name in zip(axs.flat, PRUNED_MODELS):
     series = [(lbl, s, st) for lbl, s, st in [
         ("dense", scores(name, "dense"), DENSE),
-        ("width 25%", scores(name, "width", 0.25), {"color": "tab:blue", "lw": 1.5}),
-        ("depth 25%", scores(name, "depth", 0.25), {"color": "tab:orange", "lw": 1.5}),
+        ("width 20%", scores(name, "width", 0.2), {"color": "tab:blue", "lw": 1.5}),
+        ("depth 20%", scores(name, "depth", 0.2), {"color": "tab:orange", "lw": 1.5}),
         ("2:4 (50%)", scores(name, "2:4"), {"color": "tab:red", "lw": 1.5})] if s]
     radar(ax, series, SHORT[name])
 axs.flat[0].legend(loc="upper right", bbox_to_anchor=(1.4, 1.15), fontsize=8)

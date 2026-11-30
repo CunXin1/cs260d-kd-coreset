@@ -1,7 +1,7 @@
 """Run the eval suite on every saved pruning recipe (plus dense), skipping results that already exist.
 
-    python scripts/run_damage_map.py                       # all 8 models x (dense + 9 pruned configs)
-    python scripts/run_damage_map.py --models Qwen/Qwen3-0.6B
+    python scripts/run_damage_map.py                       # every PRUNED_MODELS model x (dense + the 7 GRID configs)
+    python scripts/run_damage_map.py --models Qwen/Qwen3-1.7B
 Each configuration runs in its own process (scripts/run_eval.py), so GPU memory is freed between runs.
 """
 import argparse
@@ -12,16 +12,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.models import PRUNED_MODELS  # noqa: E402
-from kdcore.pruning.recipe import recipe_path, tag  # noqa: E402
+from kdcore.pruning.recipe import GRID, recipe_path, tag  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--models", nargs="+", default=PRUNED_MODELS)
-p.add_argument("--methods", nargs="+", default=["width", "depth", "2:4"])
-p.add_argument("--targets", nargs="+", type=float, default=[0.15, 0.25, 0.35, 0.45])
 p.add_argument("--out_dir", default="results/eval")
 args = p.parse_args()
 
-configs = [("dense", None)] + [(m, t) for m in args.methods for t in ([None] if m == "2:4" else args.targets)]
+configs = [("dense", None)] + GRID
 env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 for name in args.models:
     for method, target in configs:

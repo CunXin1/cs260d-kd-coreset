@@ -1,9 +1,12 @@
-"""2:4 semi-structured pruning: in every group of 4 consecutive input weights, zero the 2 least important.
+"""N:M semi-structured pruning: in every group of M consecutive input weights, keep the N most important.
 
 Importance is the Wanda score |W_ij| * ||X_j||_2 (Sun et al., 2024) with input-feature norms from calibration
-data. NVIDIA Ampere and newer GPUs (including the RTX 4090) run 2:4 sparse matmuls on sparse tensor cores.
-Pass `accelerate=True` to convert weights to PyTorch's semi-structured format for a real speed-up; otherwise
-the zeros are stored densely. The sparsity is fixed at 50% of each pruned weight matrix.
+data. Two patterns are used:
+    2:4  removes 50%. NVIDIA Ampere and newer GPUs (including the RTX 4090) run it on sparse tensor cores;
+         pass `accelerate=True` to convert weights to PyTorch's semi-structured format for a real speed-up.
+    3:4  removes 25%, to compare with width / depth at the same removal. No GPU runs it faster; it only
+         measures quality.
+Otherwise the zeros are stored densely.
 """
 import numpy as np
 import torch
@@ -68,23 +71,27 @@ def apply(model, masks, accelerate=False):
 
 
 @torch.no_grad()
-def prune(model, calib, accelerate=False, return_masks=False):
-    linears = {(i, n): m for i, l in live_layers(model) for n, m in block_linears(l) if m.in_features % 4 == 0}
+def prune(model, calib, n=2, m=4, accelerate=False, return_masks=False):
+    """Keep `n` of every `m` consecutive input weights in every decoder-block linear."""
+    if accelerate and (n, m) != (2, 4):
+        raise ValueError("only 2:4 has sparse tensor-core support")
+    linears = {(i, name): lin for i, l in live_layers(model) for name, lin in block_linears(l)
+               if lin.in_features % m == 0}
     norms = input_norms(model, calib, linears)
     converted, masks = 0, {}
     for key, lin in linears.items():
         if key not in norms:  # never ran on the calibration data (e.g. unused branch): leave it dense
             continue
         W = lin.weight.data
-        score = (W.float().abs() * norms[key][None, :]).view(W.shape[0], -1, 4)
-        top2 = score.topk(2, dim=-1).indices
-        mask = torch.zeros_like(score, dtype=torch.bool).scatter_(-1, top2, True).view_as(W)
+        score = (W.float().abs() * norms[key][None, :]).view(W.shape[0], -1, m)
+        top = score.topk(n, dim=-1).indices
+        mask = torch.zeros_like(score, dtype=torch.bool).scatter_(-1, top, True).view_as(W)
         W.mul_(mask)
         if return_masks:
             masks[key] = pack(mask)
         if accelerate:
             converted += _to_semi_structured(lin)
-    info = {"method": "2:4", "n_linears": len(linears), "n_pruned": len(norms), "n_accelerated": converted}
+    info = {"method": f"{n}:{m}", "n_linears": len(linears), "n_pruned": len(norms), "n_accelerated": converted}
     if return_masks:
         info["masks"] = masks
     return info

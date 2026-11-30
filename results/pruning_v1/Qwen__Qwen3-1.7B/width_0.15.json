@@ -1,0 +1,160 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "calib": "c4",
+ "n_calib": 64,
+ "method": "width",
+ "keep_ratio": 0.7999827067057291,
+ "target": 0.15,
+ "kept_channels": {
+  "0": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "/3+88r+//Tv77e/9/7m7fddv9X////fT5l7+//63ZG/+v9393/7371/9+u/6ou9+7//n89N9/zP7/+n3t/v+G/rfcv7e3rvre83/6/+7f/br/9/70fe/deX/z3/d//O////2rvv3Kre++nv/3v/7/v71/7/b8Z3/5f+7/x357/guX2nf/+///vbX3////37I/9+P/u3/57+n//f+rvv9vv773/v+d03Ov//3/57W9ar+/33v3dz//3/3/43vcv/b/te//m/x/97///vr/t/+7d/G1/t/9/9zf2L9/6X//Mvu++p/++v/z/t7y/9b993f/f+fnf+///3v+rv3//7/b1x/unu9vZn77//nB3//fff/++zv//2fL+K1vn/i////P//++5snrn/vZ/+s7/uXv/+f/9ee83uXx3///+//++W373vp73fvdT//+v7+++//b3++7/vr59mf//1////V9/e7vf//3/+7/v/Pf2f/9zf//v+v5vPv3fv//e++m//5u++X/7///x6f3b//cv//ztX/++939/3f/f/9Nfu3M/r3vd+2/L5/68VP8YX+p9z9/O23d07v397+///+7rt7v/1dP/vv/22+8fT5/z/z9/3/n7Nff//r1N9973/v9vfp///9zt3731/uu76bL73//57/+i+8e/s9V71e9+/n9++8r/X+8vvvz8/ff17/9/671f//d2/////vvu/P9f+/vn/9v9X//33n/f5f//fe9/93/er+v/7/7O/a35/r+rnnfv2p/b+27//v9/9/fW3+v/r783///6dRzv/7vyU/P/vf2v/++p3zv6uvb/6/77//t9b3/7/j/w/v9N4///Wt8vrffPPvP3///v37+e9976/7m/9v/v/vK/7v8/68/+P/v//e3mP3/Vvfe3r6/3//+viP//7/vfdzcf///339+//9t/b/+O3/vv1/fs9/6f++v/Oe73177v/f3j/+u9yq//5yZftB3/fd8v/V9/n+uetd5/Tmunqd9/zevpvX/X//"
+  },
+  "1": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "/5fnyn3/ef/h+/f/dff/e9v3/3/3/7v/1/+7va/3/D+/vv3/+N/Xffz//379fuv///9/9vv//W/n/1ej33/P//s+5/f7v3+Xr/+59/X/3n9//t3vVPfPfD38++/z/rXa+/dve27bve/P9+/f/bd/tv//D+57f23H/7f9u9z+f33/9b9/e3z///4f/3+6+j91v7////yf3////r///f/z4/71htX2+b3bz25x/++//e837fuvv+9/c2ft7//+f////7vTvf39/r22H6+/+3f3+/71v9v3//6/d/6/2/fd7/nu2Pv/Ly+v//r/3H//1+39f9/z6vH+7af+60H3u7V1es/P7/3Z993+f/9f8Pg5P/fv1mf9//l61/tvd2+XT/f//f9p3/2c73efe/733c/1vx197K//9/Kv///5233lv7/6X/J//9v++9/4U/y3p/+7Xp/V7zzOzc7/1//79dv/X//8/1O/iZ3/ffn//7u39ZffXe+//cdv/Xdf7//7W/+2/v/7H7+bz//v993ymn+72v//iv/v371//3f/N///vf/+979ff/9/3p/9//u93/q+//3/z/W/t/p/+z1z/v/1fl///iT3/vr3/vv8z/Pz1Xyr/////v//v/7/X3v7/3++/ev5/9v8/+/+/x//3//29d3//3+b//f/v//ff/3ss+/799+M6/V/f+/P2//+/7+7+aX//39/b+/X3/f/vX3/9/rdn3jfv9n+837X699/72/+ws7/v87/vf73c9RvP5/dvv23v+0//e77v/d/6rr9vmbt3//8/0e/e9v+9fid3f8/7dd//517+4r76Hfv/e/4/36/Xvy+/P+/279/P+t9f++5z399e6/fsU9/6//vruf/vtf+u/+/fv/h/359+9b/5eL76/7/3/v/Tf97v7/N+/+9/s7uef8///7/R3Lv/37+y7ua3v/7b+KP392Vj//xeu/+79839/53/Op//ve374/r//7///3//67//jrtz9fv/f75/P/373/jX/+d2f76"
+  },
+  "2": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "949vf//36t3r397/P+p5/t/35/9/vuf9/69e3b9z/X578n/9///v///t/3bh/75/7W98z/x1//tXV3+Ov9m37r//9df67tv9d+qvP57+/7/fj/9//6/a7+t9/7///n9/v2/b+9/3/lf7/93//3v///bZ7//ff69fa6tfJn/9fi7/777ffn3i2fPafvb/x/b/7v//x3/vv/9//36/X9+8/91///Pv/f9dz+//7B00r38/P537/31s/ff9+X0df/d//d/fn95/f/X8/z3ov/v396v3+7+rub1f/93/pvZvvp73N7//rP3Tv9/z9//9/t9/f/zv79rb+537/v/77++f/7f/trv+780t/bv/3Ob9t/P//7/+P/7fc3stG3/969m9k/lrvf3/3Pz//n9+/vzCz/a/6z3Xv52u////v7v/uw/76/v/f13e/bx/+//7//++hf/vt//9v//9nB7f/X3/7971X//3+9179///v36/8a9f/v1r/9fW59//ry/+v+/u9z+T1v7vrxn+kvzX3H/ffJ+++/9/7vjbbb2v/1X/j5+UP+/3dxfju7/5P85//c+/P8+///vX/f//379/n+9/Pft+///b9X//93//1aXXd/vH7/P+3/eePen+ff3/37/79s//bW//4v///nufXX5u8/98Z/9//3/7/7n9f//9/5t/25//7/zvb7/Sd/ddv+41+PP727f3e/OPO//9q6+vPf/39bf9/3/v/d93/k/3//X9/2v/v8/w+5+/v//t//Tv3/X6f/76b8/3f/f+un3n/7X/b727/nzr2v//v7f7P9f+f997//z9/v/V/9/fenx/72////p9/af3vTj/e//8/////////f+7z+6/x+7+1uf/229p/ff8/41//e33f33///R8e1/w+72r/38v3/4fvvs5wK1v9vrffn+323tU929+t9+9/n8O/9c/e7ffP7//3fb//37V+/3Xvf/n/b/q+7/X//+3u//77O73fvP2P/37/1+P/99/3P0t/7/+/7//"
+  },
+  "3": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "++CcX969//v/H73//v/d+7///fvvvd/3///uL/f//3n7/u/+//nb////67e2Xf7/7e7z3vutvx5/D/ff39vv+27M2+v31+988/9//+791309/7m+/qfk/1f79d9/P3//vc6/t9//xvy+0f//5X4d/+f9/r33/P3n3676+X97/3u+up35W39f/7+//19/9eNvr233t/+/9+f7wwD/F//py/fj6/fvf7+nvL/9/T/uVbu//f/3Z9r/fsv/92tm/u//+/v/bs//3/zt3+bv3H3/98v3cv//v93vW+3+b/9u/9///n3++95/v/66+3/v0/7//vr7zt/LNe937++uzW3P/6p5++/3//e8///j3/+/X+7/53uf7f7T77/umf5nvv/W9+//dX/9v///3+v/P17v/r/9///3/V1e2tv8fv/f/vOr3/19/83e///+3fXv3/Z72/9+nf73N79efL/Yv//+/8/f/+y9fviX/9fv9+/f/773//fz+7L//b983s+/vL3uuf1/n/3/PP7/3/fv/9/9/X/ibu6vv/dv9l299/8j//4597///t+zc2f3y+//Xp/a2+f/77/j//q9/77+/3+p++3i7b3L7jy+j////9n396an9fffy/39v///j+/l+3s//7v2f/vGvX/u/v7///b9prv3e/L5f8/3/9/////74/X+5/+tdv/X/7t3///tv//fd/X//3fG//H//Nf9+/O3/Pv9+996P/987qKv/f7P3t737z+///9/4/733+/V7///66z/3/f9/7//zes9Lnl9f1v9//yv87Hf3/e8/9d/r//7fuP//x9/db9/5/7q32f//b/ffdX9/e//5n1233vJN++89/L/+1n37+/D//PJE3L795/+97f+X/9n/3/v/7bv7+23Hf///Xu/v/f973zu75zX/vb3a/P76/Xq/e7zv3f+d/v/v/57f3eP+b98++//7/Zz//6r3/f31kv/9n7n//3vmd7/3/07//2/5v8t//31+lf+O9//517/ev9n533f"
+  },
+  "4": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "7/3rx3qu/eN/7u1+777f/6j/vtu+b/f/2v1f7Xf+e7/9/3/739f/qvV63tfM//v1/fje/vkb7/+zdn+d7X39/x//86rf/2W+7/7+B6kfaz9/7763+zP//127+s/n/2l/bzr8v//nfk7VP8u+Te9nn9/773vlv+3yfc/1///f///fL/69u9sb///3Z/8+3d+zc+6u97++3v/+7+efb//9Vv/N79n7v/x+7+/vv/7/l/XX/335/tf/r3z9//3jf9w/76+X39373/frv/33//m92/v//z/Xv3bZv02/8znt9///v2ff//1d/+/7///79b3/b+f+pP+9N/Nd7//9769Xc6/v+/++/H/7927n7+8vz/6/v7///+P3x+t/7n3/bd/9vVf/+vfvf2b77q/797l//7u79/z9vz/zlf/v39/77Pf+b/5779/lv3/fuvl//vh0f/3ff/33/7+v76ftv+733/bd/3/93Xr7/7/Y/v1v7f/v/HXff/uU/Oz7/+n/8Pz//r/z25efP/3d/8//7b/+9X/7889/3Pu//K/W7++7t/78//3P9+/s/3/7/+P//+vW/n/2//ddT/v///7/rvvf/e+77/YT/4v//P98zy/f7Pwwu///Wtdr1/+vb/3799f/nx3/8/9qv99/N2/+f9Vfz//7//+/bf//9//z/b/3P1/v+7+H717/mbz//v//59nl84X2+9/6r4+/9v//f//nOb+bl///r////v7+L/3f///fX3fX6//K/6/796//ur/f/f07/+W7/1f++/nn77qf/9nxf3+qv/9nY/+p/X4+//7e/dv/F/n+P/tf/7/e88+//rvv//3/fe/7M2evdf46/r9/3+ru/s7/3X/771/7/v5f7/77/d/d/9v3387/9f//n9/H39+v97/yw093/bm3vX/f////3/ub////+/v7/vz+1/fq1v/n8Vz+//vr7fv/76/+1tbb9+7z+Pteff//76//f/8/v//ce91/8P7L+y/17v5l/d/P/791W36+9/P+"
+  },
+  "5": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "9f1/v9//6//78v+/t/P/2+7/83///z37/6v19v7O9b/9n/d6v/X//db3//+fbfr7//1167f//3Ob3fc2/o7/1e//3vT9qX9ffvt3///9d/+j9f//wvf6uf/96f4//vt6/v//7vv9/9j/Of/n/v3n///////9b/1O/f/994fzz3/e7dfx+5/X/pX5v/nx1/fhH0j+X///3+3PNt7/v7+/f3//q+/t/bv/n3v/v+//bff98/32+/27sd///j/bW/ff7///+++af+X79H+3t3f/vW/Lr7/z//y9u/8td/n/+9Z1b7Xc97/v+7/v//93//3/v7//x/+a7/fnevf+ndz/Pyfe//89/3X9+/X8d9/99/fncC/f/b/d+n3/P/73/b+/evqt313f87/9O5+d7LG+5/7/vu+v/H637//9//dm+//vt/3zm//rpdy7f+i19/fv/sdvPkv+mV7zb37v/f//H7Y7/tL7n4/e63u+3L973z+P3fr1a6/92//X777///vPvXf531/3/+f3//b+//Fntn9//W3/3v//+9197/37/zvde/Pu77///+U/7+1//31/9v771/P+4R/d5s2f+bv/Tcn6/vnf3e9b2Xpxe/+f97r/+K7//1+b4///m3P098d7PXr/H/67b7yzcr6m7G1833df8/J3/19f3f/N/Xr//+Ov73//+bq/fvvzfy+/fvf//1/v/7f//7+d/77/d7/38RnPL3/8366/7a+//v7/f/969/b9v23+rl939+7/fVu39nX3/7tfvP9f/+vf/d+7/e79s/r3/uX//+b8e7/9fv//3//+//d7Pb/k/f7/79/+tzf6f/3t37//Pds9/d6/t9/29//N+/u+/d/939///+/////vx7f/f3/+/d/tf/++27uu/e9////zf///3f/mX+//uvfr/nrTfsP3v7b8n9//z+/+vXv/v2uF/LvPrW15/vf3/+nn/Pj39/+P/t7vfXP3v1m/+f77e/z/7uP/+6/z/+f89/3//97/z/Tv7///"
+  },
+  "6": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "91+uP5//f/3f//7/+//7fxzePn/n3/u//139f//39//39///fb//P78bf/1P3fz32+97/jdu3fZ/uuM+7fX/+1Lv/2q/2/59uf3Pu/vu+//65+31/vf/6t37u//f+93/v/b+/7vBf6z//2+m/f/9l9/+b72d3//u7/56vxt3v//ar39v/f7PvO7u/7d9Nu/7+/78f/7mzX9//N9/9v/+fn9/79/7nN8/v2/39Hzf+P+5f/71/+vrOtfXy/v//31W/V/3/1NZ+//7u3+3vsfv7/vj3Vf/8o3/3/7u1/v7+t///fq/Y/e//+l9r77/5vZe/X96m3ce/7+2///rhK5//ur798z//lX75/v/++Hv2+37771/9f+vP3f2rr//fb2+8/P336f3//b7b/+/vt//3/fvfvfb/+//7ff57/v/9/9vb/m7Tb/872v93/3///71vf/+j/rv/e/Y9O//zjv9Xuvb/+/9Hvf3/e/v/vXwdz2/377//fO7y2+nc5r+9//afvf/vz3b/u/93e/P+n+7/4923tv5v///P/z7/7381fd3v5re97c//t/9v9/x2/+y5//7f7//t12v6c7+/7/9/wP+//vW9f//f9z/v6YtX/99j/3//X+7zn/9+v/7/f7/u8fP/nK//6/vddv/N/3+3Z///v+vl+2fv+fb/9/v++U/z/v/3X7n//vL/vffy/t6jfPd+/7f9/j67nx/c9fe87Z+t3f1+/uFtX66///6739vX+/T6/+uve+/6nbv193/v173t//9/T2/9357/8+1v2dfv//237z+//nf9+N+/9X//W/W3P////tb39/3/XXedv/r/va+uXvm/7b6m99069fw95//uJ/789vV/cPbv///Kv23r///H/b1//9fv+/7w+7/rHf//f+99k6v35//739///v+/3+z68vc+fv//e7723/f/X/39v/873P+/v293/8f+/f+/////v/8/+//XPv/7dh7//L3u16dr/6/r7/+e3/Zv9+/f7yt+///32v9"
+  },
+  "7": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "/1//x/d/9/39f+t/81uA//n7+f+v6cX1pf+196v/+v99Hf3v/vf39/+3efrnv88/++f/9d6873P/8uv/p9///fy3/3/7/37/////1/9r+/+d97z9O+0uF//33vH3l8///////f/3l/////379l++73587f/f/7f3/937t3b6+w3L//sed9/Tvv7+d6/7/zd/36/+f78vv/f+7vv5dn5f7/+r79/tL3vm3/f+evy//ff5/98dn/+8fvTcuqe/r92g3v///vd+Pn++/fJ3+/Xdvv/d/3/91v9ff/f/d7+zvv7/uf/9/df9Vd4d3/33f///+/j+H1vev9/frv/n/3fr///v3+fp7//xjtf/39/7/b/iO/z/9/nt76+++3+/9O9//M//ve9v/z7///3rv/1Pv/7u6/P7f/v2//a+n6/n9+3/+/7733/p/7f/3x/r//35X73p/v/V/1/r9d/e/e//+6e++9f/+q7++/X+/93ad/99/9/+//fb2+/5rbvfN/b7m3vku/7v2rqvXx/3//rftrv///xf9vf/a6/zv7f33vv6q7//P27/vnv/0+s+/5/fnd/f7//65891/+//v022/f////Hfv+v+fm2/Oe+frea3/3X5/7O83jv7v/3I/9/b+V7/+/71ffz/v/+/f/93n///f/v07L2/G/Tf/6+lrb77/99/++f3Pjf/19/8//vfHf//o/9aW6br9/dtvvOxr3b69v+f9to3+71/9//3+3z//u9/3fX59d7+57b/2/s8/v39/b/925//Z/P/+Y71+2dPPu/j/99fv///vv/Trvz8vmv7X9vE1/39M75+19+/9f//3968/3Hv+7/n/7//d/fn///////d+32r7/f9/X37/1UdL7v/vadu//+w7/37/f//X///v/Vf9r7/7P//PO9//7+J/B/b/sP/7L7r/n//J+/n/L+/fed//3/e//69f7f2Le37Pf/7X/vN/uf+yy/X//z7f//x/3794PZ+ft87Qv9q+vvatc//+733z9//"
+  },
+  "8": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "d9+v/tJf/7Pv/f/f/3v//1/WYffL7vb6/1v1/s36f39/fb2/297W9Z3+27Ff8bl9//s8S+97/H3/3vv+19/v3P3+1/O/a/u8zuPe3f/1//3+9/799578v3fccv+3/b/eyd/3p9x/qP72yfN/X3+/tvbv9V/1/d//ju/2eOd5//6+8/8e7vW/x+l3n73XsXn3zf/ertv9+/yn5v/ft115s/38p8z/v/t/X/e3z7/urm7/+N2tf7///m/u3ff///7Ysf+/97+r+99u5/X//v//nrPz88/ff3n3u////P+fc39b/799+1b3e+P31P+/f+/Pv3+8vPWfrnz/v////9d///+2/5f5+77tf3/39+63/8v/9/vrPt3fd3r9bv69/lLrt/+/t/bWb7vz5+//+//lvm/37e//f/t3es9e13v99/x//q9/v///d2/87r7dX7///ezd/9//ff6p/39/xv39f//b/ff/T+/f9r/3fX+9//vw37+/u//3v/N2//2d/75fHz//Zr///929f/ebf/v//vf87/1c//r6737v2/9z/v/r77f//39/313i339b9Tf/ZG1/v1r3f///dv378//t2+//y/f7+//9+ff595/0/+vfvfHv7/v/v/eb+23/+9+fv/0v++33/7+/+///61Z+r/z//9/+++9/3N3+9/tj/+A75/3//+9+/9ef/9/9vfv9+b/v/f/tzd/3124/nvt/kv2/s9f/L+n/de/3t/+3973+v8/z8/337N/29/9+9/b7v/++9v5f/9/98m/v6f//fcWfvsp3q1/f2+6v7vP1U99bf//d/vfX7/r/1529fP/2i/b77fv9///u//vZ+7er//Pff+3fPe/6+X3e/5ff//fuf97ds/5/td/X//i/9+3///W/v/H+/8/v7/f/9u736nP////ta///1/v/P7fm9v9729f3fvZ7+3/O7+8n+fuv///1///f/3/Pt9/9v//73PdfU3u05ve5//+v//t//93t92L/efr/f///e5Uxs//+"
+  },
+  "9": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "f87+ud1pvv+29e//a/d/8zf/3+97vut1n+n33/fV77u3v/+Z0393u///1f/+d/cc/3//9+y3++n/zv733v36fvX3//Xnr1T/7v2z948fb9379X/y6+/fZ/271/vv773X70R+83+3/L1t//f/9ubf//fx/2y1/w///3+n/8Z/7/v/v/z/+r+2n3m3+/8/df3+vf7+5P///9/P/+1eP/fev///V/f27fvf//90L9P336en+V/5ff3K3/v7+f3/+//779+3z/7/5t79+rrH/95b/1/N/32+f7/5U8/679beP/f5svv9/3/77///zd1//+X/+6d8////vn/+/Z/7v//////9f7/W77/6f93v9/3+H/+/bp53r7/z+/+/v7/3n//72f+9//89197q/73/29WO+u5//7rvdf/5z/8/Z2+/v/uf6bv9u/v27/3uf/or7u5nd7P71/+3nrv97vf5/z6///33/3f/v+3/7/+/vu/6///8//29XfPf/t/+9/3tfvtf9HZ+Pf/z7f8+vrBm/7+8vd/+H7+///22/z/5j7fo//Pvt///+9/+8/698//9f9Nv6/e9/+/TV/v3H97z1/fud/2X5b702znO87V+/9c+rd+3u+v/v7++/7+5H//8f752v7/F5Ov/2/tp/2m+/+X6l9967dq///9qfeD7+//+//v2/+3+z/+//16ff/1791mft//+3rju/e/f/f/f/v9///j/9+/7z9+/89z798/X7/e/7d////7//z7f3v93//ev2+/3s//n+2l/Plmtfv5aZZPP/+/d9fvS5/73/vfv9/4P/vV/3z/z3373+6////HfzK7jvf8//5T9+//r73fW6/dv/f/7L6/vl/0/v/f/vvf7f/f/9jf/8dX//n/9699v+8+zvvt/u6d+57/3///991zff+e93/rn//X5/ff3e/997f+uu/+X70/1/+3//93Pf79+/+///svHv///V2x7uvq+/++5+3vPvf7nrs1v/M/cff/avn/+6vbrv3/sv//W"
+  },
+  "10": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "r/br/7/3tXOefv/f//eV46/7Xr3P3u/v/j1b////+//d3/8//O513/f3z+L/+/9l73v77///vvv//a9T/7/e3teq//59e//P+9z/f6vb+t/5d/f/8P9//9v/28//P4/0vr+L///e/v/9/r/7v7+f/7//4su/7//uu/9b7/qN7v9pV75v3Z7ft5/3/3+9v97f77/3/8/7/W/1v////f/s/f+jyd9t9t9C/77/zj/Uvf/9/3+/+pt39X//7/3X3d376e3v/7fff/9l8PZF+/3/8/bzv/rl7rvv+/J3/9//+s39Xv//7+/697fbf/v9x+p/9d33v+93/WH+9/bt3/Y8++f3z/fP/U++dv4+f0H8n/u/f37/8/f3p//v//37/e//c/r//a97fr//9n/1f7f/3/t/317T9/z6/+3/P13+s7va+6V3H+7vf+y/ez/d//////n/3+//afzu/T9//9/Ovf/7Pf97+X/n/6+/5vd/b913f97fjf8Vfd93dYgH/7+9//+ZPn//l715v07rnf//770ep3ype9797u6/u89/jz+9/////97/9/7+dnt1jf/73+7//fB/3zXfv779z/rll//5/bf778z/fuf7f+/df+z8/97H83O///3////7r/Xm72193tz+9q7f3p9v7d/ef563/Uvd/ef+fHpr+/+/rt/M/3/i/9fadv5q9/vna//9ven3///3f/7//t7N7f/+/LfZ/Vn/92+//2/zEPa+nd5//9Wv/9/3//6zvv+db///fP9/Wf573v8b7/vu/v/+v173b///9+X76Xuaf3/7//zHDb6e1f87/X3Zu6ur6vX3p/b/q3v/vj9///6///+/2+////3/r///7m77/f/373++O2/vm+b99+/5buP3V/33bdrfs/v/fW79/f3b/9+7////7/9x//578f/3d/b777/+3////v++2//Peb693f9342/9vz+f+f/5//t7Vv/X3vn/77Jf/v//v/+9f1f2///+79+3bfpe/6PtX++////q"
+  },
+  "11": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "t/ldv3u//d+4+577+/m3mt+as++/+r9/2/9zv3735/v3/v7q+Zvdv//32v/Pb+3wf//8bf///f/v86/f+r38Xdvvbf3af/t//i5a7ffxt/heufe9v7+fq387e3v/x7fvf/z7nrd3/v/71//vn0/f78+09a5//yH/O3s783+/2//9F//+e/f+fZa9p6znX/37N/9/3luf9/5v/v5//+ev8/m//3X9//f2v/f9n/v/3v6/3e/5//zerW/7ek9//mz3f73f7T8v5vd///9/1/t/b5/8f97f78zvl/0//1///76v/3+/b+/tzpv//+zWP1N/3tn/v5zv+l+a3u///5frvX+r49/e/21N/v/2f/t/Vbnf/q9v7PPfrLr+72978/+5//z2Ye2n+39d/719b+z//+tf/X57/P/+X2f/ji/1//51z2/+4/6vfuNe+3+7/vjtf7v//W8/976u+r689/tncvf+P+//9P//+//v/1H/3f7fzefX/6//v4t/uf83/X/YdL/3za23+///7z/e/v5fuz//b+nb+v+/Pf//rtv/+p7//O/679/ff/W873uc/v/9/+99vf+7n37n25f9f//cPs7//++//N/+e+/9r77vzn++rv5/5/37c7f9Tv/9b/z19/u/xrv//3/v1e+/c//Vb/f/d//O+f///ve9X//v/7r/89e////9+vr5t/X///P/7f8f/9f37//9/tN9/f//8/8u/n7/Tv39v/3v3999fb///7j////d///7//3P//+7/+X/9/zb7bf47//7+/f///Vb719b98q/Xr/e+33+vy7/3X/ev/p+ef99p//SXf3Hu/eff/z/7/e//9Zqv7/n//v8Tf//vWf9bvda//3lff+f7+v6v23/v6KP/v3v5//ZPffp7Xv8r////9f1v1/e9T/v/76f/7t/26f0///G78X/P3vf//4//3923v//5rb1L9//v/z+3/vff/rf///G7///zH9u/87f7vfzf/nv/78/n7+17Hf///9//9fG+73/"
+  },
+  "12": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "/nN/7f9/b//b+ff8+Zat2+33/v3P/v+2/69X/3G/37+//95/r/u9/qn/8/e2Nf7vv9/Xvd17u593p//nNnf//1p/+f7/z+7///6/987/+3f/3lF7d7P7v/b1/vv+//6b/vbdvvK+9zfdu77rv397367vq9l70z3/+//337998+eF/++a/7++G3vdvl//7/n91u6d/nubzv7////v/xr/9+8/dv1b//7rf+v7/bd9X/9//jd/17/9/3/9/f/O9//9/nWc/+23/r//95PTPbb37n7+8/9M9/9/U+///2+7357nvNf33z9ff9d//v/v+fdvze72/++8t9y/f1l2t/3Xv6+O/////e+////379+edds/3+7ebdf2///f3/8vv//tVn7/e/tRfvjvWv9/+3fV5V+/7n/35/+v+0t6f/8+X7/E+//tze/v9y+ufz/f9T13+f/97e/x0/fvZ///+rW/X7/X/f//b9/39///++/9Z7/vPvu/L3fe/+//f/9v75f/3xe/Xzu///X//R+vvv+vu7///u/uf3+7r5+9n3///9//V/9/z/7/67b///55///vfbz7bX4/u/T/vvt/3dfD68u+1f99PtX9/X4f6Xf9//7zf/2+3/v9//5953w/3P/71vu7//+u9v/V/+/Pz5i7/v/+e71efZt5H/f/3pX79+T6/yf73/fr9zvd9/ffTP/f0fXb+3u5W/v/s9+/5/73/Zd7fy+7//u/n//z3vHu9f7/rdf2u3/n/7vX/3/tMPP/f6/q/327V33v+f//7/3f/6ff/vX///+9/f2/9vdX+3R//v9/9n5/v7fP+//+76//f/8/vzv377f23zx9P//31udv6/v3/z8/vS//fb3fv1v8+b7f/l+3v+n///73n99/t09f/v//+/q9d72/f//21/+/93/5f3q/9a7zd7fNe+8/37zu/sn9vX/zz/+d//+4zt/+7+6D2vu///fnNuz33/3/9/8/H377336+H/t77v19//37/+e9++f2vL/+ev5/"
+  },
+  "13": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "r7//t3/9//f/pfT/9b//+v33723//f//31Tet3Zm7/7vv9//97q359t+/67j3+vfv3/u7//739iH2/H/u73v97/f++t2+bv+/vf9XXq9272+/3vv3t93fv36/39/++/+7r/bN2N6//7bfv2e3//fz///9//3/2Z+9X/vfbvvvl3fXe9cfX/2Y87v/7k07kf95//u/833Xv/19L7/8/f/9t87/y3/P+G3+vfvX19a9/v7X/2u7wtvv+v+3PdO7v/+9v3/T/t90z3ye+7/f9/f/u//3frZf/bn//N12fPaI/XR3P9r3///Xvv/23sj3P+z/8+3f//n7w/yd7373/2M//913v7z91v/rfXv+/ef8bFb/fX/+v/7PZ+v/+2Nvl+3/9r+5X93+ff7f536/wn/v8//9/Xd/vas//////8v3T/WfWfh9/z//++v7/++3P3efPf0///2vf/vt/3u12P331f61vd++3++PPO/8v6fz/9/vr8779/e////+18J+/b7b//9//v32/L///vlf/+W//evrtp7Peh//77P//P/+bqf9n/3fc59H//q/v///azbi/r//fL78//3/c+u7b2/39z/t+/xNv/7n///xvZ83b/vf++/3f//7+/f//XmU/73fd++f7Mff7//7/7//2//ff56nt//vrR/7f+/33/7//v/rp/V7+3u/t32v/+//ZeX03/7+73+9/+/Pdn2/6/9//3az3/9ff/5snPv3//v2/+f////36vfu9/7/6f3v22v/9z/9/7e/6///f/t+/uve/8vH7uf/97kfz/+2rXv78+r55+vHz7l677//Xd67+/9/+/7X7//e/9/0d3r//r93/v/9//+rlf/917H/0Zf+m8ffX2/76f97/1bfZ/O68ruf/8/v2//+if////9x//dnr+f/f+fy/332t/90f//v5/8v/P/7//d/137v7+f+/v/+v7/337P3+/tb///++9n/9n/v1719/d/+/V7N/7v/Tlr+y+N//3e/9f/35/+/9//"
+  },
+  "14": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "//79v+e+t//8f///9+v/7///bvr7/+N8f/f/9v/yz2bx/d/fbt+8/f7//N+8ifeW/9/7f73tb//9//79e/7/3tuY/+bv//nb77t9//3q9/7/3/+/7f4/7///f//+bn3/v/v6H6fdf77r9+v8as/+ff/+f///v+b3/7e73fb/7+f++/PZ9z/csu/O//9dP/Z37/5/U//3v9/fe7VQvrw9d6+//+/d+5//7+/7/d3/+bf/3tv9eeOj9R/+779b8+v3/ft//6/7l91vy++6/+y/v3mco93v/x7/99+//j///Pzo99v+zP8+//vlfb/09L//99f/rz///8rf3qu37f/7817fR/za9yn7rvrvv7/v/3/sd+vv336/n95/9//u8fXNKn/fv/x7v/3/ffT/9vX9//9V7n+99/e/o7v9/b/fxY3Vf+5du0uuX+9f/u/3fSfd7f/s/ru7fP7ze/7/d/X/9//v3v9///5P2F+9vf/W3Zv3///77497///H73///12//ff/r//+9v299/3P97+/ft/+2/99/1/y7O+t5/+N3//7/3/5b//3vc/d+vd3uv/7u/ffv92+33v7d/3v883e3/feL/25/+//77//23Z/z/2/ve+fPPzf/u3/u6Pvv/3v/v++P1h//987bv/716u7///8tM/3tePf9z7n///+3tVe/v6v3/tfm36//z//7xffj33/8f97//v/521e7f8r3P793v7+f2/7+fv/8rP//n7bb//n//+lffZb2v/v3/a/p1///++n9jJvXf+9W//Hf//5Pf/r/e9l8/+/7Vvc9/+38f07p6n4/W/5m/f32j3+9y8/7//vv9X723m9/+D8N/+f3f//3+3+//z/n//2/Pfh/9n/b3e3u3/996//9be3z/++///d/+////9H3zv+3v/P9hf/2/8//a67/r9/mZ7/v9//v/3/v/vd3/7227rvf/317fe/7/03fP/3/6///V+/bc9+fVz+q/6X9v3+f3f//z/r3+/v9nOf6s7XEPzO"
+  },
+  "15": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "2/vd/3//1ri+728/6v6//qf/vf/c577rv/X+dXzn7t/LrYv39/v/4//v9yn73+7Nve89W+eX37vvvf/4//vxM+//9/rjuBlb+tt9/bv32ff6d/ux/3/+9v7f///Sf937/6n35/s72//9+f3/z/7/t/+7+////750//XVV//9/b3//Pv/1/9v9m79//b3H3/39/3Su/O///3uv1xv///N/v7q8/7ffX/+e/vfP7+/z+/f7+z73v187x//PP/f2kbn7X3vTfvx/rm7O75/fr9/S3uf+//mfLf+f//5/+v/3f9993v/3+t//P32vr1/ud99f9fO+Xf//7+/9v2X79H/mrt3w73/8v3/n/lfx///5NX7+z/2dd3473ra/tt/535/P/u7fd/Xv2177v9/3we3/2v/L+v3v7/99/uu/Xv/9v/xf//rze9r9//+7233/7/t/v/vPv+3d7//2/9+m3/69/v+Xr/q3e9vW/////uZd9Z63/v9/3j9fz/mN3UPN7X93efve//9+rvv/7/7XZz1/c/3/7//K//v+fe+sf+//Pv97PX7nfg/v//v/Z9/3X+/z+/6t3m6Of/u/nW3+786//72/5f/+//ff4/p6/u3/z73v9yPd7//v6v7/m//f19n/9v//9/f//3//zvf///v/9/73/+/+nXyf0x5f/9Hnv8HH+3/7OvXv////3X7V/f8+Wue9//x9r/xv+/+d2/8/v3Ce/1//2v947/7/+Z++tz/91/f+/f/qT/9P971+5//fv9//+/Jp3///vf+v+9t3y+f+++vv/c//333s/e//7/zZq/+7//f+/7v9///t///+//t9//f/ev/X7/p3/7/1vff+57f87+76+/7ff//357//j1/H/vfy5/9/+f89V99//u/f+f/L5+vp9//e3X9Xl530/5/3/v7L9v/l9a7/9e//fm6Xeb3/93+//3d/rv2/9/s//vf+u3/z/5v9/+tfX29t+//a6e7HL/fr///f4q/h+vv/H/79vf+r3a7a/+7"
+  },
+  "16": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "j+LP/vy/u+3+Dv37v/9/13r/vv/7ffrtf7/d7+77P9f/6tp+////9796/9v3///+z2/7u2+n7f/pfX59r7/7///n6/p693+/4+3/6/973/t9/9/3///289svmv7/x5913u71q8ff/7yt3/v68/f/Pd/jqf//v3Z+nv3+rv2+z///ve9/v9/9e/fN+//2+f98f/+/+/16t7//X/9/9/8P732/db39b//7u/9zv31//zf2f257/r9/r+9ft9/u9v/+8LXP+3pb/v9+/u//fw/j7rfu/vy//7v/8+/4v/+/fRf/5+/z3bH/wn++/5js79////UX02m//v/nevO/93/+1n56/3zv+/r79/a/l9/dt+7///vP////s+8+hP2fPz/3+f77P/yv+v/3/79z3/y79/9/u/vT4v7///+e8a9+7/H//j8Te/jZ3n1d/Pn27c0P9/3+/2+Tfr+vvPeKf/70/Ff2Op//69bfST787LY/7/ft/f37/v0vifd+6+///v99n/X+t//69fPXvD/1/Pa//9//9//fvd+flf+/+t7ve9/rOX/9/398bud/a3a//nv+n/Tr779uv7/6r+X7v//3+v7nvbL9/fr+v7/3P3N47H7/9/a+/6/te/29/u3/6Hff3+Z9b//+3t39f8P7//e7/N3n/v/+vX/2/fb///87/7fuz2tv7///61/q7/f/z8vtr/Zv/sfjz3vf/efVf+/7/3d/99973Xf7//b9/63/u//fXb97+v///zv3r//b//77P37//n+X3/v8t/9///7+v3/++783vP8/t3+/f///79+////3burv7/bXeu3//3/7f+/+/vP/93/773/3bl/5+//3u7+33v/M//+z+P+67rVfG1S6/3ve/+6f7337y2ue+f/+f/f93+1/p83+Pu9P/4/+163/z98/K3+/v1d7/v5/69+3/+n+/69+7vz//f3Tve7e6/8/N99a+///n/P+n////6vn3f+9/76//Fv9vn61//+f918vv+3u+PH73ev/"
+  },
+  "17": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "8//j3Hp/Lvr9/30/Df/17vefvn0v+//739/37f2U/33V6/+T9Rvy//3P//yN+fvTf7/9/30u//f//+Zft/a/9e/f//n++3/r7//v7P/323u/9XX/t3736//f/f/t/+793++//7577ev/b33f/Xv/v++/Kt3/9T939Hn//9fPP3///26d/3+1p37f59//+X///62//b46v+f17//vb33z/b/+//u3/fO27f3bM7q/v//9//dfL3PN/++/vnc/9f5n3f/v/6fvn5/+9+t///vv66fVP3f29//33+rH/hf93+9+//ff/99+97++1/fY7/9/bP7/13d/7+f7f+vf/90+69f/6b/Wf////r//ffdbv/5bf3O7f+//7zzT5v/9t83feH91/bzvt++f6vWcH3cP//v+19/f3X7/dr73/D+vt39792d////z3//3+956/a9/3r/+d+2arde/1//+8687v5Lf1nmPv1fv3f7v///u/97//b/61j7L16/f68X/+Hf653//2+ft/3z//rv/33/f5/u7/943///ft////v7v28vta6XX///+/6/a579Pzf8//9Pa5/y/97vXp3/e/X+vv/3v3ev37//X//7r//P/ev99//+93f//LHcr/8+83+e///6vv//P3b/vf9L/n8vs/7vv33L79/Wv+v3rP/P3///j/97/zm9/72/+vv//3f2128dt/Xlu/9ede9v/9t699z//9f7f23R3/9r6xz/+2+v7///+fX9v/9/3/+737v/f97v/T3/7+37/+/S/+3t/Gvrt3/3t1/jf/r7/Fv7v2fu9z/vnf/b/+j7+v7/5f9t8Uv/0Hl6/+3t//2//fQ//8p+6/f1J7d3///Pf764+r9fe/z/f5/d3//vzff8Idfvv/vat4/+37P//7x3f83/3Tu/+//a9u+39fu/6n97d//z7/nVu9j19t35+9vv9689e3L/vv3/9//v/9ef/ev//+nePb3n31f/5/fuz95zv+U//h/+7fzv/39/+/+d/3V/+"
+  },
+  "18": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "7zf91L/5//7d9/11/9f+/3vj/3//efN/+/c+3/5vTf/tv/69nfvz/b8z//f/2vr8fnN3/v7/vPv+v1/////j//q8+/7x7vy879d0s2+W9v7v/9P4/+/t/8n68//fN/29kV2/ee/zuu3/39/T/6+69/r/z31+//54+/Lefz///+/97/jsvmb+9/e/3/v36//j9u////+///2f//Otuf/33a//73/6f2///3//64/73/v9/bXL9r167/7xP/qs/9v6//N/zv962vz0///n9/d////3/38//f/k/t/e9/3f/n+87Z726+7/jnf+2+7971+9/tpfN3P9+s3c6/7/X2ff2/731/2+z+d99f3/efc9e9+7/v3Z/tb/t9/79+nTl3/+u+++//v/Z1vL+9vpr/7/v5/99f9r/fd+e/t+3ue//vz3r/3/77/n7vXdmf/79+7e52975/V/3299+da7+t9b//3vTf9+fbur///3//H3/+pfvp//vP/9/LdpnPf//o97fd3+ff5//3//R/f/U7X9zv/yP//n93niX3zrW//9763P/x/a9fN+773/59/9t/6/9f/3++v9ev+29+/75399v/v9P6/lc7fnntf/Pzmr+9tV373oud7/5/95/v3v////y9pv3//2/n/9u+9f7u//O77d9Wy+P3u/2kz37+t///fe/bv3fn/u8/K7/3J6/8p7W75fX5t/93/v9f3/V8v+//9455u/y0P7+/+ff+PO67//+//Tb+2f/v/af/r3N/ud7/+u//5331p7a7//7l/O/t/v3n97+vdu//v6///v7++7/9f//3Xf3/n/97+9/3Pfr+zf+dVf//+/X/+/9/s79vY3/93/73f//Xd/////5+d9+f//11/N17f//d98m+/PXf4/799639+/+q339vf+xX94//99/41/wev/3/97282/9/393//7+v+//3/G/v+9377z/uW33//79sf/73f79z/z+9/+/6f99/f/99/9+833+/vPvXv/avvd337/f59P"
+  },
+  "19": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "/vnUvb9u9v/7H/6+udd49ev1ca9/89//7Z9/1/b6+f2eT9+/ffff1z2+r/8tTn/X9/99f/7x//ryb//+/2f3jf7//677//9vf771/35/ffu/fJ/9v/vz9u/+/5v9/+x7+7/3f/zTuf73fxf/7+7//4vP7+0/v73u//6f3db/7d35/3f/+fS77yf/P/memf39dt9vz/0u/7rcf/v+/3vf/f3/t13f993/99e/v9/v3vvWX//9f2v28f07/+3+SX/jve37+k337df///r//973/fvv//2+//365v6sr/3/7+72bO/y////tv+/73v/b9qv/r/6//n/739Kf9b+n//e/3v///H+6vfSHG5/9vt93e7/P93//fu/3j//9z8/6br73/f3f3r/ffrmz2//9//9pf//q776+vz29u6/f/b/d//tp///+7Zlv///7/u8+v/n7/25Xb99n/nH/6ve/l9LZ9/X/pf3t2/37///7//v//37f3/7/3PsMvu6/j///3/3b+8/nfdv1/f9un+v/nn/2oNffX//i/W+d3/37fq9/vf/63f+/910///5+s7ff2v/3/3+9+4b/+f+wf/f////O/f/Pzr2789/3OW+987f977/+3N/p+J/t4e/d72X/9/99/e/snX2/zL+/f/3+f/7//u7v//r3//vf79f5/t7/9/r//99/+3/zP//f9f7+d7/Xb//+//+/ee/m/+7G77Mfv//3fv//v//v/93//yvb/Hv9v//69+///vN//fP7y/t7Vx/f//q7n3f/Zv3+WX8fffj/9nPv/3ecre7ey7///+r3/v+/9dt+/6v66/377v33/+//f/f/9zqdX7jv+7/+/rX9P/f/393yn+5n6vt+/9Pz/v+7vO/X/hv9/f+X5hLVXz/ff3/3/b99/f/32///9f3L8j1//v7a+VH5r577v35Pz/n+f4tnu//H8Xqv/7vuvvS/196//+39+eXG+739b9/7U/vvtfPb/641////5t/f/r9/7/Ll9u3/72/f9/P"
+  },
+  "20": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "8v/8/Hf/9v/f//bbnV9/t5/7v+//X39bX+S/2d2y+uj+7///35+n/9vb/t//V/rf/9e/mRffb/f+3f/9/3f13+X/e/dXvf39v//2v/f+CM//pu39/av/b9f+/4v3v/bnt7/P/t7W//dv9v/9v2ndn9/93b//73/3vf/77/6f+6jbf/t6bur1Yv/f6/t/6/7/9X+9vvPt9/7/j9rr+7u///6/993z6i//ffunvv/85fz+/v/79PvvZq5/9P/6/u36vflu3b7Z/2/Se+/09/vSf3/9//f/a/3/473+X73+v/n9ze///763vff/+f//3/////9uff+/nF+7n/27t/vvr////f1f//97/Z/9T9vv//ta//3r3/d+X+l333d78/W+zi/9X1/N+fqf79//dWfP//1+/df//fx08//9/X5/p+/tfut5/mf///b//n/X7//fXn+///92///f87//1v+X/7CtP/zv7/8v7ff9765/+9D3+9v7/V+93//T39v/f28/7L27f3fvbv3Zn279v/31/v//tz6/3v/3//Tvn/9/9P/+Xv37v16zf0e7yvyf9f//b+92tT/dd+v/73/vx//3319//vnfZ++7v69/v1f++//vbTa1/N7r+777/e99/z//f9tr3//r9/7u9/8P3a3e963p9u/zvrfz6vt3///4/9//t+9//fmd77z//v/9+fFed9S9/nf918j33+f////pf/Ke9f7vf///6rPl+93///v/d/+/ev+v/7f/o/33y37l/v9evc///3/3fz7f23//6+f7/N/Hbe9dvffv/etpr59///m1/X//9bu/buvn3////7r3/7/3/rvXf//Gbn/v/9v/vv7//ef/2831zp/uv33/Of93E78v8u1x8tfv//c3/Xv7V66c/99f29/f/9/+zL/vq+r9/9f/ef9vv3/a/f2/8/Kr/nvd7++v/b7/V1z+99/f93e/9Gfvv96/n/Hav3f5+y7//r///b6/6/l5f/X7d/vf/9/2lPXp1/b+tjLf"
+  },
+  "21": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "+3vftf7P/v/Pbvv329/v8/b2//v7+3Lo6/++v/1f7763/f/H7v9//fbf9/X/vb8vf2+/77+r3z1/++06ub77v+9c3//9+//9t1/f55+3/y8/9vt//3bf3//X/b/v9///////d+//du/6vX3//P5/9/t3/r//6+br9+93X879+v//37f+3e8P59f3/7v///99v5/uXe9r//e/p/d6N/93le+/vtf5v/9bl7//c/f7fb/9Pv3/f++3/37f///39//lP96/+uT+u9/rV//s/fX96d/+r//39n57tq/HPff/vej1e+P7bf3Vf9+917/uXP/9+t+/+/euq3d1N777/2yf39/9ff39+r8v/uzLP+P3+/U1fylf/vjvJ//f9/L39ux3ePvZfvT9/fPzv/7/+vv7p/ueuf/+vf192/f+7r6n97+/8Owb/F/cuf9/n//3d96+O/3+8q3/+rc+7/t/+XPv+bV//f98/rL+z+77////V/v/e/f/fN53/35ff2//fn3+u9Z8Pr/7b/7/v3/y/7/zeup/59N8r/r379zv//n/9vn/3fv///1i9f5z7/5/9N9B933/7+4/f/f6///T/b6+f/3/3Zf2/v/5//e/v7V/d/+fv+nfs///3/x/v/v2d/z3vve91Nzv/fzP/d9/7//X9f/f3///N0/W/v7e+3p77vnV///+fv5fV+rf/s3v//4/9u//vO9e/7fX/+/vf9b//bdXXrnvX9+tv3/7/z9/6r93v9/o/r77/m/vbnifPGuf/35+n+X9P/ef//jdP57++f//vO8/f8fvfv/v/73vd+1/f7/7d+/c9u/nXxaX/r9////f/p/d97//v23+54ue/f////ff++96qH+e/7t93t3n+//v637bxKvN39///bM2L7fX/5vf+/f63N/+7V/Pfr39/ur90//vO/5dm+/3///d9Xb2z/vf8/z/3//X3//9/l9v3/d/Zf///v+//P///+v97v9vr/e7o/W/+f/////b3r3v9/f772uc7fX91vk6"
+  },
+  "22": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "78L+//j/v/79v/t/X+/v/9/Z///+Pv/k/f3v69/+f6/3937/z/3b9jb63uuMmtv7///f/+6b3vf+fu57/v975/+f9f/+9t//a9/q1/+Pf/9d/7v7/39vuHdT/1v+9a2yu+/r+37ff/d/7/9r3+/1P7v//3W/3nn6+b/9///0639v3//9/r9/9f/v359z8fc/f/+6Oy//3d+fft87v/b5/89fXf/v++Pjrtv+/v/v6/uf//9//u/3/Vf8f/Z+f+/vvr19uP//vc5/9vq87//f/3/f/lf79U//t01/3v5+/3fv5sP5/Pc7rx/19//X/+xv/f933+/6892/+3/f/2/1vt/vv/3+b3m89v/s///197/5//uT/f9+/tn3vf3m8f3/0x/9f/8f+4t236/n1/s//w+/+Xf8/30v91+u2sr//Tv3////+/l9y///9//+u+3/r3ew+9/39z/5/++f/3/7/ad/e/30v+vd7/TfZY/PzV38/N/3z97/X///957/2P6/299b78Dl8t8X/v//af/d3b//5/4////3bdbv9+/v7e/87d/1f+/45+v7yz17/f//9799+fl/p9/Nfv/+e/1b3W7bf/r7PyrXv/1f//v9S7R833l3f//rd71xn/df/fx792e/3/7/f/7Vv6f6979/+e90yL/9311/vP9/ffmxnLvX8/3/v3/7/ul3/fd///vk/n/z/f/5+9v3/fv///u87//7b/bX91v////9vf//bzf23r//789P3/b377fz7793///nvH773/3Xn/239/93f1s//79+1vr5/+f1/1d/+3r/+/r9P//d776/++/Mt5O27+5//2n+t/LI0796d//192/+q+3XX/fv/7/f/t7/v8/+3z972///XMf//s/u/v37//y/vvMf5/33rv9uv/236y/eP7/v93R//nv/79/vu3v9j/1/pu+d/bvr8r3p/92b7f9D9nf9t///7/ev+8K7e/ndv179/nfn77//98v/f/z/3Z7v/S672/U/4n//v/f3"
+  },
+  "23": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "9f/P/338fu/d++3a3+/rP/u///98///s+/9+7/+t/9+/9j42fdb733/e/P736uy//qf++f/f+9f7/vsN/fbfe/+7d37//++/2+/9Xv71/f335fev7vvb7le/+zt/z///Xv3/t7ptqf/e397+/Xa0X31/jey9u37+9nt//799/+ev/9+6P9/3v39tf4///3//L/++a//v/++/93f9f//7vvz9v7/2env7r/2P/tb//fff/8/vW79/r//z/rz//v//vTdbn/39738v63/bcd/vr/879/rf3/////vv+/u/v5qP9fu93d+3/n73///e//v71/de3/+tP+v3f/26793ft/+v/nv6On3f/3t/6/33/b+3PS23f0/9v/ffj178t6vxfSnU3/t/79/z67P9v///XP/79+r5/+//37Uv/fp9fv2f/9+X7v9/y3/Pv7//eX/iVv3n2/f0dde/43x/P///l/73///79/+e/D7vu77dvrvb96Iy/9/71/f+rd33/fWy//+eff2/7v71uj/dr93v/D03261/+/e3/f/+m+X/5/3nT87/vO2/+8y/v31+dj+n//+t/3/futb73f//+37/f8u//vr/53r95/H9/1Xmb93t//Wf/vn737+5/T28P/mv9u3Oe6ZXX8ue87//8fzff//nb//+331/Tv5bf/fv3vdWLxfbt/v9/7TP9un//v3///7bd+5va+ze/N7X92/3n/5tuPP6fff9ftvf3f//f+7//7///Xf2379/9t13/3dT3v//tf/65P/7/3969nd9/7f1vrf9Lu/+/7rXfu83F//+v/byp//7euD7+1t//997///+/3/v9tu+//l5//fXtuv/f3f/zf/a9/+/+1//Z+f/f37f//RHb9d//f5ftd946927d+fXevy5///j3v/+fvPvfbv/H9qP1vf/7p/fP/ebf9ve3vtn6/v/v/+v//3u9///Wf/16+/a/+/N913/Pf79n/v//vt19/v+vv9/b/f/v////z+z/tduu+3/75/n"
+  },
+  "24": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "9t/N/e6////78o/vf3+/u5t/2X39/93X/V/vvZ/ff//eOp+979e69777357+5E++192ftje9/53//+7Z/+//P3//d3f+r7Pf97vf9//bG///8+u/f//97drnm9u7T1DZtr+/Y/33+f/Xv1v+f9/Z/9/n7z/f39+f9+/3/v86fuf27/73/3vP///b0/73f/1vmvf+7vX7F/H145/f27f799/b/9f1vvf/+3r/3vt/u69n08/ju/9/1/u6z96u+7vvfSzr39u3//r/+8dG3be//3+/11/999/3/X/92/9f9u/ud1ff/633nf8//f//9f/vv7yk9903e3bfs//N3bd/23/+ub/e392/+P/v9a/8/+f79f+/9/77ef//G/X9/s7/3vNPPG/8e/r+3Xc3/7n7f+ff+9///f/7t/+3fvrfv9/9///2+5/9yq97e9e/v717v31//rv279/6/9v7/5d/7/J7f3eb/cv93/+9n1P+//s597/PP/v/2r9b6/b8//Dv9e9vnf+/dbv5b93+z27q+//Nfv//9/t3///v53e93/dfb738/7/PU4mnvt//9+3rf/4/33/71p/v/1t//9/r///2f93e9X2n++//xv//7+vrb/+3//T1Zr2+e7/F/2F/vr79/19/u/9r//9rZf+9/f+8t//H9u2/383tfv+/6r/+3f3pPP//3r/6nn9/37+73//972/v+/3//Nmv//Y3/U89y3f+f/3/8/+/9Qf+795v+/v//77/+/8+O39v97u/+o97//+/ez/+//vXZ935//67HT7/t/79r9fv/t7Pf7/3v733//v9//8/9//32X77v69t+//1/t9/9tP/d+f5fcde+n99/M/U/bz93ff/c2v+O6/fz3/z/9/v2e/9Pf/K97295/u/X//vn33bv/fsf9HoO/R7//7utv/fef7/3////WN7u/+ovd/OXx+/8z/prf/3f7nf///v/5//aPf//9f/7/7feb3vr/3+/97/09n57/78d6ffr///1HXl77//"
+  },
+  "25": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "v99vn/oP/p7v9/v/f9u//r7bf7f/X+9buyq//T7/3/+Xfb3u/X53Z9T/S7f0//3/3/+K7/9r9b3+/f280e/767/9efvb96+///3v/4/7f7/vZ7173+/z/+63+/9+7v9f933Gv/7dd+r/d9//zWd99Pv67/x69JM/e6+9f/131+l79de/+9/P+f7ffe79//n2t7v//f/+fHdb/rs+v2br/1////0f/3r/Xe3P//v9//rW329f7/v+///8/yf//XeX3/f/n/tv/fs/vTbn/9+179ntXvv+7f/3//f//bf7/+6h9l/vkz//taf7X/f/+//tzp/vv/vv///9+v4/t/c/tvqf9bvfd3H/v3e//f+/f/rvf+/+/+f//u/9////t73/Pu/N8/bfP/7tXr+/+7///9zznl2+a/e+9ff+avw/3tvM7HXv7//L/57/v91fl//vv9LLf7f3f/yl/19Ve2736XO33+/t9375cfuuq62/////3+v977/d//rvbe1f7v3+8t6nm+u33d/t9///95u//5+v/5f1u3vzt3vX/u7M/vm/+/fn/vv+f/99Z/e9v3+3+t/K99+3978////f9r/8953/7b/3X+///6/aef5S3+99//6/p////+fPPl/rt+X+T//zuffWs5+v/bL9/ObP+2b5/d///f3f97dvP+9Jv+7+/u+x7/99/99Pu//+u7X97nu3+zz/t7v4/mf6/9/1/99fn1v/f0vfm+26+W63z9ulP9//Xv/7//09+f/vb/9/f/d+3/2/+///z/3P6c3l//9/+v//+//3/e3zfXU62fe3f//59v3vv/O91vvrfed/fv9z7/3+fGzfe9/v3377/ue93f9/v/b7vvr/512uf9X///v927++v93v//xu+F+fX1+3/1+9z9/bu//3/t/uvd7f2/v/f6d+uff//2vu//L+v/c+/fb9/9+/f//yj197/97rvv/352v9v//t1fT7/2/evf/f3+f4v3L/b/f+//rd9++1/e/n7///e79stfNf"
+  },
+  "26": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "3vd/31/y8L+3d/27m7/56+3t/vX//3/52++/1f3/t/19f+5/f/v/Z3ez//+/P90/9Rf1v/ef/6/7////fv//u9ff/n399+7t/3v36t7v/3+3u923v5//vr3//p383/v3+//v/Gvr7///2HXv3bs93Q7s+dv9n/eznnPv///m/7R6u/+v/fx96P+u/R9+37y7O/v///96ju3UZXs/373/O3X/t+9+12vd3/3BrvH3+/99+3v9+f553zbn//79m9d/3r+v2/O/z75T12Xvud0Z//f/f9+/b//v+kj/9r++/tk/W9///m77m/7+/S+6//v3XffZ72P/3///8X3fP//f3/3+357//3/P+2d9fs9nx//+z73+7X+d591j/P9vpv/v631//7H//8//y7v/v99v7W93+73v83/3/03//Hb+v//d///3+/v1+//+/rua///3v9/+/zP/2/n/v/73b77+z35H+3f8/3/7/l68+vq93d/49n/78v/8ubEeL9Xpn6n237c+vTP/b/z9/2/72z/+/vX7/vvOf/77+////ftP9eH+tfb39378/3/r+Ty///6Y/3f3/2//1r+v////vn//vj/5/9/+3/vv/93m9/3u/rr/f//9//fu39u/z37i9ff/v3//9539+337bW8vXvef/5/e/4fv57v+//39X6f97m//tf7X9//v/DnN//fHz/9H59v/On/967tn/+Ov9/+vP7jfebz/vv/+3m/av/+/79/1//3/V/73v/v/+30/+//9/726v5/9/+ff99v8/td/y///+12f+vu///++v9y15D//1/L87993/vG/5f/XsvvvH/L/+7+Xxnvf1/t3+3X7vz//f/cbfV/+//27/4////f/79///+/7e1/vif1Xf/773j2+/rb7/Zv+/7/7vvX5/fX8/+97/8/fKfeu3/f7ff/9//93df/Tbv17c/+7/+37+//Uft/3Z335b7f///n+9d/9P//9v7Hvv8/nv83//3/499nnPy5et/zv9/nZXg9+"
+  },
+  "27": {
+   "n_dense": 6144,
+   "n_kept": 4928,
+   "bits": "/y8z9//m/1/urlfd7ve35/3/+n/+/fPvO/+98/v6//Wvvn/99b/ve19rv+9Xqd//73u/u//3r/+//d9/fy/9/////uX/v8//9/Px3f+fHX3dr19//f/715sr+77z/p7XP/e37/f/P/8df+fe/rqJbe/q73vf3/kv/ePv/7ey9//f671779O9/7v8nP/fpf3j++/d+/+t7+edvbu/9zrr933f6/vsvnv775///n7vr98Z2//7r+a+eX/W7xf8/P/33/d8v///z793+2n69/t+///1f//+nrf4/l/3fz9vd6fvj3vz/Z83+vn/3X/3//78zf+f71v999cdeb+Pz9fae/+83fe/ev9T+889+763n713f/n/ap8/7/b+3v/P+Xb+/2b//f7f7e/0+3f7ut333N+te/f3ef/3//+9v/fc7/m+/b39vjd3717fz3f93/ztb9/77/t//Td/7H/vem8+rvv///d//f1yvz/r7/13/+7v/n9767/35HfTv+/P/f1//+6+33t/j//X1+2+f/fZHb//+///v69/v3/v+/Oe/fXv/8fe/9/vvL72/f/Vv7+f749XN//9rd/P9u74///7/fVo/279fefb/9///1z/9a/+37/7/vv/P/+fvfv8t++z//7/71v+7/f893X9H93//K1a/uv3/u/73/6uf3/755e77y977879NfzbM4fv///ef5+d/+s/f7TX97f97+x///3efv3v/n3/+7rvj/Pf//9/d3mu7eHvvr/9/+H/6n/3t2//ryn//d79/3/7w1f+/36/4dy+6+/3197c7v///337/+v/6//9//frtry4l/v8f+/W9//n/b5zox9723/c//0z/enl3++/1/3/9f9+f+/7/3ub/9/fmr5fV/b/+97//JtX/3u///+7//59//v2tv+/j//6//v61/P9//fs9/sz//77b37u/z//39/j/////8vT/77f+7s/P+2t/vzf7b67/++e8u3/9/vX/5X/+//++//N/e6b8//6e/++3ttf"
+  }
+ },
+ "total_params_M": 1511.4,
+ "lm_params_M": 1511.4,
+ "block_params_M": 1200.2,
+ "block_nonzero_M": 1200.2,
+ "live_layers": 28,
+ "ppl_wikitext": 20.501,
+ "prefill_s": 0.0209,
+ "decode_tok_s": 49.3,
+ "peak_mem_GB": 3.11,
+ "minutes": 0.2
+}
