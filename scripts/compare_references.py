@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.eval.damage import categories, kept, load_items, mean, run_path  # noqa: E402
+from kdcore.models import QUANTIZED_4BIT  # noqa: E402
 
 PAIRS = [
     ("nvidia/Llama-3.1-Minitron-4B-Width-Base", "meta-llama/Llama-3.1-8B", "NVIDIA, width pruning + distillation"),
@@ -27,8 +28,14 @@ OURS = ("mistralai/Ministral-3-8B-Instruct-2512-BF16", ["width_0.2", "width_0.3"
 
 
 def size(name):
+    """Language-model parameters (M). 4-bit checkpoints store two weights per element in the decoder linears, so
+    their block count is doubled; embeddings stay unpacked."""
     path = run_path(name, "dense")
-    return json.loads(path.read_text(encoding="utf-8")).get("size", {}).get("lm_params_M") if path.exists() else None
+    if not path.exists():
+        return None
+    sz = json.loads(path.read_text(encoding="utf-8")).get("size", {})
+    lm = sz.get("lm_params_M")
+    return lm + sz.get("block_params_M", 0) if name in QUANTIZED_4BIT and lm else lm
 
 
 cats = categories()
