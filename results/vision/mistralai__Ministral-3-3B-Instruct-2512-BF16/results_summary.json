@@ -1,0 +1,12 @@
+{"model": "mistralai/Ministral-3-3B-Instruct-2512-BF16", "n_per_task": 300, "dtype": "float16", "calib": "chat",
+ "source": "Kaggle notebook yidianchen1/notebook0e9f352e85, version 1 (2026-11-30)",
+ "rows": [
+  {"cfg": "dense",     "block_M": 3026.4, "ppl": 7.647,   "pope": 0.820, "mmbench": 0.797, "textvqa": 0.716, "fmt_pope": 1.00, "fmt_mmb": 1.00},
+  {"cfg": "width 20%", "block_M": 2428.3, "ppl": 19.342,  "pope": 0.810, "mmbench": 0.733, "textvqa": 0.539, "fmt_pope": 0.99, "fmt_mmb": 0.95},
+  {"cfg": "width 30%", "block_M": 2121.6, "ppl": 29.782,  "pope": 0.767, "mmbench": 0.623, "textvqa": 0.351, "fmt_pope": 0.91, "fmt_mmb": 0.50},
+  {"cfg": "width 40%", "block_M": 1814.9, "ppl": 81.353,  "pope": 0.553, "mmbench": 0.487, "textvqa": 0.176, "fmt_pope": 0.60, "fmt_mmb": 0.52},
+  {"cfg": "depth 10%", "block_M": 2677.2, "ppl": 9.969,   "pope": 0.607, "mmbench": 0.517, "textvqa": 0.318, "fmt_pope": 1.00, "fmt_mmb": 0.00},
+  {"cfg": "depth 20%", "block_M": 2328.0, "ppl": 17.322,  "pope": 0.527, "mmbench": 0.267, "textvqa": 0.109, "fmt_pope": 1.00, "fmt_mmb": 0.01},
+  {"cfg": "depth 30%", "block_M": 2095.2, "ppl": 36.955,  "pope": 0.507, "mmbench": 0.240, "textvqa": 0.019, "fmt_pope": 0.00, "fmt_mmb": 0.02},
+  {"cfg": "2:4",       "block_M": 3026.4, "ppl": 149.701, "pope": 0.637, "mmbench": 0.240, "textvqa": 0.004, "fmt_pope": 0.47, "fmt_mmb": 0.25}
+ ]}
