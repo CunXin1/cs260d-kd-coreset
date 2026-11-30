@@ -1,97 +1,138 @@
-# Which Data Heals a Pruned Model?
+# What Does Pruning Break, and What Brings It Back?
 
-CS 260D (Large-Scale Machine Learning, Fall 2026) course project.
+CS 260D (Large-Scale Machine Learning, Fall 2026) course project: damage maps and recovery laws for pruned LLMs.
 
-We structurally prune a small language model, which really makes it smaller and faster, and then recover its quality by **knowledge distillation (KD)** from the original model. The research question is **which data to distill on** when the data budget is small.
+Structured pruning really makes a language model smaller and faster, but quality drops sharply, and papers usually summarize the damage with one perplexity or average score. We ask:
+1. **What exactly breaks?** Do knowledge, math, code and instruction following degrade at the same rate, and how does this depend on model size and family?
+2. **What brings it back?** How does recovery depend on model size, pruning ratio, amount of recovery data, and which data is used?
 
-We adapt CRAIG (gradient coresets, Lecture 8) to the KD loss. The per-token gradient of `KL(p_teacher || p_student)` with respect to the student's logits is `p_s − p_t`, the analogue of CRAIG's `p − y`. We pick a weighted subset of the data whose gradients represent the whole pool, using facility location and greedy selection.
+See [proposal2.md](proposal2.md) for the full design, related work and plan, and [summary2.md](summary2.md) for the one-page version (Bruinlearn, Nov 30).
 
-See [proposal.md](proposal.md) for motivation, related work, preliminary results and the plan. [summary_onepage.md](summary_onepage.md) is the one-page version for the Nov 30 Bruinlearn submission.
+## Approach
 
-**Preliminary results** ([results/prelim.json](results/prelim.json)). OPT-125M with 50% of MLP channels removed; 128 of 2,000 C4 chunks; 150 KD steps.
+- **Models.** Four open families, 0.6B to 8B, all with gated MLPs. For the multimodal Gemma 4 and Ministral 3 checkpoints, the text study prunes only the language model.
+
+  | Family | Checkpoints |
+  |---|---|
+  | Qwen3 | 0.6B, 8B (non-thinking mode) |
+  | Llama-3 | 3.2-3B, 3.1-8B (Instruct) |
+  | Gemma 4 | E2B, E4B (it) |
+  | Ministral 3 | 3B, 8B (Instruct-2512-BF16) |
+
+  NVIDIA's Llama-3.1-Minitron-4B (Width / Depth) and their parent Llama-3.1-8B serve as an industrial pruned-and-distilled reference. They are only evaluated, never pruned or trained.
+- **Pruning.** Three methods, all used in practice and all giving real speed-ups.
+  - **Depth:** remove whole layers by Block Influence.
+  - **Width:** remove MLP channels by Wanda-sp score.
+  - **2:4 semi-structured:** Wanda score, run on sparse tensor cores.
+
+  Methods are compared at matched removal of decoder-block parameters: 15 / 25 / 35 / 45% for depth and width, and the fixed 50% for 2:4.
+- **Damage map.** For every capability, measure the retained fraction against the dense model, with multiple-choice scores taken above chance. Also record latency and memory.
+
+  | Capability | Benchmark (lm-eval task) |
+  |---|---|
+  | Knowledge | MMLU (`mmlu`) |
+  | Commonsense / reasoning | ARC-Challenge (`arc_challenge`), HellaSwag (`hellaswag`) |
+  | Math | GSM8K (`gsm8k`) |
+  | Code | MBPP (`mbpp`), HumanEval (`humaneval`) |
+  | Instruction following | IFEval (`ifeval`) |
+  | Language modeling | WikiText-2 (`wikitext`), held-out C4 (`kdcore/evaluate.py`) |
+
+- **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned student is then trained with bf16 LoRA on these answers (cross-entropy, optionally plus KL to the stored top-20). Teacher and student never share the GPU, so every model fits on one RTX 4090.
+- **Damage-aware data allocation.** Under a fixed budget of N prompts: uniform, damage-proportional, highest-damage, and damage-weighted coverage, F(S) = Σ_i d_i · max_{j∈S} s_ij.
+- **Recovery laws.** Recovered fraction (score_rec − score_pruned) / (score_dense − score_pruned) as a function of family × size × pruning method and level × budget (1k / 4k / 16k) × allocation rule.
+- **Vision extension** (Yidian Chen). What pruning does to vision in Gemma 4 / Ministral 3 (POPE, TextVQA, ChartQA, DocVQA, MMBench, MMMU via lmms-eval): language model vs. vision encoder vs. visual-token pruning, and whether text-only recovery brings vision back.
+
+## Pilot (done)
+
+OPT-125M with 50% of MLP channels removed, online KD on 128 of 2,000 C4 chunks, 150 steps, equal compute for every method ([results/prelim.json](results/prelim.json), [results/damage_fl.json](results/damage_fl.json)).
 
 | Recovery data | WikiText-2 ppl | C4 ppl |
 |---|---|---|
-| no recovery | 89.8 | 66.0 |
+| dense / no recovery | 27.6 / 89.8 | 26.7 / 66.0 |
 | random (2 seeds) | 63.6 – 65.5 | 43.0 – 43.4 |
-| highest KL (2 seeds) | **54.0 – 54.3** | 43.6 – 43.8 |
-| damage-weighted coverage (2 seeds, [results/damage_fl.json](results/damage_fl.json)) | 55.0 – 55.3 | 43.5 |
-| CRAIG-KD, weighted | 67.4 | 48.4 |
-| CRAIG-KD, unweighted | 58.4 | 43.5 |
+| highest teacher–student KL (2 seeds) | **54.0 – 54.3** | 43.6 – 43.8 |
+| damage-weighted coverage (2 seeds) | 55.0 – 55.3 | 43.5 |
+| CRAIG on the KD gradient, weighted | 67.4 | 48.4 |
+| same subset, unweighted | 58.4 | 43.5 |
 | whole pool (reference) | 51.4 | 40.8 |
+
+Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the data, but the gain shows on WikiText and not on C4: one perplexity number cannot tell what was repaired. This motivates the per-capability damage map.
+
+## Status (2026-11-29)
+
+- [x] Pilot on OPT-125M
+- [x] v2 proposal and summary
+- [x] Environment (Windows 11, RTX 4090, CUDA) and model downloads for the 8 v2 checkpoints and 3 references
+- [x] Pruning for the gated-MLP models (`kdcore/pruning/`: depth, width, 2:4), smoke-tested
+- [ ] lm-eval harness and damage map (four small models first, then the 8B-class models and the references)
+- [ ] Offline teacher answers + top-20 probabilities; bf16 LoRA recovery grid
+- [ ] Vision extension
+- [ ] Recovery curves and final report (Dec 11)
 
 ## Layout
 
 ```
 kdcore/
-  data.py        C4 candidate pool / calibration / held-out splits, WikiText-2 test
-  prune.py       structured pruning of OPT MLP channels (Wanda-sp style score, removes channels)
-  features.py    per-sequence KD-gradient proxy g = W_lm^T (p_s - p_t), KL, and embedding features
-  select.py      random, highest-KL, embedding k-means, CRAIG facility location (+ weights), gradient error
-  distill.py     KD recovery loop with optional per-sequence weights
-  sparsegpt.py   one-shot SparseGPT (with optional weighted Hessian) and magnitude-pruning baselines
+  models.py      PRUNED_MODELS (8) and REFERENCE_MODELS (3, evaluation only)
+  pruning/       v2 pruning for Qwen3 / Llama-3 / Gemma 4 / Ministral 3; prune(model, method, calib, target=...)
+    arch.py        load models; locate the language model, decoder layers and MLP projections
+    calibration.py calibration data (C4, GSM8K, MBPP, WikiText) for pruning scores
+    width.py       remove MLP channels (Wanda-sp score), physically shrinking the model
+    depth.py       remove whole decoder layers (Block Influence)
+    semistructured.py  2:4 sparsity (Wanda score)
+    stats.py       parameter counts and latency
+  data.py        C4 pool / calibration / held-out splits, WikiText-2
   evaluate.py    perplexity
+  select.py      random, top-k, k-means, facility location (+ weights), gradient error
+  features.py    pilot: KD-gradient proxy, KL and embedding features
+  distill.py     pilot: online KD loop
+  prune.py       pilot: OPT-only MLP-channel pruning
+  sparsegpt.py   pilot: one-shot SparseGPT and magnitude pruning
 scripts/
-  run_prelim.py          main experiment: prune -> select recovery data -> distill -> evaluate
-  oneshot_calibration.py one-shot (no training) pruning: magnitude vs SparseGPT, calibration size
-results/
-  prelim.json, prelim.log  preliminary results
+  download_models.py     download the 8 pruned + 3 reference models (~125GB)
+  prune_smoke.py         dense vs. width / depth / 2:4 on each model
+  run_prelim.py          pilot experiment: prune -> select -> distill -> evaluate
+  oneshot_calibration.py pilot: one-shot unstructured pruning baselines
+results/                 pilot results (prelim.json, damage_fl.json, logs)
 ```
 
 ## Setup
 
+Tested on Windows 11, RTX 4090 24GB, Python 3.12.
+
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cu132   # CUDA machines
+python -m venv .venv
+.venv/Scripts/activate            # Linux / macOS: source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cu132
 pip install -r requirements.txt
+huggingface-cli login             # the Llama repos are gated
 ```
 
-Notes for Apple Silicon:
-- On **macOS 14**, torch ≥ 2.15 crashes on MPS matrix multiplication. Use torch 2.11 or upgrade to macOS 15. Check with `python -c "import torch; a=torch.randn(4,4,device='mps'); print(a@a.T)"`.
-- Everything runs on a 16GB MacBook Air M3. KD recovery takes about 2.3 s/step (batch 4 × 512 tokens) and peaks around 9GB.
-- Prevent sleep during long runs: `caffeinate -i python scripts/run_prelim.py ...`. Closing the lid still suspends the run.
-
-On a CUDA machine or Colab, the same commands run unchanged; the device is picked automatically.
+Windows notes:
+- Open text files with `encoding="utf-8"`; the default codec is GBK.
+- Triton and vLLM do not run natively; the "triton not found" warning is harmless. Use HF `generate`, or WSL for vLLM.
+- lm-eval's code-execution metric (HumanEval / MBPP) does not support Windows; run those two tasks in WSL.
 
 ## Run
 
 ```bash
-# Main preliminary experiment (~70 min on an M3): 7 selection methods, budget 128 of a 2000-chunk C4 pool
-python scripts/run_prelim.py --out results/prelim.json
+# Download all v2 models into the HF cache, or name specific repos
+python scripts/download_models.py
+python scripts/download_models.py Qwen/Qwen3-0.6B
 
-# Faster smoke test (~8 min)
+# Pruning smoke test on one model
+python scripts/prune_smoke.py --models Qwen/Qwen3-0.6B --out results/prune_smoke.json
+
+# Pilot: smoke test (~1 min on a 4090), and the full run
 python scripts/run_prelim.py --pool 40 --budget 8 --steps 4 --wiki_segments 2 --out /tmp/tiny.json
-
-# Pick methods / budgets
-python scripts/run_prelim.py --methods random_s0 craig_kd --budget 64 --out results/b64.json
-
-# One-shot unstructured pruning baselines (full WikiText-2 test, ~2 min per eval)
-python scripts/oneshot_calibration.py --method magnitude
-python scripts/oneshot_calibration.py --method sparsegpt --nsamples 16 128
+python scripts/run_prelim.py --out results/prelim.json
 ```
-
-Pool features are cached in `results/cache/` (git-ignored), so re-runs with the same pool skip the feature pass.
-
-Selection methods in `run_prelim.py`:
-
-| name | what it picks | weights |
-|---|---|---|
-| `random_s{seed}` | uniform random subset | uniform |
-| `high_kl` | the B sequences with the largest teacher–student KL ("most degraded first") | uniform |
-| `kmeans_emb` | point nearest each k-means centroid in teacher-embedding space | uniform |
-| `craig_kd` | facility location in KD-gradient space (**ours**) | cluster sizes |
-| `craig_kd_unweighted` | same subset as `craig_kd` (ablation) | uniform |
-| `damage_fl` | damage-weighted coverage: facility location with each pool point weighted by its KL | uniform |
-| `full_pool` | no selection: stream through the whole pool (reference, uses more data) | uniform |
-
-All methods use the same number of KD steps, so compute is equal and only the data differs. Append `:sN` to a method name to rerun it with training seed N, e.g. `--methods high_kl:s1 damage_fl:s1`.
 
 ## Team
 
-| member | responsibility |
+| Member | Responsibility |
 |---|---|
-| _TBD_ | compression pipeline and evaluation |
-| _TBD_ | selection algorithms (facility location, lazy greedy) |
-| _TBD_ | theory: CRAIG bound for KD and gradient-error diagnostics |
-| _TBD_ | baselines and ablations |
-| _TBD_ | scaling to other models (Pythia / Qwen2.5-0.5B), chat demo, writing |
+| _TBD_ | pruning pipeline and damage map |
+| _TBD_ | offline teacher and LoRA recovery |
+| _TBD_ | data allocation and selection |
+| Yidian Chen | vision extension (§2.6) |

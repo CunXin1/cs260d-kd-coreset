@@ -3,29 +3,47 @@
 CS 260D (UCLA, Fall 2026) course project on pruning LLMs and recovering them with data.
 
 ## Project
-- **v1 (done, pilot).** `proposal.md`, `summary_onepage.md`, results in `results/`. OPT-125M with 50% of MLP channels pruned, online KD recovery, and a comparison of data-selection methods (random, highest-KL, CRAIG-KD, damage-weighted coverage). Keep these files unchanged; they are the record of the pilot.
+- **v1 (done, pilot).** Results in `results/`, summarized in §4 of `proposal2.md` (the v1 proposal and summary were removed; they are in git history). OPT-125M with 50% of MLP channels pruned, online KD recovery, and a comparison of data-selection methods (random, highest-KL, CRAIG-KD, damage-weighted coverage). Keep `results/` unchanged; it is the record of the pilot.
 - **v2 (current direction).** `proposal2.md`, `summary2.md`. *What does pruning break, and what brings it back?*
-  - **Damage map.** Structured MLP-channel pruning (keep ratios 0.75 / 0.6 / 0.5 / 0.35), then per-capability retained fraction via lm-eval: MMLU, ARC-C, HellaSwag, GSM8K, MBPP/HumanEval, IFEval, perplexity.
-  - **Recovery without an online teacher.** The dense model answers prompts offline; we store the answers plus the top-20 token probabilities. The pruned student is then trained with LoRA / QLoRA. Teacher and student never share the GPU.
-  - **Damage-aware data allocation.** Compare uniform, damage-proportional, highest-damage and damage-weighted coverage.
-  - **Recovery laws.** Recovered fraction as a function of family × size × keep ratio × budget × allocation rule.
-  - **Vision extension (§2.6, owned by Yidian Chen).** Pruning effects on the vision of Gemma 4 / Ministral 3: language model vs. vision encoder vs. visual-token pruning, and whether text-only recovery brings vision back.
-- **Models (cap 8B).**
-  - Qwen3: 0.6B, 1.7B, 4B, 8B
-  - Llama: 3.2-1B, 3.2-3B, 3.1-8B (Instruct)
-  - Gemma 4: E2B, E4B (it)
-  - Ministral 3: 3B, 8B (Instruct-2512-BF16, by Mistral AI)
+  - **Pruning methods.** Three methods in `kdcore/pruning/`:
+    - **depth:** remove whole layers by Block Influence;
+    - **width:** remove MLP channels by Wanda-sp score;
+    - **2:4:** semi-structured sparsity by Wanda score.
 
-  Gemma 4 and Ministral 3 are multimodal checkpoints; the text study prunes only their language model.
+    No attention-head pruning. Methods are compared at matched removal of decoder-block parameters: 15 / 25 / 35 / 45% for depth and width, and the fixed 50% for 2:4.
+  - **Damage map.** Per-capability retained fraction via lm-eval: MMLU, ARC-C, HellaSwag, GSM8K, MBPP/HumanEval, IFEval, perplexity. Also record latency and memory.
+    - Do not use perplexity as a damage measure for Gemma 4. The dense it-checkpoint already scores about 220 on WikiText-2, and pruning can lower it.
+  - **Recovery without an online teacher.** The dense model answers prompts offline; we store the answers plus the top-20 token probabilities. The pruned student is then trained with bf16 LoRA (no QLoRA: 4-bit quantization would add its own damage). Teacher and student never share the GPU.
+  - **Damage-aware data allocation.** Compare uniform, damage-proportional, highest-damage and damage-weighted coverage.
+  - **Recovery laws.** Recovered fraction as a function of family × size × pruning method and level × budget × allocation rule.
+  - **Vision extension (§2.6, owned by Yidian Chen).** Pruning effects on the vision of Gemma 4 / Ministral 3: language model vs. vision encoder vs. visual-token pruning, and whether text-only recovery brings vision back.
+- **Models.** The single source of truth is `kdcore/models.py`.
+  - **Pruned (8):** `PRUNED_MODELS`.
+    - Qwen3: 0.6B, 8B
+    - Llama: 3.2-3B, 3.1-8B (Instruct)
+    - Gemma 4: E2B, E4B (it)
+    - Ministral 3: 3B, 8B (Instruct-2512-BF16, by Mistral AI)
+
+    Gemma 4 and Ministral 3 are multimodal checkpoints; the text study prunes only their language model.
+  - **Reference, evaluation only (3):** `REFERENCE_MODELS`. Llama-3.1-8B base, Llama-3.1-Minitron-4B-Width-Base and Llama-3.1-Minitron-4B-Depth-Base. They are never pruned or trained, and `kdcore.pruning.prune` refuses them.
+  - **Removed from the study:** Qwen3-1.7B, Qwen3-4B and Llama-3.2-1B. Do not support or test them.
 - **Deadlines.** One-page summary to Bruinlearn on Nov 30, 2026. Final report on Dec 11, 2026.
 
 ## Code layout
 ```
-kdcore/   data.py (C4 pool / WikiText-2), prune.py (OPT-only MLP-channel pruning), features.py (KD-gradient proxy, KL),
-          select.py (selection methods), distill.py (online KD loop), sparsegpt.py, evaluate.py (perplexity)
-scripts/  run_prelim.py (v1 experiment), oneshot_calibration.py, download_models.py (v2 model set)
+kdcore/   models.py (PRUNED_MODELS / REFERENCE_MODELS), data.py (C4 pool / WikiText-2), evaluate.py (perplexity),
+          select.py (selection methods)
+kdcore/pruning/  v2 pruning: arch.py (load model, find language model / layers / MLP), calibration.py (C4 / GSM8K / MBPP /
+          WikiText calibration, bos_first), width.py, depth.py, semistructured.py (2:4), stats.py (params, latency)
+          Entry point: prune(model, "width" | "depth" | "2:4", calib, target=...)
+kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
+scripts/  download_models.py, prune_smoke.py (dense vs. 3 methods per model), run_prelim.py + oneshot_calibration.py (pilot)
 ```
-`prune.py` and `sparsegpt.py` assume OPT (`model.model.decoder.layers`, `fc1`/`fc2`). v2 needs gated-MLP support: `model.model.layers`, `mlp.gate_proj` / `up_proj` / `down_proj`. For multimodal checkpoints, the language model is nested inside the wrapper.
+Pruning implementation notes:
+- **Removed layers.** Depth pruning replaces a layer with a pass-through `SkippedLayer` rather than deleting it, so layer indices stay valid. Gemma 4 indexes its per-layer embeddings, `layer_types` and KV sharing by layer position. Depth pruning never removes the first layer, the last layer, or Gemma's KV "store" layers.
+- **Pruned models are not saved.** They cannot be reloaded with `from_pretrained`. Re-apply the pruning from the returned recipe (kept channels / removed layers) instead.
+- **BOS token.** Gemma needs a leading BOS. `load_calibration` already does this; apply `bos_first()` to any token chunks you evaluate.
+- **2:4 acceleration.** `semistructured.prune(..., accelerate=True)` converts the weights to sparse tensor-core format. This has not been verified on Windows yet.
 
 ## Environment
 - **Machine.** Windows 11, RTX 4090 24GB, driver CUDA 13.3. The school cluster can be requested for larger grids.
@@ -41,7 +59,7 @@ scripts/  run_prelim.py (v1 experiment), oneshot_calibration.py, download_models
 ## Commands
 ```bash
 .venv/Scripts/python scripts/run_prelim.py --pool 40 --budget 8 --steps 4 --wiki_segments 2 --out <scratch>/tiny.json  # smoke test, ~1 min
-.venv/Scripts/python scripts/download_models.py [repo ids...]   # all v2 models by default (~107GB)
+.venv/Scripts/python scripts/download_models.py [repo ids...]   # 8 pruned + 3 reference models by default (~125GB)
 ```
 
 ## Git
@@ -52,11 +70,14 @@ scripts/  run_prelim.py (v1 experiment), oneshot_calibration.py, download_models
 - [x] v1 pilot on OPT-125M, with results in `results/`
 - [x] v2 proposal and summary, including the vision extension (pushed to `personal`)
 - [x] Environment: venv with the latest packages, CUDA verified, smoke test passes on the 4090
-- [x] UTF-8 fix in `kdcore/data.py`; updated `requirements.txt` and README setup (not yet committed)
-- [ ] Download all 11 v2 models (`scripts/download_models.py`, in progress)
-- [ ] Submit the one-page summary (Nov 30): fill in team names, verify citations (Self-Data Distillation, LLM-KICK), decide between v1 and v2
-- [ ] Port pruning to gated-MLP models (Qwen3 / Llama / Gemma 4 / Ministral 3); smoke test on Qwen3-0.6B
-- [ ] lm-eval harness and the damage map (≤2B models first, then 3–8B)
-- [ ] Offline teacher generation (answers + top-20 probabilities) and the LoRA / QLoRA recovery grid
+- [x] UTF-8 fix in `kdcore/data.py`; updated `requirements.txt` and README setup
+- [x] All 8 pruned and 3 reference models downloaded and load-tested on the 4090 (max 18GB, Ministral-3-8B)
+- [x] `kdcore/pruning/` with depth / width / 2:4, smoke-tested on Qwen3-0.6B, Llama-3.2-3B, Gemma-4-E2B and Ministral-3-3B
+  - Width hurts least at matched removal; depth decodes fastest.
+  - Block Influence collapses Gemma-4-E2B, because it removes the KV-sharing tail layers.
+- [ ] Submit the one-page summary (Nov 30): fill in team names, verify citations (Self-Data Distillation, LLM-KICK); submitting v2 (`summary2.md`)
+- [ ] Verify the 2:4 sparse tensor-core speed-up (`accelerate=True`)
+- [ ] lm-eval harness and the damage map (four small models first, then the four 8B-class models and the references)
+- [ ] Offline teacher generation (answers + top-20 probabilities) and the bf16 LoRA recovery grid
 - [ ] Vision extension (Yidian Chen)
 - [ ] Recovery curves, analysis, final report (Dec 11)

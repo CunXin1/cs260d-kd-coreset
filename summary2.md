@@ -9,18 +9,25 @@ The goal is practical rules: how far a model can be pruned, how much recovery da
 
 **Approach.**
 - **Models.** Four open families, 0.6B to 8B, all with gated MLPs, so one pruning implementation covers them. For the multimodal Gemma 4 and Ministral 3 checkpoints we prune only the language model.
-  - Qwen3: 0.6B, 1.7B, 4B, 8B
-  - Llama-3: 3.2-1B, 3.2-3B, 3.1-8B
+  - Qwen3: 0.6B, 8B
+  - Llama-3: 3.2-3B, 3.1-8B
   - Gemma 4: E2B, E4B
   - Ministral 3: 3B, 8B
-- **Damage map.** We prune MLP channels to keep ratios 0.75–0.35 and measure the retained fraction of each capability: MMLU, ARC-C, HellaSwag, GSM8K, MBPP/HumanEval, IFEval and perplexity.
-- **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned model is then trained with LoRA (QLoRA at 8B) on these answers. Teacher and student never share the GPU, so every model fits on one RTX 4090.
+  - Reference only (evaluated, not pruned or trained): NVIDIA's Llama-3.1-Minitron-4B Width / Depth and their parent Llama-3.1-8B. Scores are compared as retained fractions relative to each parent.
+- **Pruning methods.** Three methods, all used in practice and all giving real speed-ups:
+  - depth: remove whole layers by Block Influence;
+  - width: remove MLP channels by Wanda-sp score;
+  - 2:4 semi-structured sparsity: Wanda score, run on sparse tensor cores.
+
+  Methods are compared at matched removal of block parameters: 15–45% for depth and width, and the fixed 50% for 2:4.
+- **Damage map.** For each model and pruning setting we measure the retained fraction of each capability (MMLU, ARC-C, HellaSwag, GSM8K, MBPP/HumanEval, IFEval and perplexity), plus latency and memory.
+- **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned model is then trained with bf16 LoRA on these answers. Teacher and student never share the GPU, so every model fits on one RTX 4090.
 - **Damage-aware data allocation.** Under a fixed budget, we compare four rules:
   - uniform data;
   - allocation proportional to each capability's damage;
   - highest-damage prompts;
   - damage-weighted coverage, a facility location F(S) = Σ_i d_i · max_{j∈S} s_ij.
-- **Recovery laws.** We vary family × size × keep ratio × budget (1k–16k prompts) × allocation rule and measure the recovered fraction of each capability.
+- **Recovery laws.** We vary family × size × pruning method and level × budget (1k–16k prompts) × allocation rule and measure the recovered fraction of each capability.
 - **Vision extension.** Gemma 4 and Ministral 3 are vision-language models, so we also ask what pruning does to seeing:
   - Does pruning the language model hurt vision (POPE, TextVQA, ChartQA, MMBench, MMMU) more than text?
   - Is it safer to prune the language model, the vision encoder, or the visual tokens?
@@ -52,12 +59,13 @@ What we learned:
 - **CRAIG's cluster-size weights fail under Adam.** They let a few sequences dominate the updates.
 
 **Plan (by Dec 11).**
-- **Nov 30 – Dec 2:** port pruning to all four families; damage map for the ≤2B models.
-- **Dec 3 – 5:** damage map for the 3–8B models; generate teacher answers.
-- **Dec 5 – 9:** full LoRA recovery grid on Qwen3, selected points on the other families. Denser grids on the school cluster if granted.
+- **Nov 29 (done):** depth, width and 2:4 pruning ported to all four families and smoke-tested.
+- **Nov 30 – Dec 2:** lm-eval setup; damage map for the four small models.
+- **Dec 3 – 5:** damage map for the four 8B-class models and the references; generate teacher answers.
+- **Dec 5 – 9:** LoRA recovery grid: full for width pruning on Qwen3, selected points for the other methods and families. Denser grids on the school cluster if granted.
 - **Dec 10 – 11:** recovery curves, cross-family comparison, report.
 - **In parallel (Dec 1 – 9):** vision extension on Gemma 4 and Ministral 3, run by Yidian Chen.
 
 **Fallbacks.**
 - If LoRA cannot recover heavy pruning, we report that limit and use full fine-tuning on the small models.
-- If time is short, we drop the recovery grids for Ministral 3 and Gemma 4 first and keep their damage maps.
+- If time is short, we drop the recovery points for depth and 2:4 first, then the recovery grids for Ministral 3 and Gemma 4. All damage maps stay.

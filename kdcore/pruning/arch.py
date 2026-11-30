@@ -1,0 +1,55 @@
+"""Model adapters: load any of the v2 models and locate the parts that pruning touches.
+
+Covers Qwen3, Llama-3, Gemma 4 and Ministral 3 (and OPT-style models have their own kdcore/prune.py).
+For multimodal checkpoints (Gemma 4, Ministral 3) only the language model is returned; the vision and
+audio towers are left untouched.
+"""
+import torch
+import torch.nn as nn
+from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+
+
+def load_model(name, dtype=torch.bfloat16, device="cuda"):
+    # Ministral 3 ships a tokenizer regex that mis-tokenizes some text unless this flag is set
+    tok_kw = {"fix_mistral_regex": True} if "mistral" in name.lower() else {}
+    tok = AutoTokenizer.from_pretrained(name, **tok_kw)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, device_map=device)
+    except ValueError:  # Ministral 3 only registers an image-text-to-text class
+        model = AutoModelForImageTextToText.from_pretrained(name, dtype=dtype, device_map=device)
+    model.eval()
+    return model, tok
+
+
+def language_model(model):
+    """The decoder stack: Qwen/Llama have model.model; Gemma 4 / Ministral 3 nest it as model.model.language_model."""
+    inner = getattr(model, "model", model)
+    return getattr(inner, "language_model", inner)
+
+
+def decoder_layers(model):
+    return language_model(model).layers
+
+
+def is_skipped(layer):
+    return getattr(layer, "skipped", False)
+
+
+def live_layers(model):
+    """(index, layer) for decoder layers that depth pruning has not removed."""
+    return [(i, l) for i, l in enumerate(decoder_layers(model)) if not is_skipped(l)]
+
+
+def mlp_projections(layer):
+    """(gate_proj, up_proj, down_proj) of a gated MLP (SwiGLU / GeGLU): down(act(gate(x)) * up(x))."""
+    mlp = layer.mlp
+    return mlp.gate_proj, mlp.up_proj, mlp.down_proj
+
+
+def block_linears(layer):
+    """All nn.Linear modules inside one decoder layer, with their names (attention, MLP, Gemma per-layer gates)."""
+    return [(n, m) for n, m in layer.named_modules() if isinstance(m, nn.Linear)]
+
+
+def model_device(model):
+    return next(model.parameters()).device

@@ -3,17 +3,17 @@
 Llama repos are gated: accept the license on huggingface.co and run `huggingface-cli login` first.
 """
 import argparse
+import sys
+from pathlib import Path
 
 from huggingface_hub import snapshot_download
 
-MODELS = [
-    "Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", "Qwen/Qwen3-4B", "Qwen/Qwen3-8B",
-    "meta-llama/Llama-3.2-1B-Instruct", "meta-llama/Llama-3.2-3B-Instruct", "meta-llama/Llama-3.1-8B-Instruct",
-    "google/gemma-4-E2B-it", "google/gemma-4-E4B-it",
-    "mistralai/Ministral-3-3B-Instruct-2512-BF16", "mistralai/Ministral-3-8B-Instruct-2512-BF16",
-]
-# skip duplicate weight formats: Meta's original/ checkpoints and Mistral's consolidated.safetensors
-IGNORE = ["original/*", "consolidated.safetensors", "*.pth", "*.gguf"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from kdcore.models import PRUNED_MODELS, REFERENCE_MODELS  # noqa: E402
+
+MODELS = PRUNED_MODELS + REFERENCE_MODELS
+# skip duplicate weight formats: Meta's original/ checkpoints, Mistral's consolidated.safetensors, NeMo checkpoints
+IGNORE = ["original/*", "consolidated.safetensors", "*.pth", "*.gguf", "nemo/*", "*.nemo"]
 
 p = argparse.ArgumentParser()
 p.add_argument("models", nargs="*", default=MODELS)
