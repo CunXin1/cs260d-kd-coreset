@@ -103,8 +103,11 @@ def _kv_bytes_per_token(model):
     return total * 2
 
 
-def auto_batch(model, seq_len, cap=64, reserve_gb=3.0, overhead=1.5):
-    """Largest generation batch whose KV cache fits in the free GPU memory, at most `cap`."""
+def auto_batch(model, seq_len, cap=64, reserve_gb=2.0, overhead=1.3):
+    """Largest generation batch whose KV cache fits in the free GPU memory, at most `cap`. PyTorch's cache is
+    released first: memory it holds but does not use would otherwise count as taken and shrink the batch to 1-2
+    (an 8B model then needs 30+ minutes for the suite)."""
+    torch.cuda.empty_cache()
     free, _ = torch.cuda.mem_get_info()
     per_seq = _kv_bytes_per_token(model) * seq_len * overhead
     return int(max(1, min(cap, (free - reserve_gb * 1e9) // per_seq)))
@@ -118,18 +121,26 @@ def generate(model, tok, prompts, max_new_tokens, batch_size=None, stop=None):
     encoded = [_with_bos(tok, tok(p, add_special_tokens=False).input_ids) for p in prompts]
     order = sorted(range(len(prompts)), key=lambda i: -len(encoded[i]))
     outs = [None] * len(prompts)
-    b = 0
+    b, shrink = 0, 1
     while b < len(order):
-        bs = batch_size or auto_batch(model, len(encoded[order[b]]) + max_new_tokens)
+        bs = max(1, (batch_size or auto_batch(model, len(encoded[order[b]]) + max_new_tokens)) // shrink)
         idx = order[b:b + bs]
-        b += bs
         L = max(len(encoded[i]) for i in idx)
         x = torch.tensor([[pad] * (L - len(encoded[i])) + encoded[i] for i in idx], device=_device(model))
         mask = torch.tensor([[0] * (L - len(encoded[i])) + [1] * len(encoded[i]) for i in idx], device=x.device)
-        y = model.generate(input_ids=x, attention_mask=mask, max_new_tokens=max_new_tokens, do_sample=False,
-                           pad_token_id=pad, top_p=None, top_k=None, temperature=None,
-                           stopping_criteria=StoppingCriteriaList([RepetitionStop(L)]),
-                           **({"stop_strings": stop, "tokenizer": tok} if stop else {}))
+        try:
+            y = model.generate(input_ids=x, attention_mask=mask, max_new_tokens=max_new_tokens, do_sample=False,
+                               pad_token_id=pad, top_p=None, top_k=None, temperature=None,
+                               stopping_criteria=StoppingCriteriaList([RepetitionStop(L)]),
+                               **({"stop_strings": stop, "tokenizer": tok} if stop else {}))
+        except torch.cuda.OutOfMemoryError:
+            if bs == 1:
+                raise
+            del x, mask
+            torch.cuda.empty_cache()
+            shrink *= 2  # the estimate was too optimistic: retry this batch at half the size
+            continue
+        b += bs
         for k, i in enumerate(idx):
             outs[i] = tok.decode(y[k, L:], skip_special_tokens=True)
     return outs
