@@ -95,6 +95,19 @@ Pruning a setting takes minutes, recovering it hours. So the damage map picks tw
 Both are recovered at N = 1k / 4k / 16k prompts (36 runs over 6 models); the four rules are compared on two
 models at one budget (8 runs). The final answer per model is its best setting after recovery.
 
+## Running the whole grid
+
+```bash
+python scripts/pick_candidates.py                  # results/damage_map/candidates.{json,md}, tradeoff.png
+python scripts/run_recovery_grid.py --compare_models Qwen/Qwen3-1.7B mistralai/Ministral-3-3B-Instruct-2512-BF16
+python scripts/analyze_recovery.py                 # results/recovery/summary.md, curves.png, rules.png
+```
+
+`run_recovery_grid.py` generates missing teacher answers first, skips finished runs, and lists every run it could
+not do in `results/recovery/skipped.md`. `analyze_recovery.py` reports, per capability, the recovered fraction
+(kept after − kept before) / (1 − kept before) and fits it against log2(budget): the slope is the gain per
+doubling of the recovery data.
+
 ## Commands
 
 ```bash

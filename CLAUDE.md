@@ -53,6 +53,11 @@ scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_diffi
           (eval every recipe), plot_damage_map.py (7-axis radars + scores.md -> results/damage_map/),
           build_recovery_pool.py, generate_teacher.py (3000 prompts per capability by default), recover.py (one
           recovery run: select data, LoRA, merge, evaluate -> results/recovery/<model>/<tag>/<rule>_<budget>.json),
+          pick_candidates.py (accuracy-first / speed-first per model -> results/damage_map/candidates.*),
+          run_recovery_grid.py (candidates x budgets + rule comparison; skips in results/recovery/skipped.md),
+          analyze_recovery.py (recovered fraction, curves, log-budget laws), measure_speed.py (idle-GPU speed,
+          2:4 sparse kernels), compare_references.py (industrial children vs. parents), calib_ablation.py,
+          md_to_docx.py (summary.docx),
           run_prelim.py + oneshot_calibration.py (pilot)
 results/  pilot files; eval/<model>/<tag>.json (eval_v1/: the 680-question suite); pruning/<model>/<tag>.json; pruning_v1/ (first pruning version for the
           6 models: Block Influence depth, no width compensation, 15-45% grid); damage_map/

@@ -105,8 +105,15 @@ scripts/
   run_damage_map.py      evaluate every saved recipe
   plot_damage_map.py     7-axis radars and score tables -> results/damage_map/
   build_recovery_pool.py rebuild data/recovery_pool.jsonl
+  pick_candidates.py     two recovery candidates per model from the damage map + trade-off plot
   generate_teacher.py    dense model answers recovery prompts offline -> checkpoints/teacher/<model>/
   recover.py             LoRA recovery of one pruned setting, then evaluation -> results/recovery/
+  run_recovery_grid.py   all candidates x budgets (+ allocation-rule comparison), resumable
+  analyze_recovery.py    recovered fraction per capability, recovery curves and laws, rule comparison
+  measure_speed.py       speed and memory of every setting on an idle GPU (+ 2:4 sparse kernels)
+  compare_references.py  Minitron / Ministral vs. their parents, next to our pruning
+  calib_ablation.py      C4 vs. chat-format calibration
+  md_to_docx.py          summary.md -> summary.docx
   run_prelim.py          pilot experiment: prune -> select -> distill -> evaluate
   oneshot_calibration.py pilot: one-shot unstructured pruning baselines
 results/                 pilot results (prelim.json, damage_fl.json, logs); eval/, pruning/ (pruning_v1/: first
