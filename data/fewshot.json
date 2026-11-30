@@ -1,0 +1,272 @@
+{
+ "gsm8k": [
+  [
+   "Fernanda purchased six audiobooks from Audible to listen to from her audible app. If each audiobook was 30 hours long and she listened to 2 hours of an audiobook each day, calculate the total time it took her to finish the six audiobooks?\n\nSolve the problem step by step. End with a final line of the form '#### <number>'.",
+   "To finish an audiobook 30 hours long, listening to 2 hours of each audiobook a day, Fernanda took 30 hours / 2 hours/day =15 days to finish one audiobook.\nIf she purchased 6 audiobooks, the total number of days she will take to finish all the audiobooks is 6 audiobooks * 15 days/audiobook = 90 days\n#### 90"
+  ],
+  [
+   "Trent walked 4 blocks from his house to the bus stop. He rode the bus 7 blocks to the library. Later, he came home the same way. How many blocks did Trent travel in all?\n\nSolve the problem step by step. End with a final line of the form '#### <number>'.",
+   "On the way to the library, Trent went 4 blocks + 7 blocks = 11 blocks.\nTrent came home the same way so he went 11 blocks + 11 blocks = 22 blocks.\n#### 22"
+  ],
+  [
+   "Olivia pays 4 quarters for chips and 12 quarters for soda. How many dollars does she pay in total?\n\nSolve the problem step by step. End with a final line of the form '#### <number>'.",
+   "4 quarters equals to 4 / 4 = $1.\n12 quarters equals to 12 / 4= $3.\nShe pays 1 + 3 = $4 in total.\n#### 4"
+  ],
+  [
+   "Wendy works at a chocolate factory packing chocolates.  She can package 2 dozen chocolates in 5 minutes.  How many individual chocolates can she package in 4 hours?\n\nSolve the problem step by step. End with a final line of the form '#### <number>'.",
+   "There are 60 minutes in an hour and she packs chocolate in 5-minute increments. So that's 60/5 = 12 5 minute increments in 1 hour\n12 chocolates make 1 dozen and she packages 2 dozen in 5 minutes so that's 12*2 = 24 chocolates in 5 minutes\n12 5 minute increments are in an hour and she packages 24 chocolates in 5 minutes so she can package 12*24 = 288 individual chocolates in 1 hour\nIf she packages 288 individual chocolates in 1 hour then in 4 hours she can package 288*4 = 1,152 individual chocolates\n#### 1152"
+  ],
+  [
+   "Gina is figuring out how much she'll have to spend on college this year. She's taking 14 credits that cost $450 each, and she has to pay $120 for each of her 5 textbooks plus a $200 facilities fee. How much will Gina spend in total?\n\nSolve the problem step by step. End with a final line of the form '#### <number>'.",
+   "First, find out how much will Gina pay for tuition by multiplying her number of credits by the cost per credit: 14 * 450 = $6300.\nThen find out how much she pays for textbooks by multiplying the number of books by the cost per book: 5 * 120 = $600.\nFinally, add up all Gina's costs to find the total of 6300 + 600 + 200 = $7100.\n#### 7100"
+  ]
+ ],
+ "single_digit_three_ops": [
+  [
+   "What is (3 - 1) + 1? Answer with just the number.",
+   "3"
+  ],
+  [
+   "What is (9 * 4) - 2? Answer with just the number.",
+   "34"
+  ],
+  [
+   "What is (7 - 2) - 8? Answer with just the number.",
+   "-3"
+  ],
+  [
+   "What is (7 - 3) + 3? Answer with just the number.",
+   "7"
+  ],
+  [
+   "What is (9 - 1) - 5? Answer with just the number.",
+   "3"
+  ]
+ ],
+ "two_digit_addition": [
+  [
+   "What is 38 plus 84? Answer with just the number.",
+   "122"
+  ],
+  [
+   "What is 45 plus 49? Answer with just the number.",
+   "94"
+  ],
+  [
+   "What is 27 plus 28? Answer with just the number.",
+   "55"
+  ],
+  [
+   "What is 78 plus 90? Answer with just the number.",
+   "168"
+  ],
+  [
+   "What is 93 plus 57? Answer with just the number.",
+   "150"
+  ]
+ ],
+ "two_digit_subtraction": [
+  [
+   "What is 98 minus 33? Answer with just the number.",
+   "65"
+  ],
+  [
+   "What is 99 minus 84? Answer with just the number.",
+   "15"
+  ],
+  [
+   "What is 60 minus 23? Answer with just the number.",
+   "37"
+  ],
+  [
+   "What is 70 minus 95? Answer with just the number.",
+   "-25"
+  ],
+  [
+   "What is 33 minus 59? Answer with just the number.",
+   "-26"
+  ]
+ ],
+ "two_digit_multiplication": [
+  [
+   "What is 31 times 64? Answer with just the number.",
+   "1984"
+  ],
+  [
+   "What is 6 times 76? Answer with just the number.",
+   "456"
+  ],
+  [
+   "What is 11 times 82? Answer with just the number.",
+   "902"
+  ],
+  [
+   "What is 86 times 1? Answer with just the number.",
+   "86"
+  ],
+  [
+   "What is 77 times 14? Answer with just the number.",
+   "1078"
+  ]
+ ],
+ "five_digit_addition": [
+  [
+   "What is 30901 plus 58367? Answer with just the number.",
+   "89268"
+  ],
+  [
+   "What is 26733 plus 52942? Answer with just the number.",
+   "79675"
+  ],
+  [
+   "What is 2020 plus 17107? Answer with just the number.",
+   "19127"
+  ],
+  [
+   "What is 97234 plus 97277? Answer with just the number.",
+   "194511"
+  ],
+  [
+   "What is 83929 plus 81935? Answer with just the number.",
+   "165864"
+  ]
+ ],
+ "five_digit_subtraction": [
+  [
+   "What is 61980 minus 61463? Answer with just the number.",
+   "517"
+  ],
+  [
+   "What is 23545 minus 71217? Answer with just the number.",
+   "-47672"
+  ],
+  [
+   "What is 21748 minus 60183? Answer with just the number.",
+   "-38435"
+  ],
+  [
+   "What is 75987 minus 27186? Answer with just the number.",
+   "48801"
+  ],
+  [
+   "What is 91890 minus 18363? Answer with just the number.",
+   "73527"
+  ]
+ ],
+ "3dx2d_multiplication": [
+  [
+   "What is 970 times 73? Answer with just the number.",
+   "70810"
+  ],
+  [
+   "What is 718 times 24? Answer with just the number.",
+   "17232"
+  ],
+  [
+   "What is 914 times 16? Answer with just the number.",
+   "14624"
+  ],
+  [
+   "What is 547 times 25? Answer with just the number.",
+   "13675"
+  ],
+  [
+   "What is 142 times 65? Answer with just the number.",
+   "9230"
+  ]
+ ],
+ "3dx3d_multiplication": [
+  [
+   "What is 161 times 694? Answer with just the number.",
+   "111734"
+  ],
+  [
+   "What is 553 times 523? Answer with just the number.",
+   "289219"
+  ],
+  [
+   "What is 740 times 209? Answer with just the number.",
+   "154660"
+  ],
+  [
+   "What is 438 times 304? Answer with just the number.",
+   "133152"
+  ],
+  [
+   "What is 241 times 731? Answer with just the number.",
+   "176171"
+  ]
+ ],
+ "4dx3d_multiplication": [
+  [
+   "What is 2839 times 243? Answer with just the number.",
+   "689877"
+  ],
+  [
+   "What is 9107 times 391? Answer with just the number.",
+   "3560837"
+  ],
+  [
+   "What is 3593 times 924? Answer with just the number.",
+   "3319932"
+  ],
+  [
+   "What is 7467 times 924? Answer with just the number.",
+   "6899508"
+  ],
+  [
+   "What is 6190 times 109? Answer with just the number.",
+   "674710"
+  ]
+ ],
+ "mixed_expression": [
+  [
+   "What is (221 + 109) * 81 - 540? Answer with just the number.",
+   "26190"
+  ],
+  [
+   "What is (850 + 631) * 62 - 175? Answer with just the number.",
+   "91647"
+  ],
+  [
+   "What is (183 + 583) * 13 - 623? Answer with just the number.",
+   "9335"
+  ],
+  [
+   "What is (607 + 405) * 91 - 249? Answer with just the number.",
+   "91843"
+  ],
+  [
+   "What is (208 + 758) * 84 - 609? Answer with just the number.",
+   "80535"
+  ]
+ ],
+ "mbpp": [
+  [
+   "Write a python function to count the total unset bits from 1 to n.\nYour code should pass this test:\nassert count_Unset_Bits(2) == 1\n\nReturn the complete function in a single ```python code block, with no explanation.",
+   "```python\ndef count_Unset_Bits(n) :  \r\n    cnt = 0;  \r\n    for i in range(1,n + 1) : \r\n        temp = i;  \r\n        while (temp) :  \r\n            if (temp % 2 == 0) : \r\n                cnt += 1;  \r\n            temp = temp // 2;  \r\n    return cnt;\n```"
+  ],
+  [
+   "Write a python function to find sum of all prime divisors of a given number.\nYour code should pass this test:\nassert Sum(60) == 10\n\nReturn the complete function in a single ```python code block, with no explanation.",
+   "```python\ndef Sum(N): \r\n    SumOfPrimeDivisors = [0]*(N + 1)   \r\n    for i in range(2,N + 1) : \r\n        if (SumOfPrimeDivisors[i] == 0) : \r\n            for j in range(i,N + 1,i) : \r\n                SumOfPrimeDivisors[j] += i           \r\n    return SumOfPrimeDivisors[N]\n```"
+  ],
+  [
+   "Write a python function to find even numbers from a mixed list.\nYour code should pass this test:\nassert Split([1,2,3,4,5]) == [2,4]\n\nReturn the complete function in a single ```python code block, with no explanation.",
+   "```python\ndef Split(list): \r\n    ev_li = [] \r\n    for i in list: \r\n        if (i % 2 == 0): \r\n            ev_li.append(i)  \r\n    return ev_li\n```"
+  ]
+ ],
+ "humaneval": [
+  [
+   "Write a python function to count the total unset bits from 1 to n.\nYour code should pass this test:\nassert count_Unset_Bits(2) == 1\n\nReturn the complete function in a single ```python code block, with no explanation.",
+   "```python\ndef count_Unset_Bits(n) :  \r\n    cnt = 0;  \r\n    for i in range(1,n + 1) : \r\n        temp = i;  \r\n        while (temp) :  \r\n            if (temp % 2 == 0) : \r\n                cnt += 1;  \r\n            temp = temp // 2;  \r\n    return cnt;\n```"
+  ],
+  [
+   "Write a python function to find sum of all prime divisors of a given number.\nYour code should pass this test:\nassert Sum(60) == 10\n\nReturn the complete function in a single ```python code block, with no explanation.",
+   "```python\ndef Sum(N): \r\n    SumOfPrimeDivisors = [0]*(N + 1)   \r\n    for i in range(2,N + 1) : \r\n        if (SumOfPrimeDivisors[i] == 0) : \r\n            for j in range(i,N + 1,i) : \r\n                SumOfPrimeDivisors[j] += i           \r\n    return SumOfPrimeDivisors[N]\n```"
+  ],
+  [
+   "Write a python function to find even numbers from a mixed list.\nYour code should pass this test:\nassert Split([1,2,3,4,5]) == [2,4]\n\nReturn the complete function in a single ```python code block, with no explanation.",
+   "```python\ndef Split(list): \r\n    ev_li = [] \r\n    for i in list: \r\n        if (i % 2 == 0): \r\n            ev_li.append(i)  \r\n    return ev_li\n```"
+  ]
+ ]
+}

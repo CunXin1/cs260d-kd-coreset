@@ -6,7 +6,9 @@ Every item carries a `difficulty` label (easy / medium / hard) taken from the da
 |-------------|---------------------------------|-----|-------------------------------------------------------------------|
 | knowledge   | MMLU test                       | 120 | subject level: elementary/high-school, other, college/professional |
 | reasoning   | ARC test                        | 100 | ARC-Easy vs. ARC-Challenge                                        |
-| language    | HellaSwag val + Winogrande val  | 100 | HellaSwag in-domain vs. zero-shot activities; Winogrande unlabeled |
+| language    | HellaSwag val + Winogrande val  | 100 | dense-model agreement (scripts/relabel_difficulty.py): all 8 right, |
+|             |                                 |     | 6-7 right, <=5 right. build_suite gives HellaSwag in-domain vs.    |
+|             |                                 |     | zero-shot and Winogrande unlabeled, which do not separate.         |
 | math        | GSM8K test                      | 100 | number of solution steps: <=2, 3-4, >=5                           |
 | calculation | EleutherAI/arithmetic + seeded  | 100 | 1-2 digit add/sub; 2-digit mult, 5-digit add/sub; generated       |
 |             | generated items                 |     | 3x2 / 3x3 / 4x3-digit multiplication and mixed expressions (hard) |

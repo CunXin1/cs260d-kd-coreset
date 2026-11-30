@@ -2,7 +2,8 @@
 
 - Multiple choice is scored by log-likelihood of each continuation, with no chat template, the same for every model.
 - Generative items (calculation, math, code, instruction) are greedy-decoded. Instruct models get their chat
-  template; models without one get a plain prompt.
+  template, zero-shot. Models without one (the reference base models) get few-shot exemplars (fewshot.py), and
+  their output is cut at the next question.
 """
 import collections
 import re
@@ -11,6 +12,7 @@ import torch
 import torch.nn.functional as F
 
 from .codeexec import run_programs
+from .fewshot import STOP, fewshot_prompt, load_fewshot
 
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
@@ -51,16 +53,23 @@ def score_mc(model, tok, item):
 
 # ---------------------------------------------------------------- generation
 
-def build_prompt(tok, text):
+def build_prompt(tok, item, fewshot=None):
     if tok.chat_template:
         kw = {"enable_thinking": False} if "qwen3" in tok.name_or_path.lower() else {}
-        return tok.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
+        return tok.apply_chat_template([{"role": "user", "content": item["prompt"]}], add_generation_prompt=True,
                                        tokenize=False, **kw)
-    return text + "\n\nAnswer:"
+    return fewshot_prompt((fewshot or {}).get(item["source"], []), item["prompt"])
+
+
+def cut_plain(out):
+    """A base model keeps writing after its answer: keep the text up to the next question, and for non-code
+    answers up to the first blank line (exemplar answers never contain one)."""
+    out = out.split(STOP)[0]
+    return out if out.lstrip().startswith("```") else out.split("\n\n")[0]
 
 
 @torch.no_grad()
-def generate(model, tok, prompts, max_new_tokens, batch_size):
+def generate(model, tok, prompts, max_new_tokens, batch_size, stop=None):
     tok.padding_side = "left"
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     encoded = [_with_bos(tok, tok(p, add_special_tokens=False).input_ids) for p in prompts]
@@ -72,7 +81,8 @@ def generate(model, tok, prompts, max_new_tokens, batch_size):
         x = torch.tensor([[pad] * (L - len(encoded[i])) + encoded[i] for i in idx], device=_device(model))
         mask = torch.tensor([[0] * (L - len(encoded[i])) + [1] * len(encoded[i]) for i in idx], device=x.device)
         y = model.generate(input_ids=x, attention_mask=mask, max_new_tokens=max_new_tokens, do_sample=False,
-                           pad_token_id=pad, top_p=None, top_k=None, temperature=None)
+                           pad_token_id=pad, top_p=None, top_k=None, temperature=None,
+                           **({"stop_strings": stop, "tokenizer": tok} if stop else {}))
         for k, i in enumerate(idx):
             outs[i] = tok.decode(y[k, L:], skip_special_tokens=True)
     return outs
@@ -85,13 +95,14 @@ def _to_float(s):
         return None
 
 
-def score_number(item, out, chat):
+def score_number(item, out):
+    """The number after '####' if there is one, otherwise the last number in the output."""
     if "####" in out:
         nums = NUMBER.findall(out.split("####", 1)[1])
         guess = nums[0] if nums else None
     else:
-        nums = NUMBER.findall(out if chat else out.split("\n")[0])
-        guess = (nums[-1] if chat else nums[0]) if nums else None
+        nums = NUMBER.findall(out)
+        guess = nums[-1] if nums else None
     g, a = (_to_float(guess) if guess else None), _to_float(item["answer"])
     return {"correct": g is not None and abs(g - a) < 1e-6, "pred": guess}
 
@@ -122,6 +133,7 @@ def score_ifeval(item, out):
 def evaluate_suite(model, tok, items, batch_size=16, log=print):
     model.eval()
     chat = bool(tok.chat_template)
+    fewshot = None if chat else load_fewshot()
     results = {}
     mc = [it for it in items if it["type"] == "mc"]
     for k, it in enumerate(mc):
@@ -134,11 +146,14 @@ def evaluate_suite(model, tok, items, batch_size=16, log=print):
         groups[it["max_new_tokens"]].append(it)
     for max_new, group in sorted(groups.items()):
         bs = max(1, batch_size * 256 // max(max_new, 256))
-        outs = generate(model, tok, [build_prompt(tok, it["prompt"]) for it in group], max_new, bs)
+        outs = generate(model, tok, [build_prompt(tok, it, fewshot) for it in group], max_new, bs,
+                        stop=None if chat else [STOP])
+        if not chat:
+            outs = [cut_plain(o) for o in outs]
         code_items = []
         for it, out in zip(group, outs):
             if it["type"] == "number":
-                results[it["id"]] = score_number(it, out, chat)
+                results[it["id"]] = score_number(it, out)
             elif it["type"] == "ifeval":
                 results[it["id"]] = score_ifeval(it, out)
             else:
