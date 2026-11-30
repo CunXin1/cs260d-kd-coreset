@@ -19,7 +19,7 @@ The goal is practical rules: how far a model can be pruned, how much recovery da
   - 2:4 semi-structured sparsity: Wanda score, run on sparse tensor cores.
 
   Width and depth are compared at matched removal of block parameters. Width uses 20 / 30 / 40% (it degrades slowly), depth 10 / 20 / 30% (it collapses early), and 2:4 is fixed at 50%: 7 settings per model.
-- **Damage map.** For each model and pruning setting we measure each capability on a fixed 680-question suite with easy / medium / hard items (MMLU, ARC-Easy / Challenge, HellaSwag, Winogrande, GSM8K, arithmetic, HumanEval, MBPP, IFEval), plus perplexity, latency and memory. We report it as 10-axis radar charts of the retained fraction.
+- **Damage map.** For each model and pruning setting we measure each capability on a fixed 1,000-question suite in the same 7 capabilities as the recovery data (knowledge, reasoning, language, math, calculation, code, instruction following), each with easy / medium / hard items, plus perplexity, latency and memory. Damage is measured on the questions the dense model answers correctly: the fraction the pruned model still gets right. We report it as 7-axis radar charts.
 - **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned model is then trained with bf16 LoRA on these answers. Teacher and student never share the GPU, so every model fits on one RTX 4090.
 - **Damage-aware data allocation.** Under a fixed budget, we compare four rules:
   - uniform data;
@@ -57,12 +57,12 @@ What we learned:
 - **One perplexity number cannot tell us what was repaired.** The gain shows up on WikiText but not on C4. This motivates the per-capability damage map.
 - **CRAIG's cluster-size weights fail under Adam.** They let a few sequences dominate the updates.
 
-**First v2 findings (680-question suite).**
+**First v2 findings (first, 680-question suite).**
 - **Small models have no slack to prune.** Qwen3-0.6B (dense 0.535 overall) falls to 0.16 after removing only 15% of block parameters by width. MMLU and ARC drop to chance, and code and arithmetic to 0. Perplexity only rises from 17.8 to 36.5, so it hides the collapse. Deeper cuts (25–45%) stay at the same floor. We therefore study Qwen3 at 1.7B and 8B.
 - **Depth hurts more than width, even after industrial recovery.** Relative to Llama-3.1-8B, Minitron-4B-Width keeps 87% of GSM8K accuracy and Minitron-4B-Depth 47%. Without recovery, our depth pruning at 35% removal pushes WikiText-2 perplexity above 1,000 for 7 of the 8 models we pruned (Llama-3.2-3B: 9.7 → 316). Both Gemma 4 models already collapse at 25%, because their tail layers share KV caches.
 
 **Plan (by Dec 11).**
-- **Nov 29 (done):** depth, width and 2:4 pruning for all models; a 680-question suite (7 capabilities × easy / medium / hard); dense baselines; 42 pruning recipes (6 models × 7 settings); a 55k-prompt recovery pool.
+- **Nov 29 (done):** depth, width and 2:4 pruning for all models; a 1,000-question suite (7 capabilities × easy / medium / hard); dense baselines; 42 pruning recipes (6 models × 7 settings); a 55k-prompt recovery pool.
 - **Nov 30 – Dec 2:** damage map for all 6 models and the references; generate teacher answers.
 - **Dec 5 – 9:** LoRA recovery grid: full for width pruning on Qwen3, selected points for the other methods and families. Denser grids on the school cluster if granted.
 - **Dec 10 – 11:** recovery curves, cross-family comparison, report.

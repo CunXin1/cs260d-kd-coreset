@@ -1,0 +1,46 @@
+{
+ "model": "google/gemma-4-E2B-it",
+ "calib": "c4",
+ "n_calib": 64,
+ "method": "depth",
+ "criterion": "loss",
+ "target": 0.2,
+ "removed_layers": [
+  6,
+  12,
+  17,
+  28,
+  29,
+  30,
+  31
+ ],
+ "removal_order": [
+  12,
+  28,
+  17,
+  31,
+  30,
+  29,
+  6
+ ],
+ "loss_trace": [
+  5.3568,
+  4.832,
+  4.826,
+  4.9265,
+  5.0333,
+  5.2127,
+  5.5106,
+  5.8083
+ ],
+ "total_params_M": 4707.1,
+ "lm_params_M": 4231.4,
+ "block_params_M": 1466.1,
+ "block_nonzero_M": 1466.1,
+ "live_layers": 28,
+ "ppl_wikitext": 386.632,
+ "prefill_s": 0.0317,
+ "decode_tok_s": 34.0,
+ "peak_mem_GB": 9.68,
+ "minutes": 1.9
+}

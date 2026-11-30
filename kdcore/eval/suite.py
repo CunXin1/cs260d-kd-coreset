@@ -1,19 +1,21 @@
-"""The evaluation suite: ~680 fixed questions in 7 capability categories, each spanning easy to hard.
+"""The evaluation suite: 1000 fixed questions in 7 capability categories, each spanning easy to hard.
 
 Every item carries a `difficulty` label (easy / medium / hard) taken from the dataset itself:
 
 | category    | source                          | n   | difficulty label                                                  |
 |-------------|---------------------------------|-----|-------------------------------------------------------------------|
-| knowledge   | MMLU test                       | 120 | subject level: elementary/high-school, other, college/professional |
-| reasoning   | ARC test                        | 100 | ARC-Easy vs. ARC-Challenge                                        |
-| language    | HellaSwag val + Winogrande val  | 100 | dense-model agreement (scripts/relabel_difficulty.py): all 8 right, |
-|             |                                 |     | 6-7 right, <=5 right. build_suite gives HellaSwag in-domain vs.    |
+| knowledge   | MMLU test                       | 210 | subject level: elementary/high-school, other, college/professional |
+| reasoning   | ARC test (60 Easy, 100 Chall.)  | 160 | ARC-Easy vs. ARC-Challenge                                        |
+| language    | HellaSwag val + Winogrande val  | 200 | dense-model agreement (scripts/relabel_difficulty.py): all right,  |
+|             | (100 each)                      |     | >= 2/3 right, fewer. build_suite gives HellaSwag in-domain vs.     |
 |             |                                 |     | zero-shot and Winogrande unlabeled, which do not separate.         |
 | math        | GSM8K test                      | 100 | number of solution steps: <=2, 3-4, >=5                           |
-| calculation | EleutherAI/arithmetic + seeded  | 100 | 1-2 digit add/sub; 2-digit mult, 5-digit add/sub; generated       |
-|             | generated items                 |     | 3x2 / 3x3 / 4x3-digit multiplication and mixed expressions (hard) |
+| calculation | EleutherAI/arithmetic + seeded  | 150 | 1-2 digit add/sub; 2-digit mult, 5-digit add/sub; generated       |
+|             | generated items                 |     | 3x2 / 3x3-digit multiplication and a*b+c (hard), 50 each tier     |
 | code        | HumanEval + MBPP test           | 100 | reference-solution length tertile within each source             |
-| instruction | IFEval                          | 60  | number of instructions: 1, 2, >=3                                 |
+| instruction | IFEval                          | 80  | number of instructions: 1, 2, >=3                                 |
+
+Multiple choice makes up 570 items but little of the evaluation time; generation (430 items) dominates it.
 
 The suite is built once (scripts/build_eval_suite.py) and stored in data/eval_suite.jsonl, so every model and
 pruning configuration answers exactly the same questions. Only test / validation splits are used; calibration and
@@ -70,7 +72,7 @@ def knowledge(rng):
         by_level[level].setdefault(s, []).append(i)
     items = []
     for level, groups in by_level.items():
-        for i in _round_robin(rng, groups, 40):
+        for i in _round_robin(rng, groups, 70):
             r = ds[i]
             subject = r["subject"].replace("_", " ")
             ctx, conts = _letter_mc(f"The following is a multiple choice question about {subject}.\n\n",
@@ -83,9 +85,9 @@ def knowledge(rng):
 
 def reasoning(rng):
     items = []
-    for config, level in (("ARC-Easy", "easy"), ("ARC-Challenge", "hard")):
+    for config, level, n in (("ARC-Easy", "easy", 60), ("ARC-Challenge", "hard", 100)):
         ds = load_dataset("allenai/ai2_arc", config, split="test")
-        for i in _pick(rng, range(len(ds)), 50):
+        for i in _pick(rng, range(len(ds)), n):
             r = ds[i]
             labels, texts = r["choices"]["label"], r["choices"]["text"]
             ctx, conts = _letter_mc("", "Question: " + r["question"], texts)
@@ -106,7 +108,7 @@ def language(rng):
     ds = load_dataset("Rowan/hellaswag", split="validation")
     for split_type, level in (("indomain", "easy"), ("zeroshot", "hard")):
         idx = [i for i, s in enumerate(ds["split_type"]) if s == split_type]
-        for i in _pick(rng, idx, 25):
+        for i in _pick(rng, idx, 50):
             r = ds[i]
             ctx = _hellaswag_clean(r["activity_label"] + ": " + r["ctx_a"] + " " + r["ctx_b"].capitalize())
             items.append({"id": f"hellaswag/{r['ind']}", "category": "language", "source": "hellaswag",
@@ -114,7 +116,7 @@ def language(rng):
                           "pairs": [[ctx, " " + _hellaswag_clean(e)] for e in r["endings"]],
                           "answer": int(r["label"]), "norm": True})
     ds = load_dataset("allenai/winogrande", "winogrande_xl", split="validation")
-    for i in _pick(rng, range(len(ds)), 50):
+    for i in _pick(rng, range(len(ds)), 100):
         r = ds[i]
         cut = r["sentence"].index("_")
         cont = " " + r["sentence"][cut + 1:].strip()
@@ -143,24 +145,30 @@ def math(rng):
     return items
 
 
-ARITHMETIC = {  # EleutherAI/arithmetic files, 10 items each
+ARITHMETIC = {  # EleutherAI/arithmetic files, 50 items per tier
     "easy": ["single_digit_three_ops", "two_digit_addition", "two_digit_subtraction"],
     "medium": ["two_digit_multiplication", "five_digit_addition", "five_digit_subtraction"],
 }
+TIER = 50
 
 
-def _hard_arithmetic(rng):
-    """Multi-digit multiplication and mixed expressions, generated with a fixed seed. Even 4-5 digit addition
-    is nearly solved by current instruct models, so the hard tier needs real multiplication."""
+HARD_ARITHMETIC = {  # kind -> number of items; generated, since even 5-digit addition is nearly solved
+    "3dx2d_multiplication": 20, "two_step_expression": 20, "3dx3d_multiplication": 10,
+}
+
+
+def _hard_arithmetic(rng, counts=HARD_ARITHMETIC):
+    """Multi-digit multiplication and two-step expressions, generated with a fixed seed. Dense instruct models
+    solve about half: 3x2-digit products ~0.7, 3x3-digit ~0.2. (4x3-digit products and (a+b)*c-d with 3-digit
+    operands, used in the first suite, were solved 5% and 0% of the time, which leaves no room to measure damage.)"""
     r = rng.randint
     kinds = {
         "3dx2d_multiplication": lambda: (f"What is {(a := r(100, 999))} times {(b := r(10, 99))}?", a * b),
+        "two_step_expression": lambda: (f"What is {(a := r(10, 99))} * {(b := r(10, 99))} + {(c := r(100, 999))}?",
+                                        a * b + c),
         "3dx3d_multiplication": lambda: (f"What is {(a := r(100, 999))} times {(b := r(100, 999))}?", a * b),
-        "4dx3d_multiplication": lambda: (f"What is {(a := r(1000, 9999))} times {(b := r(100, 999))}?", a * b),
-        "mixed_expression": lambda: (f"What is ({(a := r(100, 999))} + {(b := r(100, 999))}) * {(c := r(10, 99))}"
-                                     f" - {(d := r(100, 999))}?", (a + b) * c - d),
     }
-    return [(kind, k, *make()) for kind, make in kinds.items() for k in range(10)]
+    return [(kind, k, *kinds[kind]()) for kind, n in counts.items() for k in range(n)]
 
 
 def calculation(rng):
@@ -169,7 +177,8 @@ def calculation(rng):
         for f in files:
             path = hf_hub_download("EleutherAI/arithmetic", f"data/{f}.jsonl", repo_type="dataset")
             rows = [json.loads(l) for l in open(path, encoding="utf-8")]
-            for i in _pick(rng, range(len(rows)), 10):
+            n = TIER // len(files) + (f == files[0]) * (TIER % len(files))
+            for i in _pick(rng, range(len(rows)), n):
                 q = rows[i]["context"].strip().removeprefix("Q:").split("\n")[0].strip()
                 items.append({"id": f"arithmetic/{f}/{i}", "category": "calculation", "source": f,
                               "difficulty": level, "type": "number",
@@ -229,7 +238,7 @@ def instruction(rng):
         levels["easy" if len(ids) == 1 else "medium" if len(ids) == 2 else "hard"].append(i)
     items = []
     for level, idx in levels.items():
-        for i in _pick(rng, idx, 20):
+        for i in _pick(rng, idx, {"easy": 27, "medium": 27, "hard": 26}[level]):
             r = ds[i]
             items.append({"id": f"ifeval/{r['key']}", "category": "instruction", "source": "ifeval",
                           "difficulty": level, "type": "ifeval", "prompt": r["prompt"],

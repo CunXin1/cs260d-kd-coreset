@@ -41,8 +41,10 @@ Three families with different architectures and training recipes, a small and a 
   - 2:4 has a fixed level of 50%. Other N:M patterns (e.g. 3:4, 25%) have no hardware support, so they would not run faster or use less memory.
 - **Not included.** Attention heads are not pruned: in GQA models, attention holds a small share of the parameters.
 - **Calibration data.** Pruning scores use 64 C4 chunks. An ablation swaps in math (GSM8K) or code (MBPP) text, to test whether the calibration data decides which capabilities survive.
-- **Capabilities.** A fixed 680-question suite in 7 capabilities, each with easy / medium / hard items: knowledge (MMLU), reasoning (ARC-Easy / Challenge), language (HellaSwag, Winogrande), math (GSM8K), calculation (arithmetic, up to 4×3-digit multiplication), code (HumanEval, MBPP, executed against unit tests), instruction following (IFEval). Plus WikiText-2 perplexity. Multiple choice is scored by log-likelihood; the rest by greedy generation with the model's chat template. We report it as a 10-axis radar chart per model.
-- **Damage metric.** Retained fraction per capability, score(pruned) / score(dense), plotted against model size, pruning method and level, and family.
+- **Capabilities.** A fixed 1,000-question suite in 7 capabilities, each with easy / medium / hard items: knowledge (MMLU), reasoning (ARC-Easy / Challenge), language (HellaSwag, Winogrande), math (GSM8K), calculation (arithmetic, up to 4×3-digit multiplication), code (HumanEval, MBPP, executed against unit tests), instruction following (IFEval). Plus WikiText-2 perplexity. Multiple choice is scored by log-likelihood; the rest by greedy generation with the model's chat template. The 7 capabilities are the same as those of the recovery prompt pool, so damage per capability maps directly to an allocation of recovery data. We report a 7-axis radar chart per model.
+  - Sizes: knowledge 210, reasoning 160, language 200, math 100, calculation 150, code 100, instruction following 80. Multiple choice (570 items) is cheap, so those axes are large; generation (430 items) dominates evaluation time.
+  - Every axis keeps room to fall: the hard calculation tier uses 3×2- and 3×3-digit products and a·b + c, solved about half the time by the dense models. (4×3-digit products and (a + b)·c − d, used in the first suite, were solved 5% and 0% of the time.)
+- **Damage metric.** Per capability, of the questions the dense model answers correctly, the fraction the pruned model still answers correctly. Questions the dense model already fails cannot show damage, so this avoids floor and ceiling effects. We also report accuracy, with multiple choice compared against chance (0.25, or 0.5 for Winogrande). Plotted against model size, pruning method and level, and family.
   - We do not use perplexity as a damage measure for Gemma 4. The instruction-tuned checkpoints score about 220 on WikiText-2 even when dense, and pruning can lower that number.
   - For every configuration we also record prefill latency, decode throughput and peak memory.
 
@@ -120,7 +122,7 @@ What we learned:
 3. **Gains depend on the evaluation domain.** Damage-based selection helps a lot on WikiText but not on C4. A single perplexity number cannot tell us what was repaired. This is the main reason for the per-capability damage map.
 4. **Classic coreset weighting fails here.** CRAIG's cluster-size weights (up to 186× the mean) let a few sequences dominate Adam updates, and the result is the worst of all methods.
 
-**First v2 findings** (680-question suite; first pruning version: one-shot Block Influence for depth, no bias compensation for width):
+**First v2 findings** (first, 680-question suite; first pruning version: one-shot Block Influence for depth, no bias compensation for width):
 1. **Small models have no slack to prune.** Qwen3-0.6B (dense 0.535 overall) falls to 0.16 after removing only 15% of block parameters by width. MMLU and ARC drop to chance, and code and arithmetic to 0; the model also stops obeying the non-thinking mode. WikiText-2 perplexity only rises from 17.8 to 36.5, so it hides the collapse. Removing 25–45% stays at the same floor (0.13–0.14). We therefore study Qwen3 at 1.7B and 8B.
 2. **Depth hurts more than width, even after industrial recovery.** Relative to Llama-3.1-8B, Minitron-4B-Width keeps 87% of GSM8K accuracy (0.48 vs. 0.55) and Minitron-4B-Depth 47% (0.26).
 3. **One-shot layer selection is fragile.** With Block Influence, depth pruning at 35% removal pushes WikiText-2 perplexity above 1,000 for 7 of the 8 models we pruned, and both Gemma 4 models collapse at 25%. This led us to the greedy loss-based criterion of §2.2.
@@ -128,7 +130,7 @@ What we learned:
 ## 5. Plan until Dec 11
 | Dates | Work |
 |---|---|
-| Nov 29 (done) | Depth (greedy, loss-based), width (with bias compensation) and 2:4 pruning for all models, including the language model of the multimodal checkpoints; 680-question evaluation suite; dense baselines; 42 pruning recipes (6 models × 7 settings); a 55k-prompt recovery pool from train splits |
+| Nov 29 (done) | Depth (greedy, loss-based), width (with bias compensation) and 2:4 pruning for all models, including the language model of the multimodal checkpoints; 1,000-question evaluation suite; dense baselines; 42 pruning recipes (6 models × 7 settings); a 55k-prompt recovery pool from train splits |
 | Nov 30 – Dec 2 | Damage map for all 6 models and the reference checkpoints; pick two recovery candidates per model |
 | Dec 3 – 5 | Generate and store teacher answers and top-k probabilities |
 | Dec 5 – 9 | LoRA recovery: 2 candidates × 6 models × 3 budgets, allocation rules on two models; 8B runs on the school cluster if granted |

@@ -11,7 +11,7 @@ CS 260D (UCLA, Fall 2026) course project on pruning LLMs and recovering them wit
     - **2:4:** semi-structured sparsity by Wanda score (`semistructured.py` supports any N:M; only 2:4 has hardware support).
 
     No attention-head pruning. The grid is `GRID` in `kdcore/pruning/recipe.py`: width 20 / 30 / 40%, depth 10 / 20 / 30% of decoder-block parameters, and 2:4 at 50%. 7 settings per model.
-  - **Damage map.** Per-capability retained fraction on our 680-question suite (`kdcore/eval/`), drawn as 10-axis radars named by kind of question: knowledge (STEM), knowledge (humanities & social), science reasoning, commonsense, pronoun resolution, math word problems, arithmetic, multi-digit arithmetic, coding, instruction following (`AXES` in `scripts/plot_damage_map.py`). Also record perplexity, latency and memory.
+  - **Damage map.** Per-capability damage on our 1,000-question suite (`kdcore/eval/`), drawn as 7-axis radars, one axis per suite category (= the 7 capabilities of the recovery pool): knowledge 210, reasoning 160, language 200, math 100, calculation 150, code 100, instruction 80. Damage measure (`kept`): of the items the dense model gets right, the fraction the pruned model still gets right. The first 680-question suite is `data/eval_suite_v1.jsonl` with results in `results/eval_v1/`; do not mix the two. Also record perplexity, latency and memory.
     - Do not use perplexity as a damage measure for Gemma 4. The dense it-checkpoint already scores about 220 on WikiText-2, and pruning can lower it.
     - Perplexity hides capability collapse: Qwen3-0.6B at 15% width went from 17.8 to 36.5 perplexity while its suite score fell from 0.535 to 0.16.
   - **Recovery without an online teacher.** The dense model answers prompts offline; we store the answers plus the top-20 token probabilities. The pruned student is then trained with bf16 LoRA (no QLoRA: 4-bit quantization would add its own damage). Teacher and student never share the GPU. Prompts: `data/recovery_pool.jsonl` (55k, train splits, same 7 capabilities as the suite, 13-gram decontaminated).
@@ -37,16 +37,16 @@ kdcore/pruning/  v2 pruning: arch.py (load model, optional 4-bit; find language 
           (C4 / GSM8K / MBPP / WikiText calibration, bos_first), width.py, depth.py, semistructured.py (N:M), stats.py
           (params, latency), recipe.py (GRID; save / re-apply pruning decisions).
           Entry point: prune(model, "width" | "depth" | "2:4", calib, target=...)
-kdcore/eval/  suite.py (680-question suite, 7 categories x easy/medium/hard -> data/eval_suite.jsonl), runner.py
+kdcore/eval/  suite.py (1,000-question suite, 7 categories x easy/medium/hard -> data/eval_suite.jsonl), runner.py
           (log-likelihood MC, greedy generation, number / code / IFEval scoring), codeexec.py (subprocess + timeout),
           fewshot.py (worked examples for models without a chat template -> data/fewshot.json)
 kdcore/recovery/  pool.py (recovery prompt pool -> data/recovery_pool.jsonl)
 kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
 scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_difficulty.py (language difficulty by
           dense-model agreement), run_eval.py, prune_all.py (6 models x GRID = 42 recipes), run_damage_map.py
-          (eval every recipe), plot_damage_map.py (10-axis radars + scores.md -> results/damage_map/),
+          (eval every recipe), plot_damage_map.py (7-axis radars + scores.md -> results/damage_map/),
           build_recovery_pool.py, run_prelim.py + oneshot_calibration.py (pilot)
-results/  pilot files; eval/<model>/<tag>.json; pruning/<model>/<tag>.json; pruning_v1/ (first pruning version for the
+results/  pilot files; eval/<model>/<tag>.json (eval_v1/: the 680-question suite); pruning/<model>/<tag>.json; pruning_v1/ (first pruning version for the
           6 models: Block Influence depth, no width compensation, 15-45% grid); damage_map/
 ```
 Pruning implementation notes:
@@ -86,7 +86,7 @@ Pruning implementation notes:
 - [x] v1 pilot on OPT-125M, with results in `results/`
 - [x] v2 proposal and summary, including the vision extension, team names and the first v2 findings
 - [x] Environment, model downloads (6 pruned, 4 references incl. Mistral Small 3.1 24B), load tests (max 18GB, Ministral-3-8B)
-- [x] Eval suite (680 questions, 7 categories x easy/medium/hard), own runner (code runs on Windows), few-shot for base models
+- [x] Eval suite (1,000 questions, 7 categories x easy/medium/hard; v1 had 680), own runner (code runs on Windows), few-shot for base models
 - [x] Dense baselines for all pruned, dropped and reference models (Mistral Small 3.1 still to run)
 - [x] Recovery prompt pool (55k)
 - [x] Pruning v2: greedy loss-based depth, width with bias compensation, 7-setting GRID

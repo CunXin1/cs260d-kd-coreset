@@ -23,20 +23,20 @@
  ],
  "single_digit_three_ops": [
   [
-   "What is (3 - 1) + 1? Answer with just the number.",
-   "3"
+   "What is (5 + 3) * 2? Answer with just the number.",
+   "16"
   ],
   [
-   "What is (9 * 4) - 2? Answer with just the number.",
-   "34"
+   "What is (6 + 3) + 1? Answer with just the number.",
+   "10"
   ],
   [
-   "What is (7 - 2) - 8? Answer with just the number.",
-   "-3"
+   "What is (7 - 2) * 5? Answer with just the number.",
+   "25"
   ],
   [
-   "What is (7 - 3) + 3? Answer with just the number.",
-   "7"
+   "What is (3 + 3) * 4? Answer with just the number.",
+   "24"
   ],
   [
    "What is (9 - 1) - 5? Answer with just the number.",
@@ -45,46 +45,46 @@
  ],
  "two_digit_addition": [
   [
-   "What is 38 plus 84? Answer with just the number.",
-   "122"
+   "What is 51 plus 26? Answer with just the number.",
+   "77"
   ],
   [
-   "What is 45 plus 49? Answer with just the number.",
-   "94"
+   "What is 47 plus 25? Answer with just the number.",
+   "72"
   ],
   [
-   "What is 27 plus 28? Answer with just the number.",
-   "55"
+   "What is 22 plus 62? Answer with just the number.",
+   "84"
   ],
   [
-   "What is 78 plus 90? Answer with just the number.",
-   "168"
+   "What is 93 plus 47? Answer with just the number.",
+   "140"
   ],
   [
-   "What is 93 plus 57? Answer with just the number.",
-   "150"
+   "What is 71 plus 65? Answer with just the number.",
+   "136"
   ]
  ],
  "two_digit_subtraction": [
   [
-   "What is 98 minus 33? Answer with just the number.",
-   "65"
+   "What is 48 minus 38? Answer with just the number.",
+   "10"
   ],
   [
-   "What is 99 minus 84? Answer with just the number.",
-   "15"
+   "What is 50 minus 70? Answer with just the number.",
+   "-20"
   ],
   [
-   "What is 60 minus 23? Answer with just the number.",
-   "37"
+   "What is 96 minus 63? Answer with just the number.",
+   "33"
   ],
   [
-   "What is 70 minus 95? Answer with just the number.",
-   "-25"
+   "What is 3 minus 46? Answer with just the number.",
+   "-43"
   ],
   [
-   "What is 33 minus 59? Answer with just the number.",
-   "-26"
+   "What is 18 minus 64? Answer with just the number.",
+   "-46"
   ]
  ],
  "two_digit_multiplication": [
@@ -93,152 +93,130 @@
    "1984"
   ],
   [
-   "What is 6 times 76? Answer with just the number.",
-   "456"
+   "What is 52 times 70? Answer with just the number.",
+   "3640"
   ],
   [
-   "What is 11 times 82? Answer with just the number.",
-   "902"
+   "What is 86 times 22? Answer with just the number.",
+   "1892"
   ],
   [
    "What is 86 times 1? Answer with just the number.",
    "86"
   ],
   [
-   "What is 77 times 14? Answer with just the number.",
-   "1078"
+   "What is 30 times 28? Answer with just the number.",
+   "840"
   ]
  ],
  "five_digit_addition": [
   [
-   "What is 30901 plus 58367? Answer with just the number.",
-   "89268"
+   "What is 83147 plus 53697? Answer with just the number.",
+   "136844"
   ],
   [
-   "What is 26733 plus 52942? Answer with just the number.",
-   "79675"
+   "What is 72103 plus 44461? Answer with just the number.",
+   "116564"
   ],
   [
-   "What is 2020 plus 17107? Answer with just the number.",
-   "19127"
+   "What is 37356 plus 68731? Answer with just the number.",
+   "106087"
   ],
   [
-   "What is 97234 plus 97277? Answer with just the number.",
-   "194511"
+   "What is 28240 plus 94791? Answer with just the number.",
+   "123031"
   ],
   [
-   "What is 83929 plus 81935? Answer with just the number.",
-   "165864"
+   "What is 60967 plus 89346? Answer with just the number.",
+   "150313"
   ]
  ],
  "five_digit_subtraction": [
   [
-   "What is 61980 minus 61463? Answer with just the number.",
-   "517"
+   "What is 69402 minus 6707? Answer with just the number.",
+   "62695"
   ],
   [
    "What is 23545 minus 71217? Answer with just the number.",
    "-47672"
   ],
   [
-   "What is 21748 minus 60183? Answer with just the number.",
-   "-38435"
-  ],
-  [
-   "What is 75987 minus 27186? Answer with just the number.",
-   "48801"
+   "What is 5328 minus 58077? Answer with just the number.",
+   "-52749"
   ],
   [
    "What is 91890 minus 18363? Answer with just the number.",
    "73527"
+  ],
+  [
+   "What is 74258 minus 56970? Answer with just the number.",
+   "17288"
   ]
  ],
  "3dx2d_multiplication": [
   [
-   "What is 970 times 73? Answer with just the number.",
-   "70810"
+   "What is 330 times 64? Answer with just the number.",
+   "21120"
   ],
   [
-   "What is 718 times 24? Answer with just the number.",
-   "17232"
+   "What is 663 times 45? Answer with just the number.",
+   "29835"
   ],
   [
-   "What is 914 times 16? Answer with just the number.",
-   "14624"
+   "What is 215 times 11? Answer with just the number.",
+   "2365"
   ],
   [
-   "What is 547 times 25? Answer with just the number.",
-   "13675"
+   "What is 202 times 97? Answer with just the number.",
+   "19594"
   ],
   [
-   "What is 142 times 65? Answer with just the number.",
-   "9230"
+   "What is 625 times 51? Answer with just the number.",
+   "31875"
+  ]
+ ],
+ "two_step_expression": [
+  [
+   "What is 96 * 22 + 970? Answer with just the number.",
+   "3082"
+  ],
+  [
+   "What is 93 * 60 + 520? Answer with just the number.",
+   "6100"
+  ],
+  [
+   "What is 59 * 16 + 731? Answer with just the number.",
+   "1675"
+  ],
+  [
+   "What is 31 * 13 + 953? Answer with just the number.",
+   "1356"
+  ],
+  [
+   "What is 82 * 72 + 219? Answer with just the number.",
+   "6123"
   ]
  ],
  "3dx3d_multiplication": [
   [
-   "What is 161 times 694? Answer with just the number.",
-   "111734"
+   "What is 430 times 108? Answer with just the number.",
+   "46440"
   ],
   [
-   "What is 553 times 523? Answer with just the number.",
-   "289219"
+   "What is 217 times 671? Answer with just the number.",
+   "145607"
   ],
   [
-   "What is 740 times 209? Answer with just the number.",
-   "154660"
+   "What is 178 times 424? Answer with just the number.",
+   "75472"
   ],
   [
-   "What is 438 times 304? Answer with just the number.",
-   "133152"
+   "What is 525 times 665? Answer with just the number.",
+   "349125"
   ],
   [
-   "What is 241 times 731? Answer with just the number.",
-   "176171"
-  ]
- ],
- "4dx3d_multiplication": [
-  [
-   "What is 2839 times 243? Answer with just the number.",
-   "689877"
-  ],
-  [
-   "What is 9107 times 391? Answer with just the number.",
-   "3560837"
-  ],
-  [
-   "What is 3593 times 924? Answer with just the number.",
-   "3319932"
-  ],
-  [
-   "What is 7467 times 924? Answer with just the number.",
-   "6899508"
-  ],
-  [
-   "What is 6190 times 109? Answer with just the number.",
-   "674710"
-  ]
- ],
- "mixed_expression": [
-  [
-   "What is (221 + 109) * 81 - 540? Answer with just the number.",
-   "26190"
-  ],
-  [
-   "What is (850 + 631) * 62 - 175? Answer with just the number.",
-   "91647"
-  ],
-  [
-   "What is (183 + 583) * 13 - 623? Answer with just the number.",
-   "9335"
-  ],
-  [
-   "What is (607 + 405) * 91 - 249? Answer with just the number.",
-   "91843"
-  ],
-  [
-   "What is (208 + 758) * 84 - 609? Answer with just the number.",
-   "80535"
+   "What is 271 times 105? Answer with just the number.",
+   "28455"
   ]
  ],
  "mbpp": [

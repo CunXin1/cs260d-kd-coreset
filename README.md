@@ -25,17 +25,17 @@ See [proposal.md](proposal.md) for the full design, related work and plan, and [
   - **2:4 semi-structured:** Wanda score, run on sparse tensor cores.
 
   Methods are compared at matched removal of decoder-block parameters: 20 / 30 / 40% for width, 10 / 20 / 30% for depth, and the fixed 50% for 2:4 (7 settings per model, `GRID` in `kdcore/pruning/recipe.py`).
-- **Damage map.** For every capability, measure the retained fraction against the dense model on a fixed 680-question suite (`data/eval_suite.jsonl`), shown as 10-axis radar charts. Also record WikiText-2 perplexity, latency and memory.
+- **Damage map.** For every capability, measure the retained fraction against the dense model on a fixed 1,000-question suite (`data/eval_suite.jsonl`), shown as 7-axis radar charts. Damage = of the questions the dense model answers correctly, the fraction the pruned model still gets right. Also record WikiText-2 perplexity, latency and memory.
 
   | Capability | Questions | Source |
   |---|---|---|
-  | Knowledge | 120 | MMLU |
-  | Reasoning | 100 | ARC-Easy, ARC-Challenge |
-  | Language | 100 | HellaSwag, Winogrande |
+  | Knowledge | 210 | MMLU |
+  | Reasoning | 160 | ARC-Easy (60), ARC-Challenge (100) |
+  | Language | 200 | HellaSwag, Winogrande (100 each) |
   | Math | 100 | GSM8K |
-  | Calculation | 100 | arithmetic, up to 4×3-digit multiplication |
+  | Calculation | 150 | arithmetic, up to 3×3-digit multiplication |
   | Code | 100 | HumanEval, MBPP (executed against unit tests) |
-  | Instruction following | 60 | IFEval |
+  | Instruction following | 80 | IFEval |
 
 - **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned student is then trained with bf16 LoRA on these answers (cross-entropy, optionally plus KL to the stored top-20). Teacher and student never share the GPU, so every model fits on one RTX 4090.
 - **Damage-aware data allocation.** Under a fixed budget of N prompts: uniform, damage-proportional, highest-damage, and damage-weighted coverage, F(S) = Σ_i d_i · max_{j∈S} s_ij.
@@ -64,7 +64,7 @@ Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the dat
 - [x] v2 proposal and summary
 - [x] Environment (Windows 11, RTX 4090, CUDA) and model downloads for the 6 pruned models and 4 references
 - [x] Pruning for the gated-MLP models (`kdcore/pruning/`: greedy loss-based depth, width with bias compensation, 2:4)
-- [x] Evaluation suite: 680 fixed questions, 7 categories, easy / medium / hard (`data/eval_suite.jsonl`); dense baselines
+- [x] Evaluation suite: 1,000 fixed questions, 7 categories, easy / medium / hard (`data/eval_suite.jsonl`; the first 680-question version is `data/eval_suite_v1.jsonl`, results in `results/eval_v1/`)
 - [x] Recovery prompt pool: 55k train-split prompts in the same 7 capabilities (`data/recovery_pool.jsonl`)
 - [ ] Damage map: 6 models x 7 settings (running), then Mistral Small 3.1
 - [ ] Offline teacher answers + top-20 probabilities; bf16 LoRA recovery grid
@@ -77,7 +77,7 @@ Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the dat
 kdcore/
   models.py      PRUNED_MODELS (6) and REFERENCE_MODELS (4, evaluation only)
   pruning/       v2 pruning for Qwen3 / Gemma 4 / Ministral 3; prune(model, method, calib, target=...)
-  eval/          suite.py (build/load the 680-question suite), runner.py (scoring), codeexec.py (run code tests),
+  eval/          suite.py (build/load the 1,000-question suite), runner.py (scoring), codeexec.py (run code tests),
                  fewshot.py (worked examples for base models)
   recovery/      pool.py (recovery prompt pool from train splits)
     arch.py        load models; locate the language model, decoder layers and MLP projections
@@ -102,7 +102,7 @@ scripts/
   relabel_difficulty.py  language difficulty by how many dense models answer each item
   run_eval.py            evaluate a dense or pruned model -> results/eval/<model>/<config>.json
   run_damage_map.py      evaluate every saved recipe
-  plot_damage_map.py     10-axis radars and score tables -> results/damage_map/
+  plot_damage_map.py     7-axis radars and score tables -> results/damage_map/
   build_recovery_pool.py rebuild data/recovery_pool.jsonl
   run_prelim.py          pilot experiment: prune -> select -> distill -> evaluate
   oneshot_calibration.py pilot: one-shot unstructured pruning baselines
@@ -137,7 +137,7 @@ python scripts/download_models.py Qwen/Qwen3-1.7B
 # Pruning smoke test on one model
 python scripts/prune_smoke.py --models Qwen/Qwen3-1.7B --out results/prune_smoke.json
 
-# Evaluation suite (680 questions; ~6 min for Qwen3-1.7B on a 4090)
+# Evaluation suite (1,000 questions)
 python scripts/run_eval.py --model Qwen/Qwen3-1.7B
 python scripts/run_eval.py --model Qwen/Qwen3-8B --method width --target 0.2
 

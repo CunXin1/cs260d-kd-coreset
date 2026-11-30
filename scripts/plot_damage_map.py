@@ -1,14 +1,19 @@
-"""Damage map: 10-axis radar charts of each model before and after pruning, plus score tables.
+"""Damage map: 7-axis radar charts of each model before and after pruning, plus score tables.
 
     python scripts/plot_damage_map.py
 Reads results/eval/<model>/*.json and writes to results/damage_map/:
-    <model>.png      three radars (width / depth / 2:4), dense vs. every pruning level
+    <model>.png      three radars (width / depth / 2:4), dense vs. every pruning level; dotted = chance
     overview.png     all pruned models, dense vs. width 20% / depth 20% / 2:4
-    scores.md        accuracy per axis, and retained fraction (pruned / dense)
+    scores.md        accuracy per axis, and `kept`: of the items the dense model answers correctly, the fraction the
+                     pruned model still answers correctly. Items the dense model already fails cannot show damage,
+                     so `kept` measures what pruning broke, free of floor and ceiling effects.
+
+The 7 axes are the suite's categories, the same 7 capabilities as the recovery prompt pool, so the damage per axis
+maps directly to an allocation of recovery data.
 """
 import json
-import textwrap
 import sys
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -23,40 +28,47 @@ from kdcore.models import PRUNED_MODELS  # noqa: E402
 from kdcore.pruning.recipe import GRID, tag  # noqa: E402
 
 EVAL, OUT = Path("results/eval"), Path("results/damage_map")
-# MMLU subjects in lm-eval's "stem" group
-MMLU_STEM = {"abstract_algebra", "anatomy", "astronomy", "college_biology", "college_chemistry",
-             "college_computer_science", "college_mathematics", "college_physics", "computer_security",
-             "conceptual_physics", "electrical_engineering", "elementary_mathematics", "high_school_biology",
-             "high_school_chemistry", "high_school_computer_science", "high_school_mathematics", "high_school_physics",
-             "high_school_statistics", "machine_learning"}
-AXES = {  # axis (a kind of question) -> which suite items it averages
-    "Knowledge (STEM)": lambda it: it["category"] == "knowledge" and it["source"].split("/")[1] in MMLU_STEM,
-    "Knowledge (humanities & social)": lambda it: it["category"] == "knowledge"
-                                                  and it["source"].split("/")[1] not in MMLU_STEM,
-    "Science reasoning": lambda it: it["category"] == "reasoning",                 # ARC-Easy + Challenge
-    "Commonsense": lambda it: it["source"] == "hellaswag",
-    "Pronoun resolution": lambda it: it["source"] == "winogrande",
-    "Math word problems": lambda it: it["category"] == "math",                     # GSM8K
-    "Arithmetic": lambda it: it["category"] == "calculation" and it["difficulty"] != "hard",
-    "Multi-digit arithmetic": lambda it: it["category"] == "calculation" and it["difficulty"] == "hard",
-    "Coding": lambda it: it["category"] == "code",                                 # HumanEval + MBPP
-    "Instruction following": lambda it: it["category"] == "instruction",           # IFEval
+AXES = {  # axis label -> suite category
+    "Knowledge": "knowledge",                            # MMLU
+    "Reasoning": "reasoning",                            # ARC-Easy + Challenge
+    "Language": "language",                              # HellaSwag + Winogrande
+    "Math": "math",                                      # GSM8K word problems
+    "Calculation": "calculation",                        # arithmetic
+    "Coding": "code",                                    # HumanEval + MBPP
+    "Instruction following": "instruction",              # IFEval
 }
 TARGETS = {m: [t for g, t in GRID if g == m] for m in ("width", "depth")}
 SHORT = {m: m.split("/")[1].replace("-Instruct-2512-BF16", "").replace("-Instruct", "").replace("-it", "")
          for m in PRUNED_MODELS}
 
 suite = load_suite()
-members = {a: [it["id"] for it in suite if f(it)] for a, f in AXES.items()}
+members = {a: [it["id"] for it in suite if it["category"] == c] for a, c in AXES.items()}
+# expected accuracy of random guessing: 1 / number of options for multiple choice, 0 for generated answers
+CHANCE = {a: float(np.mean([1 / len(it["pairs"]) if it["type"] == "mc" else 0.0 for it in suite
+                            if it["category"] == c])) for a, c in AXES.items()}
+
+
+def items_of(name, method, target=None):
+    path = EVAL / name.replace("/", "__") / f"{tag(method, target)}.json"
+    return json.loads(path.read_text(encoding="utf-8"))["items"] if path.exists() else None
 
 
 def scores(name, method, target=None):
     """Accuracy per axis, or None if that run is missing."""
-    path = EVAL / name.replace("/", "__") / f"{tag(method, target)}.json"
-    if not path.exists():
+    items = items_of(name, method, target)
+    if items is None:
         return None
-    items = json.loads(path.read_text(encoding="utf-8"))["items"]
     return {a: float(np.mean([items[i]["correct"] for i in ids])) for a, ids in members.items()}
+
+
+def kept(name, method, target=None):
+    """Per axis: of the items the dense model gets right, the fraction this run still gets right."""
+    dense, items = items_of(name, "dense"), items_of(name, method, target)
+    out = {}
+    for a, ids in members.items():
+        solved = [i for i in ids if dense[i]["correct"]]
+        out[a] = float(np.mean([items[i]["correct"] for i in solved])) if solved else float("nan")
+    return out
 
 
 def radar(ax, series, title):
@@ -68,7 +80,8 @@ def radar(ax, series, title):
         if style.get("fill"):
             ax.fill(ang + ang[:1], v + v[:1], alpha=0.12, color=style["color"])
     ax.set_xticks(ang)
-    ax.set_xticklabels([textwrap.fill(a, 16) for a in AXES], fontsize=7)
+    ax.plot(ang + ang[:1], [CHANCE[a] for a in AXES] + [CHANCE[next(iter(AXES))]], color="grey", lw=1, ls=":")
+    ax.set_xticklabels([textwrap.fill(a, 14) for a in AXES], fontsize=8)
     ax.set_ylim(0, 1)
     ax.set_yticks([0.25, 0.5, 0.75, 1.0])
     ax.set_yticklabels(["", "0.5", "", "1.0"], fontsize=6)
@@ -78,10 +91,11 @@ def radar(ax, series, title):
 DENSE = {"color": "black", "lw": 2, "fill": True}
 LEVEL = plt.cm.autumn_r(np.linspace(0.3, 1, 3))
 OUT.mkdir(parents=True, exist_ok=True)
-lines = ["# Damage map (dense vs. pruned, 680-question suite)", "",
-         "Axes: " + ", ".join(f"{a} ({len(ids)})" for a, ids in members.items()) + ". Numbers are accuracy; "
-         "`ret` rows are pruned / dense. Width and depth remove the given fraction of decoder-block parameters; "
-         "2:4 zeroes 50% of block weights.", ""]
+lines = [f"# Damage map (dense vs. pruned, {len(suite)}-question suite)", "",
+         "Axes: " + ", ".join(f"{a} ({len(ids)}, chance {CHANCE[a]:.2f})" for a, ids in members.items()) + ".",
+         "", "Numbers are accuracy. `kept` rows: of the items the dense model answers correctly, the fraction the "
+         "pruned model still answers correctly (the damage measure). Width and depth remove the given fraction of "
+         "decoder-block parameters; 2:4 zeroes 50% of block weights.", ""]
 
 for name in PRUNED_MODELS:
     dense = scores(name, "dense")
@@ -116,8 +130,8 @@ for name in PRUNED_MODELS:
         label = method if t is None else f"{method} {int(t * 100)}%"
         lines.append(f"| {label} | " + " | ".join(f"{s[a]:.2f}" for a in AXES) + f" | {np.mean(list(s.values())):.3f} |")
         if method != "dense":
-            ret = {a: s[a] / dense[a] if dense[a] else float("nan") for a in AXES}
-            lines.append(f"| ↳ ret | " + " | ".join(f"{ret[a]:.2f}" for a in AXES) + f" | {np.nanmean(list(ret.values())):.3f} |")
+            k = kept(name, method, t)
+            lines.append("| ↳ kept | " + " | ".join(f"{k[a]:.2f}" for a in AXES) + f" | {np.nanmean(list(k.values())):.3f} |")
     lines.append("")
 
 # overview: one radar per model at the matched 20% level

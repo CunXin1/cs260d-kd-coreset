@@ -10,7 +10,7 @@ prompts sharing a 13-word sequence with any suite item are dropped.
 | reasoning   | ARC-Easy, ARC-Challenge, OpenBookQA                          |
 | language    | HellaSwag, Winogrande                                        |
 | math        | GSM8K                                                        |
-| calculation | generated arithmetic, the 10 kinds of the suite, other seed  |
+| calculation | generated arithmetic, the 9 kinds of the suite, other seed   |
 | code        | MBPP train/validation/prompt, python_code_instructions_18k   |
 | instruction | Dolly-15k, Tulu-3 persona instruction following (IFEval-like) |
 
@@ -102,7 +102,7 @@ def math(rng, n):
             for i in rng.sample(range(len(ds)), min(n, len(ds)))]
 
 
-ARITH_KINDS = {  # (question, answer) generators covering the suite's 10 arithmetic kinds
+ARITH_KINDS = {  # (question, answer) generators covering the suite's 9 arithmetic kinds
     "single_digit_three_ops": lambda r: (f"What is ({(a := r(1, 9))} {(o1 := '+-*'[r(0, 2)])} {(b := r(1, 9))}) "
                                          f"{(o2 := '+-*'[r(0, 2)])} {(c := r(1, 9))}?", eval(f"({a}{o1}{b}){o2}{c}")),
     "two_digit_addition": lambda r: (f"What is {(a := r(10, 99))} plus {(b := r(10, 99))}?", a + b),
@@ -112,9 +112,8 @@ ARITH_KINDS = {  # (question, answer) generators covering the suite's 10 arithme
     "five_digit_subtraction": lambda r: (f"What is {(a := r(10000, 99999))} minus {(b := r(10000, 99999))}?", a - b),
     "3dx2d_multiplication": lambda r: (f"What is {(a := r(100, 999))} times {(b := r(10, 99))}?", a * b),
     "3dx3d_multiplication": lambda r: (f"What is {(a := r(100, 999))} times {(b := r(100, 999))}?", a * b),
-    "4dx3d_multiplication": lambda r: (f"What is {(a := r(1000, 9999))} times {(b := r(100, 999))}?", a * b),
-    "mixed_expression": lambda r: (f"What is ({(a := r(100, 999))} + {(b := r(100, 999))}) * {(c := r(10, 99))} - "
-                                   f"{(d := r(100, 999))}?", (a + b) * c - d),
+    "two_step_expression": lambda r: (f"What is {(a := r(10, 99))} * {(b := r(10, 99))} + {(c := r(100, 999))}?",
+                                      a * b + c),
 }
 
 
