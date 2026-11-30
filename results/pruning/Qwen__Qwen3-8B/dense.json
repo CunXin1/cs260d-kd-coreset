@@ -1,0 +1,13 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "method": "dense",
+ "total_params_M": 8190.7,
+ "lm_params_M": 7568.4,
+ "block_params_M": 6946.1,
+ "block_nonzero_M": 6946.1,
+ "live_layers": 36,
+ "ppl_wikitext": 8.526,
+ "prefill_s": 0.0372,
+ "decode_tok_s": 41.4,
+ "peak_mem_GB": 16.47
+}
