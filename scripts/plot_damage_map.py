@@ -7,6 +7,7 @@ Reads results/eval/<model>/*.json and writes to results/damage_map/:
     scores.md        accuracy per axis, and retained fraction (pruned / dense)
 """
 import json
+import textwrap
 import sys
 from pathlib import Path
 
@@ -22,17 +23,24 @@ from kdcore.models import PRUNED_MODELS  # noqa: E402
 from kdcore.pruning.recipe import GRID, tag  # noqa: E402
 
 EVAL, OUT = Path("results/eval"), Path("results/damage_map")
-AXES = {  # axis -> which suite items it averages
-    "MMLU": lambda it: it["category"] == "knowledge",
-    "ARC-Easy": lambda it: it["source"] == "arc-easy",
-    "ARC-Challenge": lambda it: it["source"] == "arc-challenge",
-    "HellaSwag": lambda it: it["source"] == "hellaswag",
-    "Winogrande": lambda it: it["source"] == "winogrande",
-    "GSM8K": lambda it: it["source"] == "gsm8k",
-    "Arithmetic": lambda it: it["category"] == "calculation",
-    "HumanEval": lambda it: it["source"] == "humaneval",
-    "MBPP": lambda it: it["source"] == "mbpp",
-    "IFEval": lambda it: it["source"] == "ifeval",
+# MMLU subjects in lm-eval's "stem" group
+MMLU_STEM = {"abstract_algebra", "anatomy", "astronomy", "college_biology", "college_chemistry",
+             "college_computer_science", "college_mathematics", "college_physics", "computer_security",
+             "conceptual_physics", "electrical_engineering", "elementary_mathematics", "high_school_biology",
+             "high_school_chemistry", "high_school_computer_science", "high_school_mathematics", "high_school_physics",
+             "high_school_statistics", "machine_learning"}
+AXES = {  # axis (a kind of question) -> which suite items it averages
+    "Knowledge (STEM)": lambda it: it["category"] == "knowledge" and it["source"].split("/")[1] in MMLU_STEM,
+    "Knowledge (humanities & social)": lambda it: it["category"] == "knowledge"
+                                                  and it["source"].split("/")[1] not in MMLU_STEM,
+    "Science reasoning": lambda it: it["category"] == "reasoning",                 # ARC-Easy + Challenge
+    "Commonsense": lambda it: it["source"] == "hellaswag",
+    "Pronoun resolution": lambda it: it["source"] == "winogrande",
+    "Math word problems": lambda it: it["category"] == "math",                     # GSM8K
+    "Arithmetic": lambda it: it["category"] == "calculation" and it["difficulty"] != "hard",
+    "Multi-digit arithmetic": lambda it: it["category"] == "calculation" and it["difficulty"] == "hard",
+    "Coding": lambda it: it["category"] == "code",                                 # HumanEval + MBPP
+    "Instruction following": lambda it: it["category"] == "instruction",           # IFEval
 }
 TARGETS = {m: [t for g, t in GRID if g == m] for m in ("width", "depth")}
 SHORT = {m: m.split("/")[1].replace("-Instruct-2512-BF16", "").replace("-Instruct", "").replace("-it", "")
@@ -60,7 +68,7 @@ def radar(ax, series, title):
         if style.get("fill"):
             ax.fill(ang + ang[:1], v + v[:1], alpha=0.12, color=style["color"])
     ax.set_xticks(ang)
-    ax.set_xticklabels(list(AXES), fontsize=7)
+    ax.set_xticklabels([textwrap.fill(a, 16) for a in AXES], fontsize=7)
     ax.set_ylim(0, 1)
     ax.set_yticks([0.25, 0.5, 0.75, 1.0])
     ax.set_yticklabels(["", "0.5", "", "1.0"], fontsize=6)
