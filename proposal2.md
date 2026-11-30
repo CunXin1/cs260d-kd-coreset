@@ -1,0 +1,108 @@
+# What Does Pruning Break, and What Brings It Back? Damage Maps and Recovery Laws for Pruned LLMs
+
+CS 260D project proposal (v2) · Team: _[names]_ · Code: `github.com/martinjingyu/cs260d-kd-coreset`
+
+## 1. Problem and motivation
+Structured pruning removes whole channels, heads or layers. Unlike unstructured sparsity, the model really gets smaller and faster, but quality drops sharply. Pruning papers usually report one number (perplexity, or an average over zero-shot tasks) and then recover with whatever data is at hand. This hides two questions that matter for anyone who wants to use a pruned model:
+
+1. **What exactly breaks?** Is the damage uniform, or do some capabilities (math, code, factual knowledge, instruction following) collapse long before others? Does the pattern depend on model size, and on the model family?
+2. **What brings it back, and how much does it take?** How does recovery depend on model size, pruning ratio, amount of recovery data, and *which* data is used?
+
+We answer both questions systematically across four open model families, from 0.6B to 8B parameters. We then turn the answers into practical rules: how far a model of a given size can be pruned, how much recovery data it needs, and how to allocate that data across capabilities.
+
+## 2. Approach
+
+### 2.1 Models
+Four families with different architectures and training recipes, all instruction-tuned and capped at 8B parameters:
+
+| Family | Models | Notes |
+|---|---|---|
+| Qwen3 | 0.6B, 1.7B, 4B, 8B | Text-only, SwiGLU MLP, GQA; the most complete size ladder. Used in non-thinking mode. Apache-2.0 |
+| Llama-3 | Llama-3.2-1B, Llama-3.2-3B, Llama-3.1-8B (Instruct) | Text-only, SwiGLU MLP, GQA. Gated on HuggingFace (license approval) |
+| Gemma 4 | E2B, E4B (it) | GeGLU MLP; multimodal checkpoints (5.1B / 8.0B stored parameters, about 2B / 4B "effective"). Apache-2.0 |
+| Ministral 3 (Mistral AI) | 3B, 8B (Instruct-2512, BF16 release) | Multimodal checkpoints (3.9B / 8.9B including the vision encoder). Apache-2.0 |
+
+- **One pruning implementation.** All four families use gated MLPs (gate / up / down projections), so a single implementation covers them.
+- **Multimodal checkpoints.** For Gemma 4 and Ministral 3 we prune and evaluate only the language model and leave the vision and audio encoders untouched.
+- **What the four families buy us.** They tell us whether a damage pattern is a property of scale or of a particular training recipe.
+- **Size axis for Gemma 4.** Its "effective" size differs from its stored size, so we report both and use effective size on the scaling axis.
+
+### 2.2 Damage map
+- **Pruning.** Structured removal of MLP channels (Wanda-sp style score: ‖W_down[:, c]‖ · ‖activation_c‖, from our current pipeline), keep ratios r ∈ {0.75, 0.6, 0.5, 0.35}. Attention-head and whole-layer pruning as a second axis.
+- **Capabilities.** Knowledge (MMLU), commonsense (ARC-C, HellaSwag), math (GSM8K), code (MBPP/HumanEval), instruction following (IFEval), plus WikiText-2/C4 perplexity, all through lm-eval.
+- **Damage metric.** Retained fraction per capability, score(pruned) / score(dense), plotted against model size, keep ratio and family.
+
+This needs only pruning and inference. Every model fits on one RTX 4090 in bf16.
+
+### 2.3 Recovery without an online teacher
+Online KD needs the teacher and the student in memory at the same time, plus the student's gradients and optimizer state. That does not fit on a 24GB GPU beyond ~1B parameters. We instead split recovery into two stages that never share the GPU:
+
+1. **Offline teacher.** The dense model answers a pool of prompts. We store the answers and, at no extra cost, the top-20 next-token probabilities at every position.
+   - **Ablation:** the largest model of the same family (Qwen3-8B, Llama-3.1-8B, Gemma-4-E4B, Ministral-3-8B) teaches all smaller students. The tokenizer is shared within a family, so the stored probabilities stay usable.
+2. **LoRA recovery.** The pruned student is trained with LoRA (QLoRA for the 8B models) on the stored answers. The loss is cross-entropy on the answer tokens, optionally plus KL to the stored top-k distribution.
+
+Prompts come from the training splits of public datasets, grouped by capability (general instructions, math, code, knowledge QA). Benchmark test sets are never used for training.
+
+### 2.4 Damage-aware data allocation (the data-selection part)
+Given a fixed recovery budget of N prompts, how should they be split across capabilities and chosen within each capability? We compare:
+- **Uniform:** random prompts, equal mix.
+- **Damage-proportional allocation:** more prompts for capabilities that the damage map shows are most broken.
+- **Highest-damage selection:** within a capability, prompts whose teacher answer the student finds least likely (largest NLL gap between student and teacher, computed offline).
+- **Damage-weighted coverage:** facility location over prompt embeddings, with each prompt weighted by its damage, F(S) = Σ_i d_i · max_{j∈S} s_ij. This keeps diversity while focusing on damage.
+
+### 2.5 Recovery laws
+We vary family, model size, keep ratio r, budget N ∈ {1k, 4k, 16k} prompts, LoRA rank, and the allocation rule. For each capability we measure the **recovered fraction**, (score_rec − score_pruned) / (score_dense − score_pruned). We want to know:
+- Do larger models lose less to pruning, and do they recover faster per example? Is this the same across families?
+- Which capabilities come back first, and which never fully come back?
+- Where is the limit: at which keep ratio does LoRA recovery stop working, and does this limit move with size?
+- When does damage-aware allocation beat uniform data, and does the gap shrink as N grows?
+
+## 3. Related work
+- **Pruning and recovery.** These methods recover on fixed data and do not ask which data to use or how much.
+  - LLM-Pruner: LoRA recovery on Alpaca.
+  - Sheared-LLaMA and Minitron: prune, then large-scale KD.
+  - FLAP: training-free bias compensation.
+  - ShortGPT: layer removal.
+- **Self-generated recovery data.** Self-Data Distillation (Thangarasa et al., 2024) fine-tunes pruned models on answers regenerated by the original model. We build on this, but study how that data is allocated and selected, across sizes and families.
+- **Evaluating compressed models.** LLM-KICK (Jaiswal et al., ICLR 2024) shows that perplexity hides knowledge loss in compressed LLMs. We extend this to a per-capability map across sizes, families and pruning ratios, and connect it to recovery.
+- **Recovery data selection.** PASER (ICLR 2026) clusters instructions and favors the most degraded capabilities for SFT recovery of 7B models. We test this idea across scale, under a fixed budget, and against coverage-based selection.
+- **Data selection for training.** CRAIG, CREST and S2L from the course; our pilot below tests CRAIG directly on the distillation loss.
+
+## 4. Pilot study (completed)
+A small study on OPT-125M motivated the new design. We removed 50% of MLP channels (125.2M → 96.9M parameters), which raised WikiText-2 perplexity from 27.6 to 89.8. We then ran online KD from the dense model for 150 steps on 128 of 2,000 C4 chunks. Every method got the same compute.
+
+| Recovery data (equal compute) | WikiText-2 | C4 |
+|---|---|---|
+| Dense / pruned, no recovery | 27.6 / 89.8 | 26.7 / 66.0 |
+| Random 128 (2 seeds) | 63.6 – 65.5 | 43.0 – 43.4 |
+| Embedding k-means | 65.3 | 43.4 |
+| Highest teacher–student KL (2 seeds) | **54.0 – 54.3** | 43.6 – 43.8 |
+| Damage-weighted coverage (2 seeds) | 55.0 – 55.3 | 43.5 |
+| CRAIG on the KD gradient, weighted | 67.4 | 48.4 |
+| Same subset, unweighted | 58.4 | 43.5 |
+| Whole pool (reference) | 51.4 | 40.8 |
+
+What we learned:
+1. **The choice of recovery data matters.** At equal compute, 128-sequence subsets span 54–67 perplexity, against about ±1 seed noise.
+2. **Focusing on damage works.** Picking the sequences the pruned model gets most wrong comes within 2.7 points of the whole pool with 6.4% of the data. With a teacher as the label source, "hard" means "broken", not "mislabeled".
+3. **Gains depend on the evaluation domain.** Damage-based selection helps a lot on WikiText but not on C4. A single perplexity number cannot tell us what was repaired. This is the main reason for the per-capability damage map.
+4. **Classic coreset weighting fails here.** CRAIG's cluster-size weights (up to 186× the mean) let a few sequences dominate Adam updates, and the result is the worst of all methods.
+
+## 5. Plan until Dec 11
+| Dates | Work |
+|---|---|
+| Nov 30 – Dec 2 | Port pruning to gated-MLP models, including the language-model part of the multimodal Gemma 4 / Ministral 3 checkpoints; set up lm-eval; damage map for the ≤2B models |
+| Dec 3 – 5 | Damage map for the 3–8B models; generate and store teacher answers and top-k probabilities |
+| Dec 5 – 9 | LoRA recovery grid: full grid on Qwen3 (size × keep ratio × budget × allocation), selected points on the other three families; denser grids on the school cluster if granted |
+| Dec 10 – 11 | Fit recovery curves, cross-family comparison, final report |
+
+**Compute.** One RTX 4090 (24GB) covers:
+- the full damage map for all 11 models;
+- the full Qwen3 recovery grid up to 4B;
+- selected 8B points with QLoRA.
+
+We are requesting time on the school cluster for denser recovery grids on the 8B models and the other families.
+
+**Risks and fallbacks.**
+- If LoRA cannot recover heavy pruning, that limit becomes a reported result, and we add full fine-tuning for the small models.
+- If time is short, we cut in this order: the head/layer pruning axis, then the recovery grids for Ministral 3 and Gemma 4. Their damage maps stay.
