@@ -4,7 +4,7 @@ CS 260D project summary · Ruibo Sun, Yidian Chen, Jingyu Huang · github.com/ma
 
 **Why this project**
 
-Pruning is how companies shrink their language models. Meta cut Llama 3.2 3B out of Llama 3.1 8B, NVIDIA built its Minitron models the same way, and Mistral produced its whole Ministral line by pruning a 24B model. Yet papers usually report the damage as a single number, perplexity or an average benchmark score. That hides the interesting part: a pruned model can still write fluent English and fail every math problem. We want to know what breaks first, and what it takes to bring it back.
+Pruning is how companies shrink their language models. Meta cut Llama 3.2 3B out of Llama 3.1 8B, NVIDIA built its Minitron models the same way, and Mistral made its Ministral 3 models by pruning its 24B Mistral Small. Yet papers usually report the damage as a single number, perplexity or an average benchmark score. That hides the interesting part: a pruned model can still write fluent English and fail every math problem. We want to know what breaks first, and what it takes to bring it back.
 
 **What we do**
 
@@ -23,8 +23,8 @@ The biggest surprise came from the sample text that pruning methods use to decid
 
 The knowledge itself was mostly still there: graded on the wording of the answers rather than the letter choice, the web-text version keeps more than half of it. What got cut was the ability to answer in the expected format. Perplexity, the usual yardstick, rated the broken model as slightly better.
 
-Three more early lessons. Small models have almost nothing to spare: Qwen3-0.6B fell apart after losing 15% of its weights, while its perplexity barely moved. Removing layers hurts more than thinning them, even after NVIDIA's large-scale retraining: their layer-pruned 4B model keeps 47% of its parent's math score, the thinned one 87%. And in a pilot on a small model, repairing with the right 6% of the data came close to using all of it.
+Three more early lessons. Removing layers hurts more than thinning them. On Qwen3-1.7B, removing 10% of the weights as whole layers keeps 44% of its right answers, while thinning by 20% keeps 60%. Even after NVIDIA's large-scale retraining, their layer-pruned 4B model keeps 36% of its parent's right math answers, the thinned one 65%. A first repair run shows what LoRA fixes easily: on a collapsed version of Qwen3-1.7B (20% of its layers removed), training on 189 of the original model's answers doubled its score, from 17% to 33% of questions (the unpruned model gets 78%). Most of the gain came on open-ended questions, where the model relearned the expected answer format; multiple-choice knowledge stayed close to chance. And in a pilot on a small model, repairing with the right 6% of the data came close to using all of it.
 
 **What is next**
 
-The damage map for all six models finishes this week. From December 3 to 9 we generate the teacher answers and run the repair experiments, two pruned versions per model at three data budgets, with the 8B runs on the school cluster. December 10 and 11 go to the recovery curves and the final report. If LoRA cannot repair heavy pruning, that limit is a finding in its own right.
+The damage map for all six models is finished. From December 3 to 9 we generate the teacher answers and run the repair experiments, two pruned versions per model at three data budgets, with the 8B runs on the school cluster. December 10 and 11 go to the recovery curves and the final report. If LoRA cannot repair heavy pruning, that limit is a finding in its own right.
