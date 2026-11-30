@@ -103,7 +103,7 @@ def _kv_bytes_per_token(model):
     return total * 2
 
 
-def auto_batch(model, seq_len, cap=64, reserve_gb=2.0, overhead=1.3):
+def auto_batch(model, seq_len, cap=32, reserve_gb=2.0, overhead=1.3):
     """Largest generation batch whose KV cache fits in the free GPU memory, at most `cap`. PyTorch's cache is
     released first: memory it holds but does not use would otherwise count as taken and shrink the batch to 1-2
     (an 8B model then needs 30+ minutes for the suite)."""
@@ -133,8 +133,8 @@ def generate(model, tok, prompts, max_new_tokens, batch_size=None, stop=None):
                                pad_token_id=pad, top_p=None, top_k=None, temperature=None,
                                stopping_criteria=StoppingCriteriaList([RepetitionStop(L)]),
                                **({"stop_strings": stop, "tokenizer": tok} if stop else {}))
-        except torch.cuda.OutOfMemoryError:
-            if bs == 1:
+        except (torch.cuda.OutOfMemoryError, torch.AcceleratorError) as e:  # OOM inside generate can surface
+            if bs == 1 or "out of memory" not in str(e):                     # as either type
                 raise
             del x, mask
             torch.cuda.empty_cache()
