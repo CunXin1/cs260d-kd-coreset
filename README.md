@@ -64,7 +64,8 @@ Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the dat
 - [x] v2 proposal and summary
 - [x] Environment (Windows 11, RTX 4090, CUDA) and model downloads for the 8 v2 checkpoints and 3 references
 - [x] Pruning for the gated-MLP models (`kdcore/pruning/`: depth, width, 2:4), smoke-tested
-- [ ] lm-eval harness and damage map (four small models first, then the 8B-class models and the references)
+- [x] Evaluation suite: 680 fixed questions, 7 categories, easy / medium / hard (`data/eval_suite.jsonl`)
+- [ ] Damage map (dense baselines running; four small models first, then the 8B-class models and the references)
 - [ ] Offline teacher answers + top-20 probabilities; bf16 LoRA recovery grid
 - [ ] Vision extension
 - [ ] Recovery curves and final report (Dec 11)
@@ -75,6 +76,7 @@ Focusing on damage gets within 2.7 points of the whole pool with 6.4% of the dat
 kdcore/
   models.py      PRUNED_MODELS (8) and REFERENCE_MODELS (3, evaluation only)
   pruning/       v2 pruning for Qwen3 / Llama-3 / Gemma 4 / Ministral 3; prune(model, method, calib, target=...)
+  eval/          suite.py (build/load the 680-question suite), runner.py (scoring), codeexec.py (run code tests)
     arch.py        load models; locate the language model, decoder layers and MLP projections
     calibration.py calibration data (C4, GSM8K, MBPP, WikiText) for pruning scores
     width.py       remove MLP channels (Wanda-sp score), physically shrinking the model
@@ -91,6 +93,8 @@ kdcore/
 scripts/
   download_models.py     download the 8 pruned + 3 reference models (~125GB)
   prune_smoke.py         dense vs. width / depth / 2:4 on each model
+  build_eval_suite.py    rebuild data/eval_suite.jsonl (seeded, deterministic)
+  run_eval.py            evaluate a dense or pruned model -> results/eval/<model>/<config>.json
   run_prelim.py          pilot experiment: prune -> select -> distill -> evaluate
   oneshot_calibration.py pilot: one-shot unstructured pruning baselines
 results/                 pilot results (prelim.json, damage_fl.json, logs)
@@ -122,6 +126,10 @@ python scripts/download_models.py Qwen/Qwen3-0.6B
 
 # Pruning smoke test on one model
 python scripts/prune_smoke.py --models Qwen/Qwen3-0.6B --out results/prune_smoke.json
+
+# Evaluation suite (680 questions; ~5 min for Qwen3-0.6B on a 4090)
+python scripts/run_eval.py --model Qwen/Qwen3-0.6B
+python scripts/run_eval.py --model Qwen/Qwen3-8B --method width --target 0.25
 
 # Pilot: smoke test (~1 min on a 4090), and the full run
 python scripts/run_prelim.py --pool 40 --budget 8 --steps 4 --wiki_segments 2 --out /tmp/tiny.json

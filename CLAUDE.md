@@ -37,7 +37,10 @@ kdcore/pruning/  v2 pruning: arch.py (load model, find language model / layers /
           WikiText calibration, bos_first), width.py, depth.py, semistructured.py (2:4), stats.py (params, latency)
           Entry point: prune(model, "width" | "depth" | "2:4", calib, target=...)
 kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
-scripts/  download_models.py, prune_smoke.py (dense vs. 3 methods per model), run_prelim.py + oneshot_calibration.py (pilot)
+kdcore/eval/  suite.py (680-question suite, 7 categories x easy/medium/hard -> data/eval_suite.jsonl), runner.py
+          (log-likelihood MC, greedy generation, number / code / IFEval scoring), codeexec.py (subprocess + timeout)
+scripts/  download_models.py, prune_smoke.py (dense vs. 3 methods per model), build_eval_suite.py, run_eval.py,
+          run_prelim.py + oneshot_calibration.py (pilot)
 ```
 Pruning implementation notes:
 - **Removed layers.** Depth pruning replaces a layer with a pass-through `SkippedLayer` rather than deleting it, so layer indices stay valid. Gemma 4 indexes its per-layer embeddings, `layer_types` and KV sharing by layer position. Depth pruning never removes the first layer, the last layer, or Gemma's KV "store" layers.
@@ -77,7 +80,9 @@ Pruning implementation notes:
   - Block Influence collapses Gemma-4-E2B, because it removes the KV-sharing tail layers.
 - [ ] Submit the one-page summary (Nov 30): fill in team names, verify citations (Self-Data Distillation, LLM-KICK); submitting v2 (`summary.md`)
 - [ ] Verify the 2:4 sparse tensor-core speed-up (`accelerate=True`)
-- [ ] lm-eval harness and the damage map (four small models first, then the four 8B-class models and the references)
+- [x] Eval suite: 680 questions (knowledge / reasoning / language / math / calculation / code / instruction), each
+      with easy-medium-hard tiers, own runner (code runs on Windows). Qwen3-0.6B dense: 5.5 min, overall 0.535
+- [ ] Dense baselines for all 8 + 3 references (running), then the damage map (4 small models first)
 - [ ] Offline teacher generation (answers + top-20 probabilities) and the bf16 LoRA recovery grid
 - [ ] Vision extension (Yidian Chen)
 - [ ] Recovery curves, analysis, final report (Dec 11)

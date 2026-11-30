@@ -10,7 +10,9 @@ huggingface_hub>=2.5.0
 accelerate>=1.16.0
 peft>=0.22.0                # bf16 LoRA recovery
 bitsandbytes>=0.50.2        # 8-bit Adam for full fine-tuning of the small models
-lm_eval>=0.4.13             # capability evaluation for the damage map
+lm_eval>=0.4.13             # IFEval instruction checkers (used by kdcore/eval)
+langdetect                  # needed by the IFEval checkers
+immutabledict
 scikit-learn>=1.9.1
 numpy>=2.5.5
 sentencepiece

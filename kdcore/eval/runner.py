@@ -1,0 +1,166 @@
+"""Score a model on the evaluation suite.
+
+- Multiple choice is scored by log-likelihood of each continuation, with no chat template, the same for every model.
+- Generative items (calculation, math, code, instruction) are greedy-decoded. Instruct models get their chat
+  template; models without one get a plain prompt.
+"""
+import collections
+import re
+
+import torch
+import torch.nn.functional as F
+
+from .codeexec import run_programs
+
+NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
+
+
+def _with_bos(tok, ids):
+    """Prepend BOS once if the tokenizer has one (Gemma needs it; Qwen has none)."""
+    b = tok.bos_token_id
+    return ids if b is None or (ids and ids[0] == b) else [b] + ids
+
+
+def _device(model):
+    return next(model.parameters()).device
+
+
+# ---------------------------------------------------------------- multiple choice
+
+@torch.no_grad()
+def score_mc(model, tok, item):
+    seqs, spans = [], []
+    for ctx, cont in item["pairs"]:
+        c = _with_bos(tok, tok(ctx, add_special_tokens=False).input_ids)
+        t = tok(cont, add_special_tokens=False).input_ids
+        seqs.append(c + t)
+        spans.append((len(c), len(t)))
+    L = max(map(len, seqs))
+    pad = tok.pad_token_id if tok.pad_token_id is not None else 0
+    x = torch.tensor([s + [pad] * (L - len(s)) for s in seqs], device=_device(model))
+    mask = torch.tensor([[1] * len(s) + [0] * (L - len(s)) for s in seqs], device=x.device)
+    logp = model(input_ids=x, attention_mask=mask, use_cache=False).logits.float().log_softmax(-1)
+    lls = []
+    for k, (n_ctx, n_cont) in enumerate(spans):
+        tgt = x[k, n_ctx:n_ctx + n_cont]
+        ll = logp[k, n_ctx - 1:n_ctx - 1 + n_cont].gather(1, tgt[:, None]).sum().item()
+        lls.append(ll / len(item["pairs"][k][1]) if item["norm"] else ll)
+    pred = max(range(len(lls)), key=lls.__getitem__)
+    return {"correct": pred == item["answer"], "pred": pred}
+
+
+# ---------------------------------------------------------------- generation
+
+def build_prompt(tok, text):
+    if tok.chat_template:
+        kw = {"enable_thinking": False} if "qwen3" in tok.name_or_path.lower() else {}
+        return tok.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
+                                       tokenize=False, **kw)
+    return text + "\n\nAnswer:"
+
+
+@torch.no_grad()
+def generate(model, tok, prompts, max_new_tokens, batch_size):
+    tok.padding_side = "left"
+    pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    encoded = [_with_bos(tok, tok(p, add_special_tokens=False).input_ids) for p in prompts]
+    order = sorted(range(len(prompts)), key=lambda i: -len(encoded[i]))
+    outs = [None] * len(prompts)
+    for b in range(0, len(order), batch_size):
+        idx = order[b:b + batch_size]
+        L = max(len(encoded[i]) for i in idx)
+        x = torch.tensor([[pad] * (L - len(encoded[i])) + encoded[i] for i in idx], device=_device(model))
+        mask = torch.tensor([[0] * (L - len(encoded[i])) + [1] * len(encoded[i]) for i in idx], device=x.device)
+        y = model.generate(input_ids=x, attention_mask=mask, max_new_tokens=max_new_tokens, do_sample=False,
+                           pad_token_id=pad, top_p=None, top_k=None, temperature=None)
+        for k, i in enumerate(idx):
+            outs[i] = tok.decode(y[k, L:], skip_special_tokens=True)
+    return outs
+
+
+def _to_float(s):
+    try:
+        return float(s.replace(",", "").rstrip("."))
+    except ValueError:
+        return None
+
+
+def score_number(item, out, chat):
+    if "####" in out:
+        nums = NUMBER.findall(out.split("####", 1)[1])
+        guess = nums[0] if nums else None
+    else:
+        nums = NUMBER.findall(out if chat else out.split("\n")[0])
+        guess = (nums[-1] if chat else nums[0]) if nums else None
+    g, a = (_to_float(guess) if guess else None), _to_float(item["answer"])
+    return {"correct": g is not None and abs(g - a) < 1e-6, "pred": guess}
+
+
+CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S)
+
+
+def extract_code(out):
+    m = CODE_BLOCK.search(out)
+    return m.group(1) if m else out
+
+
+def code_program(item, out):
+    # Keep the prompt (HumanEval) / setup code (MBPP) first, so its imports stay available; the model's
+    # definition of the function then overrides the docstring-only stub.
+    return item["code_prefix"] + "\n" + extract_code(out) + "\n\n" + item["program_suffix"]
+
+
+def score_ifeval(item, out):
+    from lm_eval.tasks.ifeval.utils import InputExample, test_instruction_following_strict
+    ex = InputExample(key=0, instruction_id_list=item["instruction_id_list"], prompt=item["prompt"],
+                      kwargs=item["kwargs"])
+    return {"correct": bool(test_instruction_following_strict(ex, out).follow_all_instructions)}
+
+
+# ---------------------------------------------------------------- driver
+
+def evaluate_suite(model, tok, items, batch_size=16, log=print):
+    model.eval()
+    chat = bool(tok.chat_template)
+    results = {}
+    mc = [it for it in items if it["type"] == "mc"]
+    for k, it in enumerate(mc):
+        results[it["id"]] = score_mc(model, tok, it)
+    if mc:
+        log(f"  multiple choice: {len(mc)} items")
+    gen = [it for it in items if it["type"] != "mc"]
+    groups = collections.defaultdict(list)
+    for it in gen:
+        groups[it["max_new_tokens"]].append(it)
+    for max_new, group in sorted(groups.items()):
+        bs = max(1, batch_size * 256 // max(max_new, 256))
+        outs = generate(model, tok, [build_prompt(tok, it["prompt"]) for it in group], max_new, bs)
+        code_items = []
+        for it, out in zip(group, outs):
+            if it["type"] == "number":
+                results[it["id"]] = score_number(it, out, chat)
+            elif it["type"] == "ifeval":
+                results[it["id"]] = score_ifeval(it, out)
+            else:
+                code_items.append((it, out))
+            results.setdefault(it["id"], {})["output"] = out[:2000]
+        if code_items:
+            passed = run_programs([code_program(it, out) for it, out in code_items])
+            for (it, _), ok in zip(code_items, passed):
+                results[it["id"]]["correct"] = ok
+        log(f"  generation (max {max_new} tokens, batch {bs}): {len(group)} items")
+    return results
+
+
+def summarize(items, results):
+    """Accuracy per category, and per category x difficulty."""
+    acc = collections.defaultdict(list)
+    for it in items:
+        ok = float(results[it["id"]]["correct"])
+        acc[(it["category"], "all")].append(ok)
+        acc[(it["category"], it["difficulty"])].append(ok)
+        acc[("overall", "all")].append(ok)
+    out = {}
+    for (cat, diff), v in acc.items():
+        out.setdefault(cat, {})[diff] = {"acc": round(sum(v) / len(v), 4), "n": len(v)}
+    return out

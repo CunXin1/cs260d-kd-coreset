@@ -1,0 +1,3067 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "method": "dense",
+ "target": null,
+ "calib": "c4",
+ "pruning": {},
+ "size": {
+  "total_params_M": 596.0,
+  "lm_params_M": 596.0,
+  "block_params_M": 440.5,
+  "block_nonzero_M": 440.5,
+  "live_layers": 28
+ },
+ "minutes": 5.5,
+ "summary": {
+  "knowledge": {
+   "all": {
+    "acc": 0.4667,
+    "n": 120
+   },
+   "easy": {
+    "acc": 0.525,
+    "n": 40
+   },
+   "medium": {
+    "acc": 0.5,
+    "n": 40
+   },
+   "hard": {
+    "acc": 0.375,
+    "n": 40
+   }
+  },
+  "overall": {
+   "all": {
+    "acc": 0.5353,
+    "n": 680
+   }
+  },
+  "reasoning": {
+   "all": {
+    "acc": 0.65,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.76,
+    "n": 50
+   },
+   "hard": {
+    "acc": 0.54,
+    "n": 50
+   }
+  },
+  "language": {
+   "all": {
+    "acc": 0.56,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.44,
+    "n": 25
+   },
+   "hard": {
+    "acc": 0.4,
+    "n": 25
+   },
+   "unlabeled": {
+    "acc": 0.7,
+    "n": 50
+   }
+  },
+  "math": {
+   "all": {
+    "acc": 0.7,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.8529,
+    "n": 34
+   },
+   "medium": {
+    "acc": 0.697,
+    "n": 33
+   },
+   "hard": {
+    "acc": 0.5455,
+    "n": 33
+   }
+  },
+  "calculation": {
+   "all": {
+    "acc": 0.58,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.9,
+    "n": 30
+   },
+   "medium": {
+    "acc": 0.8667,
+    "n": 30
+   },
+   "hard": {
+    "acc": 0.125,
+    "n": 40
+   }
+  },
+  "code": {
+   "all": {
+    "acc": 0.31,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.4722,
+    "n": 36
+   },
+   "medium": {
+    "acc": 0.2812,
+    "n": 32
+   },
+   "hard": {
+    "acc": 0.1562,
+    "n": 32
+   }
+  },
+  "instruction": {
+   "all": {
+    "acc": 0.4667,
+    "n": 60
+   },
+   "easy": {
+    "acc": 0.9,
+    "n": 20
+   },
+   "medium": {
+    "acc": 0.45,
+    "n": 20
+   },
+   "hard": {
+    "acc": 0.05,
+    "n": 20
+   }
+  }
+ },
+ "items": {
+  "mmlu/2808": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3812": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/4473": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2082": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/4792": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3390": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/5608": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4122": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5822": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6002": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/3629": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/5244": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/3020": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/3239": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/4656": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2961": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3750": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/4274": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/2316": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/4747": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3367": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/5549": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/3943": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/5710": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/5876": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/3593": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5185": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3068": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3219": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/4693": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/2748": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/3650": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/4318": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2133": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/4798": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/3395": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/5443": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4045": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5770": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/5984": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/7152": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/10204": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/6460": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/86": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/6655": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/8176": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/2522": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6736": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/2606": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1537": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/9652": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/7713": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/150": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/13995": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/13208": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/7299": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1840": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/6171": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/1775": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6326": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/6872": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/9801": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/6954": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/389": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/2001": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/13748": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/13425": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/13671": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/13083": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/616": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/348": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/8526": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/7175": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/10153": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6502": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/88": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/6606": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/8470": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2489": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/6714": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/951": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/1425": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/11483": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1107": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/12283": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/10613": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1076": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/12584": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/822": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1264": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/930": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1462": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/11467": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1119": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/12324": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/10390": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1066": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/12748": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/843": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/1354": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/926": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1443": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/11833": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/1144": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/12351": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/10627": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1084": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12958": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/816": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/1217": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/913": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1446": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12138": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/1180": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/12253": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/10353": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1000": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12694": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/805": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1295": {
+   "correct": false,
+   "pred": 2
+  },
+  "arc/MCAS_2010_8_12003": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_409065": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7239698": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/NYSEDREGENTS_2015_8_33": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7008453": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/Mercury_417461": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_SC_415338": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_190190": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/AIMS_2009_4_13": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/AKDE&ED_2012_8_15": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/Mercury_416539": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7106785": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2014_5_13": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_186568": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7220010": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_405020": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_SC_407444": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/ACTAAP_2011_5_6": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/Mercury_7071610": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7122500": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_404987": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_405953": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_SC_415412": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_401659": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_416135": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_179113": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/MDSA_2011_8_13": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/ACTAAP_2014_5_6": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/CSZ40385": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_403937": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7221445": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7037380": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/NYSEDREGENTS_2010_8_18": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7034773": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7264180": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/MCAS_1999_4_25": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/MCAS_2013_8_29418": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_185500": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7029855": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/NYSEDREGENTS_2015_8_24": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/MCAS_2015_8_6": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/OHAT_2010_8_29": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7141733": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7200568": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/Mercury_405940": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7077578": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_SC_415078": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7162803": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/LEAP__4_10226": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7214620": {
+   "correct": false,
+   "pred": 1
+  },
+  "arc/Mercury_7018270": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_401523": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7230090": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_416646": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_417137": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_SC_406482": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/MCAS_2014_8_16": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_401656": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7271513": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_SC_401375": {
+   "correct": false,
+   "pred": 1
+  },
+  "arc/Mercury_7034808": {
+   "correct": false,
+   "pred": 2
+  },
+  "arc/Mercury_SC_401162": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/Mercury_405950": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/OHAT_2010_8_35": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/ACTAAP_2012_7_9": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/AKDE&ED_2008_8_53": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_SC_407247": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_415082": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_LBS10814": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/NAEP_2000_4_S12+3": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7192798": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7024395": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7175875": {
+   "correct": false,
+   "pred": 1
+  },
+  "arc/Mercury_7171728": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_184975": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/LEAP__7_10339": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_416168": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_SC_400133": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_7230318": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2013_8_10": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/ACTAAP_2008_7_4": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_7131530": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2014_7_13": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_417128": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/CSZ10358": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/LEAP__7_10352": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7270165": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_7064575": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2004_9_15-v1": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_7212888": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_LBS10597": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7210123": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/TIMSS_2003_8_pg87": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400853": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_7221043": {
+   "correct": true,
+   "pred": 3
+  },
+  "arc/Mercury_SC_401278": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_SC_405481": {
+   "correct": false,
+   "pred": 3
+  },
+  "arc/Mercury_403930": {
+   "correct": false,
+   "pred": 1
+  },
+  "arc/Mercury_SC_410971": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400057": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/1425": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/41525": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/36056": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/17024": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/32774": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/46709": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/30181": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/45530": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/12764": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/49222": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/27637": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/6145": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/28705": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/4225": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/38145": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/16438": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/43627": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/36288": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/9731": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/12379": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/47241": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/45461": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/47177": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/17982": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/9985": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/3174": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/28699": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/17351": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/33060": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/48624": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/20103": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/5301": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/49834": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/47869": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/42293": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/28775": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/41805": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/28227": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/46899": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/36315": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/15210": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/10666": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/8173": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/1622": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/28253": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/16265": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/3555": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/41637": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/40655": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/22293": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1223": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1043": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/855": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/807": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/261": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1003": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/583": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/575": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/831": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/567": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/685": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1162": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/288": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/840": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/637": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1123": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/691": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/801": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/416": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/214": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/560": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/622": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/181": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/199": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/160": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/30": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/991": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/485": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/1221": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/843": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1071": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1006": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/52": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/880": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/300": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1220": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/836": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/112": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/204": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/467": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/231": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1207": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/693": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/450": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/303": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/91": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/797": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/834": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/253": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/361": {
+   "correct": true,
+   "pred": 0
+  },
+  "arithmetic/single_digit_three_ops/1508": {
+   "correct": true,
+   "pred": "-11",
+   "output": "(1 - 5) - 7 = -4 - 7 = -11\n\nAnswer: -11"
+  },
+  "arithmetic/single_digit_three_ops/980": {
+   "correct": false,
+   "pred": "21",
+   "output": "The answer is: **21**."
+  },
+  "arithmetic/single_digit_three_ops/373": {
+   "correct": false,
+   "pred": "32",
+   "output": "The answer is: **32**."
+  },
+  "arithmetic/single_digit_three_ops/657": {
+   "correct": true,
+   "pred": "12",
+   "output": "(8 - 5) + 9 = 3 + 9 = 12.  \n**Answer: 12**"
+  },
+  "arithmetic/single_digit_three_ops/1590": {
+   "correct": true,
+   "pred": "7",
+   "output": "(1 - 1) + 7 = 0 + 7 = **7**."
+  },
+  "arithmetic/single_digit_three_ops/78": {
+   "correct": true,
+   "pred": "35",
+   "output": "(6 × 7) - 7 = 42 - 7 = **35**."
+  },
+  "arithmetic/single_digit_three_ops/1272": {
+   "correct": true,
+   "pred": "14",
+   "output": "(4 + 9) + 1 = 14."
+  },
+  "arithmetic/single_digit_three_ops/150": {
+   "correct": false,
+   "pred": "16",
+   "output": "(4 + 4) + 6 = 10 + 6 = 16.  \n**Answer: 16**"
+  },
+  "arithmetic/single_digit_three_ops/1509": {
+   "correct": true,
+   "pred": "27",
+   "output": "(4 * 7) - 1 = 28 - 1 = 27.  \n\n**Answer:** 27"
+  },
+  "arithmetic/single_digit_three_ops/460": {
+   "correct": true,
+   "pred": "-10",
+   "output": "(6 - 8) - 8 = -2 - 8 = -10.  \n\n**Answer:** -10"
+  },
+  "arithmetic/two_digit_addition/1231": {
+   "correct": true,
+   "pred": "81",
+   "output": "21 + 60 = 81."
+  },
+  "arithmetic/two_digit_addition/1906": {
+   "correct": true,
+   "pred": "157",
+   "output": "65 + 92 = 157"
+  },
+  "arithmetic/two_digit_addition/227": {
+   "correct": true,
+   "pred": "81",
+   "output": "43 + 38 = 81"
+  },
+  "arithmetic/two_digit_addition/1750": {
+   "correct": true,
+   "pred": "110",
+   "output": "54 + 56 = 110"
+  },
+  "arithmetic/two_digit_addition/1019": {
+   "correct": true,
+   "pred": "140",
+   "output": "68 + 72 = 140"
+  },
+  "arithmetic/two_digit_addition/1104": {
+   "correct": true,
+   "pred": "177",
+   "output": "93 + 84 = 177"
+  },
+  "arithmetic/two_digit_addition/1652": {
+   "correct": true,
+   "pred": "106",
+   "output": "76 + 30 = 106"
+  },
+  "arithmetic/two_digit_addition/60": {
+   "correct": true,
+   "pred": "104",
+   "output": "88 + 16 = 104."
+  },
+  "arithmetic/two_digit_addition/527": {
+   "correct": true,
+   "pred": "79",
+   "output": "10 + 69 = 79"
+  },
+  "arithmetic/two_digit_addition/1217": {
+   "correct": true,
+   "pred": "51",
+   "output": "48 + 3 = 51."
+  },
+  "arithmetic/two_digit_subtraction/1790": {
+   "correct": true,
+   "pred": "37",
+   "output": "70 - 33 = 37."
+  },
+  "arithmetic/two_digit_subtraction/892": {
+   "correct": true,
+   "pred": "34",
+   "output": "75 - 41 = 34"
+  },
+  "arithmetic/two_digit_subtraction/117": {
+   "correct": true,
+   "pred": "-11",
+   "output": "27 minus 38 equals **-11**."
+  },
+  "arithmetic/two_digit_subtraction/345": {
+   "correct": true,
+   "pred": "-60",
+   "output": "30 minus 90 equals **-60**."
+  },
+  "arithmetic/two_digit_subtraction/1493": {
+   "correct": true,
+   "pred": "-47",
+   "output": "39 minus 86 equals **-47**."
+  },
+  "arithmetic/two_digit_subtraction/57": {
+   "correct": true,
+   "pred": "-46",
+   "output": "36 minus 82 equals **-46**."
+  },
+  "arithmetic/two_digit_subtraction/509": {
+   "correct": true,
+   "pred": "-60",
+   "output": "24 minus 84 equals **-60**."
+  },
+  "arithmetic/two_digit_subtraction/1240": {
+   "correct": true,
+   "pred": "-16",
+   "output": "68 minus 84 equals **-16**."
+  },
+  "arithmetic/two_digit_subtraction/606": {
+   "correct": true,
+   "pred": "64",
+   "output": "95 - 31 = 64"
+  },
+  "arithmetic/two_digit_subtraction/592": {
+   "correct": true,
+   "pred": "-37",
+   "output": "61 minus 98 equals **-37**."
+  },
+  "arithmetic/two_digit_multiplication/79": {
+   "correct": false,
+   "pred": "4562",
+   "output": "79 × 58 = 4562"
+  },
+  "arithmetic/two_digit_multiplication/699": {
+   "correct": true,
+   "pred": "5292",
+   "output": "63 × 84 = 5292"
+  },
+  "arithmetic/two_digit_multiplication/333": {
+   "correct": true,
+   "pred": "1683",
+   "output": "99 × 17 = 1683"
+  },
+  "arithmetic/two_digit_multiplication/1648": {
+   "correct": true,
+   "pred": "2520",
+   "output": "42 × 60 = 2520."
+  },
+  "arithmetic/two_digit_multiplication/1688": {
+   "correct": true,
+   "pred": "700",
+   "output": "28 × 25 = 700"
+  },
+  "arithmetic/two_digit_multiplication/1682": {
+   "correct": false,
+   "pred": "2439",
+   "output": "61 × 39 = 2439"
+  },
+  "arithmetic/two_digit_multiplication/1791": {
+   "correct": true,
+   "pred": "3268",
+   "output": "86 × 38 = 3268"
+  },
+  "arithmetic/two_digit_multiplication/1838": {
+   "correct": true,
+   "pred": "553",
+   "output": "7 × 79 = 553."
+  },
+  "arithmetic/two_digit_multiplication/132": {
+   "correct": true,
+   "pred": "3741",
+   "output": "87 × 43 = 3741"
+  },
+  "arithmetic/two_digit_multiplication/1138": {
+   "correct": true,
+   "pred": "2268",
+   "output": "81 × 28 = 2268"
+  },
+  "arithmetic/five_digit_addition/899": {
+   "correct": true,
+   "pred": "128785",
+   "output": "32726 + 96059 = 128785"
+  },
+  "arithmetic/five_digit_addition/507": {
+   "correct": true,
+   "pred": "112611",
+   "output": "89446 + 23165 = 112611"
+  },
+  "arithmetic/five_digit_addition/1803": {
+   "correct": true,
+   "pred": "129,181",
+   "output": "44934 + 84247 = 129,181."
+  },
+  "arithmetic/five_digit_addition/318": {
+   "correct": true,
+   "pred": "90416",
+   "output": "38035 + 52381 = 90416"
+  },
+  "arithmetic/five_digit_addition/749": {
+   "correct": true,
+   "pred": "177,700",
+   "output": "94119 + 83581 = 177,700."
+  },
+  "arithmetic/five_digit_addition/968": {
+   "correct": true,
+   "pred": "75630",
+   "output": "65901 + 9729 = 75630"
+  },
+  "arithmetic/five_digit_addition/630": {
+   "correct": true,
+   "pred": "106561",
+   "output": "30710 + 75851 = 106561."
+  },
+  "arithmetic/five_digit_addition/786": {
+   "correct": true,
+   "pred": "107318",
+   "output": "37746 + 69572 = 107318"
+  },
+  "arithmetic/five_digit_addition/1569": {
+   "correct": true,
+   "pred": "147,103",
+   "output": "96687 + 50416 = 147,103."
+  },
+  "arithmetic/five_digit_addition/1406": {
+   "correct": true,
+   "pred": "157030",
+   "output": "89101 + 67929 = 157030."
+  },
+  "arithmetic/five_digit_subtraction/425": {
+   "correct": true,
+   "pred": "-59385",
+   "output": "40114 - 99499 = **-59385**."
+  },
+  "arithmetic/five_digit_subtraction/432": {
+   "correct": false,
+   "pred": "-2265",
+   "output": "66509 - 89166 = 66509 - 89166 = -2265"
+  },
+  "arithmetic/five_digit_subtraction/49": {
+   "correct": true,
+   "pred": "50820",
+   "output": "82955 - 32135 = 50820."
+  },
+  "arithmetic/five_digit_subtraction/248": {
+   "correct": false,
+   "pred": "8912",
+   "output": "89124 - 80118 = 89124 - 80118 = 8912"
+  },
+  "arithmetic/five_digit_subtraction/1398": {
+   "correct": true,
+   "pred": "52111",
+   "output": "76493 - 24382 = 52111"
+  },
+  "arithmetic/five_digit_subtraction/409": {
+   "correct": true,
+   "pred": "-62870",
+   "output": "35108 minus 97978 equals **-62870**."
+  },
+  "arithmetic/five_digit_subtraction/749": {
+   "correct": true,
+   "pred": "-22867",
+   "output": "11218 - 34085 = -22867"
+  },
+  "arithmetic/five_digit_subtraction/46": {
+   "correct": true,
+   "pred": "-92595",
+   "output": "5847 minus 98442 equals **-92595**."
+  },
+  "arithmetic/five_digit_subtraction/1314": {
+   "correct": true,
+   "pred": "-40365",
+   "output": "944 minus 41309 equals **-40365**."
+  },
+  "arithmetic/five_digit_subtraction/1106": {
+   "correct": true,
+   "pred": "86545",
+   "output": "90635 - 4090 = 86545"
+  },
+  "arithmetic/generated/3dx2d_multiplication/0": {
+   "correct": true,
+   "pred": "1260",
+   "output": "105 × 12 = 1260."
+  },
+  "arithmetic/generated/3dx2d_multiplication/1": {
+   "correct": false,
+   "pred": "024",
+   "output": "356 × 64 = 23, 024."
+  },
+  "arithmetic/generated/3dx2d_multiplication/2": {
+   "correct": true,
+   "pred": "48,800",
+   "output": "976 × 50 = 48,800."
+  },
+  "arithmetic/generated/3dx2d_multiplication/3": {
+   "correct": false,
+   "pred": "6",
+   "output": "699 × 77 = 53,  699 × 70 = 48,930 and 6"
+  },
+  "arithmetic/generated/3dx2d_multiplication/4": {
+   "correct": true,
+   "pred": "36,556",
+   "output": "962 × 38 = 36,556"
+  },
+  "arithmetic/generated/3dx2d_multiplication/5": {
+   "correct": true,
+   "pred": "46,060",
+   "output": "658 × 70 = 46,060"
+  },
+  "arithmetic/generated/3dx2d_multiplication/6": {
+   "correct": false,
+   "pred": "9",
+   "output": "377 × 94 = 35, 377 × 94 = 35, 377 × 9"
+  },
+  "arithmetic/generated/3dx2d_multiplication/7": {
+   "correct": false,
+   "pred": "298",
+   "output": "442 × 39 = 17, 298."
+  },
+  "arithmetic/generated/3dx2d_multiplication/8": {
+   "correct": false,
+   "pred": "24,722",
+   "output": "498 × 49 = 24,722"
+  },
+  "arithmetic/generated/3dx2d_multiplication/9": {
+   "correct": false,
+   "pred": "292",
+   "output": "488 × 29 = 14, 292."
+  },
+  "arithmetic/generated/3dx3d_multiplication/0": {
+   "correct": false,
+   "pred": "240",
+   "output": "870 × 268 = 238, 240."
+  },
+  "arithmetic/generated/3dx3d_multiplication/1": {
+   "correct": false,
+   "pred": "74,684",
+   "output": "601 × 124 = 74,684"
+  },
+  "arithmetic/generated/3dx3d_multiplication/2": {
+   "correct": false,
+   "pred": "555",
+   "output": "575 × 233 = 134, 555."
+  },
+  "arithmetic/generated/3dx3d_multiplication/3": {
+   "correct": false,
+   "pred": "479,",
+   "output": "497 × 966 = 479,  966 × 497 = 479,  "
+  },
+  "arithmetic/generated/3dx3d_multiplication/4": {
+   "correct": false,
+   "pred": "681",
+   "output": "669 × 649 = 439, 681."
+  },
+  "arithmetic/generated/3dx3d_multiplication/5": {
+   "correct": false,
+   "pred": "642",
+   "output": "276 × 687 = 189, 642."
+  },
+  "arithmetic/generated/3dx3d_multiplication/6": {
+   "correct": false,
+   "pred": "300",
+   "output": "525 × 326 = 173, 300."
+  },
+  "arithmetic/generated/3dx3d_multiplication/7": {
+   "correct": false,
+   "pred": "247",
+   "output": "623 × 629 = 395, 247."
+  },
+  "arithmetic/generated/3dx3d_multiplication/8": {
+   "correct": true,
+   "pred": "419,000",
+   "output": "500 × 838 = 419,000"
+  },
+  "arithmetic/generated/3dx3d_multiplication/9": {
+   "correct": false,
+   "pred": "994",
+   "output": "549 × 126 = 69, 994."
+  },
+  "arithmetic/generated/4dx3d_multiplication/0": {
+   "correct": false,
+   "pred": "95614",
+   "output": "8114 × 116 = 956, 144. \n\nSo, the answer is **95614"
+  },
+  "arithmetic/generated/4dx3d_multiplication/1": {
+   "correct": false,
+   "pred": "2,",
+   "output": "3147 × 729 = 2,337,  729 × 3147 = 2,"
+  },
+  "arithmetic/generated/4dx3d_multiplication/2": {
+   "correct": false,
+   "pred": "415472",
+   "output": "7943 × 525 = 4154, 725. So the answer is **415472"
+  },
+  "arithmetic/generated/4dx3d_multiplication/3": {
+   "correct": false,
+   "pred": "864",
+   "output": "8748 × 478 = 423, 864."
+  },
+  "arithmetic/generated/4dx3d_multiplication/4": {
+   "correct": false,
+   "pred": "704,",
+   "output": "1761 × 439 = 789,  1761 × 400 = 704,"
+  },
+  "arithmetic/generated/4dx3d_multiplication/5": {
+   "correct": false,
+   "pred": "170,",
+   "output": "7809 × 222 = 170, 7809 × 222 = 170, "
+  },
+  "arithmetic/generated/4dx3d_multiplication/6": {
+   "correct": false,
+   "pred": "793",
+   "output": "4779 × 117 = 559, 793."
+  },
+  "arithmetic/generated/4dx3d_multiplication/7": {
+   "correct": false,
+   "pred": "728",
+   "output": "8696 × 322 = 2,780, 728."
+  },
+  "arithmetic/generated/4dx3d_multiplication/8": {
+   "correct": false,
+   "pred": "100",
+   "output": "4130 × 747 = 3,099, 100."
+  },
+  "arithmetic/generated/4dx3d_multiplication/9": {
+   "correct": false,
+   "pred": "2240009",
+   "output": "2847 × 797 = 2240009"
+  },
+  "arithmetic/generated/mixed_expression/0": {
+   "correct": false,
+   "pred": "891",
+   "output": "First, calculate $ 632 + 259 $:\n\n$$\n632 + 259 = 891\n$$"
+  },
+  "arithmetic/generated/mixed_expression/1": {
+   "correct": false,
+   "pred": "902",
+   "output": "We are given the expression:\n\n$$\n(492 + 410) \\times 65 - 902\n$$\n\n###"
+  },
+  "arithmetic/generated/mixed_expression/2": {
+   "correct": false,
+   "pred": "800",
+   "output": "First, calculate $ 661 + 139 $:\n\n$$\n661 + 139 = 800\n$$"
+  },
+  "arithmetic/generated/mixed_expression/3": {
+   "correct": false,
+   "pred": "615",
+   "output": "To solve the expression:\n\n$$\n(435 + 320) \\times 48 - 615\n$$\n\nFirst,"
+  },
+  "arithmetic/generated/mixed_expression/4": {
+   "correct": false,
+   "pred": "801",
+   "output": "We are given the expression:\n\n$$\n(130 + 605) \\times 24 - 801\n$$\n\nFirst"
+  },
+  "arithmetic/generated/mixed_expression/5": {
+   "correct": false,
+   "pred": "3",
+   "output": "(377 + 669) * 93 - 354 = 1046 * 93 - 3"
+  },
+  "arithmetic/generated/mixed_expression/6": {
+   "correct": false,
+   "pred": "373",
+   "output": "We are given the expression:\n\n$$\n(907 + 540) \\times 98 - 373\n$$\n\nFirst"
+  },
+  "arithmetic/generated/mixed_expression/7": {
+   "correct": false,
+   "pred": "653",
+   "output": "We are given the expression:\n\n$$\n(762 + 631) \\times 95 - 653\n$$\n\n###"
+  },
+  "arithmetic/generated/mixed_expression/8": {
+   "correct": false,
+   "pred": "420",
+   "output": "We are given the expression:\n\n$$\n(368 + 498) \\times 68 - 420\n$$\n\n###"
+  },
+  "arithmetic/generated/mixed_expression/9": {
+   "correct": false,
+   "pred": "910",
+   "output": "We are given the expression:\n\n$$\n(617 + 884) \\times 90 - 910\n$$\n\nFirst"
+  },
+  "gsm8k/617": {
+   "correct": true,
+   "pred": "5",
+   "output": "We are given:\n\n- Prince sells **15 kg of meat every hour**.\n- He works **10 hours a day**.\n- He sells **15 kg/hour × 10 hours/day = 150 kg/day**.\n- Bill gives him a **750 kg bull**.\n\n### Step 1: Calculate the total meat Prince can sell in one day\n\n$$\n150 \\, \\text{kg/day} \\times 1 \\, \\text{day} = 150 \\, \\text{kg}\n$$\n\n### Step 2: Calculate how many days it will take to sell the bull\n\n$$\n\\frac{750 \\, \\text{kg}}{150 \\, \\text{kg/day}} = 5 \\, \\text{days}\n$$\n\n### Final Answer:\n\n#### <5>"
+  },
+  "gsm8k/165": {
+   "correct": true,
+   "pred": "77",
+   "output": "Let's break down the problem step by step:\n\n1. **Total budget Elvira has:** €1500  \n2. **Cost of the computer and accessories:**\n   - Computer: €1090  \n   - Screen, keyboard, and mouse: €100  \n   - Scanner: €157  \n   - CD burner: €74  \n   - Printer: €102  \n\n   **Total cost of computer and accessories:**  \n   $ 1090 + 100 + 157 + 74 + 102 = 1423 $\n\n3. **Money left for clothing:**  \n   $ 1500 - 1423 = 77 $\n\n### Final Answer:\n#### 77"
+  },
+  "gsm8k/511": {
+   "correct": true,
+   "pred": "110",
+   "output": "Gerald works $30 every day. He worked for an **entire week**, which is 7 days.  \nHe spent a total of **$100**.\n\n### Step-by-step calculation:\n\n1. **Daily wage**: $30  \n2. **Number of days**: 7  \n3. **Total earnings**:  \n   $$\n   30 \\times 7 = 210\n   $$\n\n4. **Amount left**:  \n   $$\n   210 - 100 = 110\n   $$\n\n### Final answer:  \n#### 110"
+  },
+  "gsm8k/781": {
+   "correct": false,
+   "pred": "4",
+   "output": "We are told:\n\n- Four friends ordered **four pizzas** for a total of **$64**.\n- Two of the pizzas cost **$30**.\n- The other two pizzas cost the **same amount**.\n\n---\n\n### Step 1: Find the cost of the other two pizzas\n\nWe know:\n\n- Total cost = $64\n- Two pizzas cost $30 each → total for those two is $30 + $30 = $60\n\nSo the remaining two pizzas must cost:\n\n$$\n64 - 60 = 4\n$$\n\n---\n\n### Step 2: The cost of each of the other two pizzas is $4\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{4}\n$$\n\n#### <4>"
+  },
+  "gsm8k/730": {
+   "correct": true,
+   "pred": "8",
+   "output": "We are given:\n\n- Parker chews **4 pieces of gum per day**.\n- A pack contains **15 pieces**.\n- He needs to last for **30 days**.\n\n---\n\n### Step 1: Calculate the total number of pieces Parker will chew in 30 days\n\n$$\n\\text{Total pieces} = \\text{Pieces per day} \\times \\text{Number of days} = 4 \\times 30 = 120 \\text{ pieces}\n$$\n\n---\n\n### Step 2: Determine how many packs of gum Parker needs\n\nEach pack contains **15 pieces**, so:\n\n$$\n\\text{Number of packs} = \\frac{\\text{Total pieces}}{\\text{Pieces per pack}} = \\frac{120}{15} = 8\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{8}\n$$\n\n#### <number>8."
+  },
+  "gsm8k/949": {
+   "correct": true,
+   "pred": "42",
+   "output": "We are given the following information:\n\n- Marcus is **half** of Leo’s age.\n- Marcus is **five years younger** than Deanna.\n- Deanna is **26 years old**.\n\n---\n\n### Step 1: Express Marcus's age in terms of Deanna's age.\n\nSince Marcus is **five years younger** than Deanna, and Deanna is 26, Marcus is:\n\n$$\n26 - 5 = 21\n$$\n\nSo Marcus is **21 years old**.\n\n---\n\n### Step 2: Use the relationship between Marcus and Leo.\n\nWe are told Marcus is **half** of Leo’s age. So:\n\n$$\n\\text{Marcus} = \\frac{1}{2} \\times \\text{Leo's age}\n$$\n\nSubstitute the value of Marcus:\n\n$$\n21 = \\frac{1}{2} \\times \\text{Leo's age}\n$$\n\nMultiply both sides by 2:\n\n$$\n\\text{Leo's age} = 21 \\times 2 = 42\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{42}\n$$\n\n#### <number>42."
+  },
+  "gsm8k/1210": {
+   "correct": true,
+   "pred": "288",
+   "output": "We are given the following information:\n\n- There are **10 packs** of balloons.\n- Each pack contains **30 balloons**.\n- **12 balloons** are left after the fight.\n\n---\n\n### Step 1: Calculate the total number of balloons they had\n\n$$\n10 \\text{ packs} \\times 30 \\text{ balloons per pack} = 300 \\text{ balloons}\n$$\n\n---\n\n### Step 2: Subtract the number of balloons left\n\n$$\n300 \\text{ balloons} - 12 \\text{ balloons left} = 288 \\text{ balloons thrown}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{288}\n$$"
+  },
+  "gsm8k/379": {
+   "correct": true,
+   "pred": "21",
+   "output": "Let's solve the problem step by step:\n\n1. Rachel initially had **23 cookies**.\n2. Janet gave her **42 cookies**.\n3. Her brother ate **44 cookies**.\n\nSo, the total number of cookies Rachel has is:\n\n$$\n23 + 42 - 44 = 23 + 42 = 65; \\quad 65 - 44 = 21\n$$\n\n### Final Answer:\n#### 21"
+  },
+  "gsm8k/215": {
+   "correct": true,
+   "pred": "44",
+   "output": "Lori wants to buy a $320.00 pair of shoes and a matching belt that is $32.00. So, the total cost is:\n\n$$\n320.00 + 32.00 = 352.00\n$$\n\nLori earns $8.00 per hour from her part-time job. To find out how many hours she needs to work, we divide the total cost by her hourly wage:\n\n$$\n\\frac{352.00}{8.00} = 44\n$$\n\n### Final Answer:\n#### 44"
+  },
+  "gsm8k/82": {
+   "correct": true,
+   "pred": "623",
+   "output": "Let's solve the problem step by step:\n\n1. **Grace's weight**: 125 pounds.\n\n2. **Alex's weight**:  \n   Alex weighs 2 pounds less than 4 times Grace's weight.  \n   So, Alex's weight = $ 4 \\times 125 - 2 = 500 - 2 = 498 $ pounds.\n\n3. **Combined weight**:  \n   $ 125 + 498 = 623 $ pounds.\n\n### Final Answer:\n#### 623"
+  },
+  "gsm8k/556": {
+   "correct": true,
+   "pred": "160",
+   "output": "Let's solve the problem step by step:\n\n1. The cost of a **foot-long fish sub** is **$40**.\n2. The cost of a **six-inch cold-cut combo sub** is **3 times** the cost of the fish sub.\n   - So, $3 \\times 40 = 120$.\n3. Add the costs of both sub to find the total lunch cost:\n   - $40 + 120 = 160$.\n\n### Final Answer:\n#### 160"
+  },
+  "gsm8k/623": {
+   "correct": true,
+   "pred": "8",
+   "output": "Let's solve the problem step by step:\n\n1. **Charmaine will be 16 years old in 12 years.**  \n   So, currently, she is:  \n   $ 16 - 12 = 4 $ years old.\n\n2. **How old will she be 4 years from now?**  \n   Add 4 years to her current age:  \n   $ 4 + 4 = 8 $.\n\n### Final Answer:\n#### 8"
+  },
+  "gsm8k/64": {
+   "correct": true,
+   "pred": "300",
+   "output": "We are given the following information:\n\n- Sophia has traveled **100 miles**.\n- She used **4 gallons** of gas to fill her tank again.\n- Her car's tank holds **12 gallons**.\n- We are to find how many **miles** she can drive on a **single tank** of gas.\n\n---\n\n### Step 1: Find the **miles per gallon** of gas\n\n$$\n\\text{Miles per gallon} = \\frac{100 \\text{ miles}}{4 \\text{ gallons}} = 25 \\text{ miles per gallon}\n$$\n\n---\n\n### Step 2: Use the gas consumption to find the **total distance** for a **12-gallon tank**\n\n$$\n\\text{Total distance} = 12 \\text{ gallons} \\times 25 \\text{ miles per gallon} = 300 \\text{ miles}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{300}\n$$\n\n#### Final line: **300**."
+  },
+  "gsm8k/57": {
+   "correct": true,
+   "pred": "83",
+   "output": "We are given:\n\n- The **maximum weight capacity** of the bridge is **5000 pounds**.\n- Each **box weighs 15 pounds**.\n- The **combined weight** of the driver and the empty truck is **3755 pounds**.\n\nWe are to find the **maximum number of boxes** that can be loaded onto the truck **without exceeding the bridge's weight limit**.\n\n---\n\n### Step 1: Determine the total weight of the boxes\n\nLet $ x $ be the number of boxes.\n\nEach box weighs 15 pounds, so the total weight of the boxes is:\n\n$$\n15x\n$$\n\n---\n\n### Step 2: Add the driver and the empty truck\n\nThe driver and the empty truck together weigh:\n\n$$\n3755 \\text{ pounds}\n$$\n\nSo, the total weight of the truck with boxes is:\n\n$$\n15x + 3755\n$$\n\n---\n\n### Step 3: Set up the inequality\n\nWe want the total weight of the truck to be **less than or equal to** the bridge's weight limit:\n\n$$\n15x + 3755 \\leq 5000\n$$\n\n---\n\n### Step 4: Solve the inequality\n\n$$\n15x \\leq 5000 - 3755 = 1245\n$$\n\n$$\nx \\leq \\frac{1245}{15} = 83\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{83}\n$$\n\n#### Final line: **#### 83**"
+  },
+  "gsm8k/1032": {
+   "correct": true,
+   "pred": "450",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Define variables\n\nLet:\n\n- $ L $ = number of **large** jelly beans\n- $ M $ = number of **medium** jelly beans\n- $ S $ = number of **small** jelly beans\n\nWe are told:\n\n- $ L = 75 $ (It takes 75 large jelly beans to fill Grandpa up)\n- $ M = 2L $ (He eats twice as many medium-sized beans as large beans)\n- $ S = 3M $ (Eating 3 small beans is the same as eating 1 medium bean)\n\n---\n\n### Step 2: Substitute values\n\nWe know $ L = 75 $, so:\n\n- $ M = 2 \\times 75 = 150 $\n- $ S = 3 \\times 150 = 450 $\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{450}\n$$\n\n#### Final line: **#### 450**"
+  },
+  "gsm8k/645": {
+   "correct": true,
+   "pred": "48",
+   "output": "We are told:\n\n- A bag of flour is divided into **8 portions of 2 kilograms each**.\n\nSo, the total amount of flour in the bag is:\n\n$$\n8 \\times 2 = 16 \\text{ kilograms}\n$$\n\nNow, the question asks: **How much flour (in kilograms) was in **three bags** in total, before it was divided into portions?**\n\nSince the bag was divided into 8 portions, and we are considering **three bags**, the total amount of flour in three bags is:\n\n$$\n3 \\times 16 = 48 \\text{ kilograms}\n$$\n\n### Final Answer:\n#### 48"
+  },
+  "gsm8k/579": {
+   "correct": true,
+   "pred": "7",
+   "output": "Let's solve the problem step by step:\n\n1. The boy has **5 cards**.\n2. His brother has **3 fewer cards** than the boy, so he has $ 5 - 3 = 2 $ cards.\n3. Together, they have $ 5 + 2 = 7 $ cards.\n\n### Final Answer:\n#### 7"
+  },
+  "gsm8k/842": {
+   "correct": true,
+   "pred": "10",
+   "output": "Step 1: Thea gave the craftsman **four $20 bills**, which is a total of:\n\n$$\n4 \\times 20 = 80 \\text{ dollars}\n$$\n\nStep 2: Thea paid **$70** for the hat.\n\nStep 3: To find the change, subtract the amount she paid from the amount she gave:\n\n$$\n80 - 70 = 10\n$$\n\n### Final Answer:\n#### 10"
+  },
+  "gsm8k/156": {
+   "correct": true,
+   "pred": "1400",
+   "output": "We are given the following information:\n\n- **Monkeys** need 200 bananas **every month**.\n- **Gorillas** need 400 bananas **every month**.\n- **Baboons** need 100 bananas **every month**.\n- The zookeeper orders bananas **every 2 months**.\n\nWe are to find how many bananas the zookeeper needs to order **to last for 2 months**.\n\n---\n\n### Step 1: Calculate bananas needed for 1 month\n\n- Monkeys: 200 bananas\n- Gorillas: 400 bananas\n- Baboons: 100 bananas\n\nSo, for 1 month:\n\n- Monkeys: 200\n- Gorillas: 400\n- Baboons: 100\n\nTotal for 1 month = 200 + 400 + 100 = **700 bananas**\n\n---\n\n### Step 2: Calculate bananas needed for 2 months\n\nSince the zookeeper orders bananas **every 2 months**, we multiply the monthly total by 2:\n\n- Total for 2 months = 700 × 2 = **1400 bananas**\n\n---\n\n### Final Answer:\n\n#### <number> = 1400\n\n**Answer:** 1400 bananas."
+  },
+  "gsm8k/1074": {
+   "correct": true,
+   "pred": "750",
+   "output": "Teddy finished **half** of a **500-piece puzzle**, which means he placed:\n\n$$\n\\frac{1}{2} \\times 500 = 250 \\text{ puzzle pieces}\n$$\n\nThen, he started and finished another **500-piece puzzle** in the same **hour**. Since it's the same puzzle, he placed the same number of pieces:\n\n$$\n500 \\text{ puzzle pieces}\n$$\n\nSo, the total number of puzzle pieces Teddy placed during that hour is:\n\n$$\n250 + 500 = 750\n$$\n\n### Final Answer:\n#### 750"
+  },
+  "gsm8k/289": {
+   "correct": true,
+   "pred": "16",
+   "output": "We are given:\n\n- Speed of the **fast lane car** = 60 miles/hour  \n- Speed of the **slow lane car** = half of the fast lane speed = $ \\frac{1}{2} \\times 60 = 30 $ miles/hour  \n- Distance covered by the **fast lane car** = 480 miles  \n\nWe are to find the **time** the **slow lane car** took to cover the same distance (480 miles).\n\n### Step 1: Use the formula for time\n\n$$\n\\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}}\n$$\n\nFor the **slow lane car**:\n\n$$\n\\text{Time} = \\frac{480 \\text{ miles}}{30 \\text{ miles/hour}} = 16 \\text{ hours}\n$$\n\n### Final Answer:\n\n#### <16>"
+  },
+  "gsm8k/1167": {
+   "correct": true,
+   "pred": "120",
+   "output": "Jack had **$100**.\n\nSophia gave him **$\\frac{1}{5}$** of her **$100**.\n\n- First, calculate how much Sophia gave:\n  $$\n  \\frac{1}{5} \\times 100 = 20\n  $$\n\n- Now, add the amount Sophia gave to Jack's original amount:\n  $$\n  100 + 20 = 120\n  $$\n\n### Final Answer:\n#### 120"
+  },
+  "gsm8k/56": {
+   "correct": false,
+   "pred": "6",
+   "output": "Peter has $42 and buys a movie ticket and popcorn for $7 each. To find how many times he can go to the movies, we divide the total amount by the cost per visit:\n\n$$\n\\frac{42}{7} = 6\n$$\n\nSo, Peter can go to the movies **6 times**.\n\n#### <6>"
+  },
+  "gsm8k/388": {
+   "correct": true,
+   "pred": "88",
+   "output": "We are told:\n\n- James delivers **66 messages** to Ms. Thompson.\n- He delivers **1/3 as many messages** to Mr. Yu.\n\n---\n\n### Step 1: Find the number of messages to Mr. Yu\n\nSince he delivers **1/3** as many messages to Mr. Yu as to Ms. Thompson:\n\n$$\n\\text{Messages to Mr. Yu} = \\frac{1}{3} \\times 66 = 22\n$$\n\n---\n\n### Step 2: Find the total number of messages\n\n$$\n\\text{Total messages} = \\text{Messages to Ms. Thompson} + \\text{Messages to Mr. Yu}\n$$\n\n$$\n\\text{Total messages} = 66 + 22 = 88\n$$\n\n---\n\n### Final Answer:\n\n#### 88\n\n**Answer:** 88"
+  },
+  "gsm8k/759": {
+   "correct": true,
+   "pred": "60000",
+   "output": "We are given:\n\n- Total number of songs in a playlist: **300**\n- Number of playlists: **20**\n- Each song is **10 hours long**\n\n---\n\n### Step 1: Find the total number of song hours\n\nEach playlist has 300 songs, and each song is 10 hours long.\n\n$$\n\\text{Total song hours} = 300 \\text{ songs} \\times 10 \\text{ hours/song} = 3000 \\text{ hours}\n$$\n\n---\n\n### Step 2: Multiply by the number of playlists\n\nJohn has 20 playlists, and each playlist lasts 3000 hours.\n\n$$\n\\text{Total hours} = 20 \\times 3000 = 60000 \\text{ hours}\n$$\n\n---\n\n### Final Answer:\n\n#### 60000\n\n**Final line:** 60000."
+  },
+  "gsm8k/232": {
+   "correct": true,
+   "pred": "75",
+   "output": "We are told:\n\n- There are **50 ants** in the garden.\n- Dax found **half as many bugs as ants**.\n\n### Step 1: Find the number of bugs\nSince there are 50 ants, and bugs are half as many as ants:\n\n$$\n\\text{Number of bugs} = \\frac{1}{2} \\times 50 = 25\n$$\n\n### Step 2: Add the ants and bugs to find the total number of insects\n\n$$\n\\text{Total insects} = \\text{Ants} + \\text{Bugs} = 50 + 25 = 75\n$$\n\n### Final Answer:\n\n#### <75>"
+  },
+  "gsm8k/1291": {
+   "correct": true,
+   "pred": "27",
+   "output": "We are given the following information:\n\n- Timothy has **3 times** the number of pens that George owns.\n- Sarah has **half as many pens as Timothy**.\n- George has **18 pens**.\n\n---\n\n### Step 1: Find how many pens Timothy has\n\nSince Timothy has **3 times** as many pens as George:\n\n$$\n\\text{Timothy's pens} = 3 \\times 18 = 54\n$$\n\n---\n\n### Step 2: Find how many pens Sarah has\n\nSarah has **half as many pens as Timothy**:\n\n$$\n\\text{Sarah's pens} = \\frac{1}{2} \\times 54 = 27\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{27}\n$$\n\n#### <27>"
+  },
+  "gsm8k/885": {
+   "correct": false,
+   "pred": "400",
+   "output": "We are given the following information:\n\n- On **Tuesday**, they make **125 chimichangas**.\n- On **Wednesday**, they make **125 chimichangas**.\n- On **Friday**, they make **twice as many** as on Tuesday.\n\nLet’s solve step by step:\n\n1. On **Tuesday**: 125 chimichangas  \n2. On **Wednesday**: 125 chimichangas  \n3. On **Friday**: $2 \\times 125 = 250$ chimichangas\n\nNow, add the number of chimichangas from all three days:\n\n$$\n125 + 125 + 250 = 400\n$$\n\n### Final Answer:\n#### 400"
+  },
+  "gsm8k/545": {
+   "correct": true,
+   "pred": "30",
+   "output": "Jeff walks **3 miles** to work and **3 miles** back home each day. He works **5 times a week**.\n\n- Each day, he walks $ 3 + 3 = 6 $ miles.\n- Over 5 days, he walks $ 6 \\times 5 = 30 $ miles.\n\n### Final Answer:\n#### 30"
+  },
+  "gsm8k/71": {
+   "correct": true,
+   "pred": "60",
+   "output": "Let's solve the problem step by step:\n\n- The first recipe has **20 instructions**.\n- The second recipe has **twice as many instructions as the first**, so it has $ 2 \\times 20 = 40 $ instructions.\n\nNow, to prepare both dishes, Kelian has to read all the instructions from both recipes:\n\n$$\n20 + 40 = 60\n$$\n\n### Final Answer:\n#### 60"
+  },
+  "gsm8k/55": {
+   "correct": true,
+   "pred": "14",
+   "output": "We are given:\n\n- Jean has **30 lollipops**.\n- Jean eats **2 lollipops**.\n- Jean wants to **package 2 lollipops in one bag**.\n\n---\n\n### Step 1: Subtract the eaten lollipops\n\nJean eats 2 lollipops, so the remaining lollipops are:\n\n$$\n30 - 2 = 28\n$$\n\n---\n\n### Step 2: Determine how many bags can be filled\n\nEach bag contains **2 lollipops**, so the number of bags is:\n\n$$\n\\frac{28}{2} = 14\n$$\n\n---\n\n### Final Answer:\n\n#### 14 bags can be filled."
+  },
+  "gsm8k/1127": {
+   "correct": true,
+   "pred": "750",
+   "output": "We are given the following information:\n\n- The **2nd fastest car** is **5 times faster** than the **average car**.\n- The **average car** can go **120 miles per hour**.\n- The **faster car** is **1.25 times faster** than the **2nd fastest car**.\n\n---\n\n### Step 1: Find the speed of the **2nd fastest car**\n\n- The average car goes at **120 mph**.\n- The 2nd fastest car is **5 times faster** than the average:\n  $$\n  \\text{Speed of 2nd fastest car} = 5 \\times 120 = 600 \\text{ mph}\n  $$\n\n---\n\n### Step 2: Find the speed of the **faster car**\n\n- The faster car is **1.25 times faster** than the 2nd fastest car:\n  $$\n  \\text{Speed of faster car} = 1.25 \\times 600 = 750 \\text{ mph}\n  $$\n\n---\n\n### Final Answer:\n\n#### <number> = 750\n\n**Final line:** 750"
+  },
+  "gsm8k/589": {
+   "correct": false,
+   "pred": "2.5",
+   "output": "Let's solve the problem step by step.\n\n### Step 1: Determine the weight change per week for each option\n\n- **Cheerios**: Martin loses **1.25 pounds/week**.\n- **Donuts**: Martin gains **1.75 pounds/week**.\n\n### Step 2: Calculate the weight change after 5 weeks\n\n- **Cheerios**:  \n  $ 1.25 \\, \\text{pounds/week} \\times 5 = 6.25 \\, \\text{pounds} $\n  \n- **Donuts**:  \n  $ 1.75 \\, \\text{pounds/week} \\times 5 = 8.75 \\, \\text{pounds} $\n\n### Step 3: Find the difference in weight\n\n$$\n6.25 \\, \\text{pounds} - 8.75 \\, \\text{pounds} = -2.5 \\, \\text{pounds}\n$$\n\n### Final Answer:\n\n$$\n\\boxed{2.5}\n$$\n\n#### Final line: **#### 2.5**"
+  },
+  "gsm8k/612": {
+   "correct": false,
+   "pred": "20",
+   "output": "We are given the following information:\n\n- **First player**: 6 ounces of steak  \n- **Second player**: 8 beef tips, each 1 ounce in size  \n- **Third player**: 1 pound of steak  \n- **Fourth and fifth players**: vegetarian meals, so no meat is consumed\n\n---\n\n### Step 1: Convert pounds to ounces\n\n1 pound = 16 ounces\n\nSo, the third player ate **16 ounces** of steak.\n\n---\n\n### Step 2: Add up all the meat consumed\n\n- First player: 6 ounces  \n- Second player: 8 beef tips × 1 ounce = 8 ounces  \n- Third player: 16 ounces  \n\nTotal meat consumed =  \n6 + 8 + 16 = **20 ounces**\n\n---\n\n### Final Answer:\n\n#### 20 ounces."
+  },
+  "gsm8k/911": {
+   "correct": true,
+   "pred": "64",
+   "output": "Let's solve the problem step by step:\n\n1. **He completes 10 less than 50 packages per hour**:\n   $$\n   50 - 10 = 40 \\text{ packages per hour}\n   $$\n\n2. **He gets paid $0.20 for every package**:\n   $$\n   40 \\text{ packages/hour} \\times 0.20 = 8 \\text{ dollars/hour}\n   $$\n\n3. **He works for 8 hours**:\n   $$\n   8 \\text{ hours} \\times 8 \\text{ dollars/hour} = 64 \\text{ dollars}\n   $$\n\n### Final Answer:\n#### 64"
+  },
+  "gsm8k/509": {
+   "correct": false,
+   "pred": "3",
+   "output": "Let's solve the problem step by step:\n\n---\n\nWe are told:\n\n- Rose bought **4 times the number of onions** as Sophia.\n- Rose bought **4 potatoes**.\n- Rose bought **12 onions**.\n\nWe are to find how many **onions and potatoes** Sophia bought in total.\n\n---\n\n### Step 1: Find the number of onions Sophia bought\n\nLet the number of onions Sophia bought be $ x $.\n\nThen, according to the problem:\n\n- Rose bought 4 times the number of onions:  \n  $ 4x = 12 $\n\nSolve for $ x $:\n\n$$\nx = \\frac{12}{4} = 3\n$$\n\nSo, Sophia bought **3 onions**.\n\n---\n\n### Step 2: Find the number of potatoes Sophia bought\n\nWe are told that Rose bought **4 potatoes**, and the problem doesn't say anything about how many potatoes Sophia bought. So we assume **Sophia bought 0 potatoes**.\n\n---\n\n### Step 3: Find the total number of onions and potatoes Sophia bought\n\n$$\n\\text{Total} = \\text{Onions} + \\text{Potatoes} = 3 + 0 = 3\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3}\n$$\n\n#### <3>"
+  },
+  "gsm8k/1287": {
+   "correct": false,
+   "pred": "80",
+   "output": "We are given the following information:\n\n- There are **2 brothers** and **3 sisters** in the family.\n- All **sisters are the same age**, which is **16 years old**.\n- One of the **brothers is 12 years old**, and this is **half the age of the older brother**.\n\nWe are to find the **total age of all these siblings**.\n\n---\n\n### Step 1: Find the age of the older brother\n\nWe are told that one of the brothers is **half the age of the older brother**.\n\nLet the **older brother's age be $ x $**.\n\nThen, the younger brother's age is $ \\frac{x}{2} $.\n\nWe are told that the **older brother is 12 years old**, so:\n\n$$\nx = 12\n$$\n\nThen the **younger brother's age** is:\n\n$$\n\\frac{12}{2} = 6\n$$\n\n---\n\n### Step 2: Find the total age\n\nThere are **2 brothers** and **3 sisters**, and all are 16 years old.\n\nSo, total age = (2 brothers × 16) + (3 sisters × 16)\n\n$$\n= 2 \\times 16 + 3 \\times 16 = (2 + 3) \\times 16 = 5 \\times 16 = 80\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{80}\n$$\n\n#### <number> 80"
+  },
+  "gsm8k/1171": {
+   "correct": true,
+   "pred": "3160",
+   "output": "We are given the following information:\n\n- Tom has **4 bedrooms**, each measuring **20 by 12 feet**.\n- The **living room** is **5 times bigger** than one bedroom.\n- The **rest of the house** is **1000 square feet**.\n\n---\n\n### Step 1: Calculate the area of one bedroom\n\n$$\n\\text{Area of one bedroom} = 20 \\times 12 = 240 \\text{ square feet}\n$$\n\n---\n\n### Step 2: Calculate the total area of 4 bedrooms\n\n$$\n\\text{Total area of 4 bedrooms} = 4 \\times 240 = 960 \\text{ square feet}\n$$\n\n---\n\n### Step 3: Calculate the area of the living room\n\n$$\n\\text{Area of living room} = 5 \\times 240 = 1200 \\text{ square feet}\n$$\n\n---\n\n### Step 4: Add the rest of the house (1000 square feet) to the total\n\n$$\n\\text{Total area of the house} = 960 + 1200 + 1000 = 3160 \\text{ square feet}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3160}\n$$"
+  },
+  "gsm8k/1132": {
+   "correct": true,
+   "pred": "45000",
+   "output": "Let's solve the problem step by step:\n\n---\n\n### Step 1: Define the variables\n\nLet:\n- Valerie's salary = $ V $\n- Her brother's salary = $ B $\n- Their mother's salary = $ M $\n\nWe are told:\n- Valerie earns $ 5000 $ per month.\n- Valerie earns $ \\frac{1}{2} $ of what her brother earns. So:\n  $$\n  V = \\frac{1}{2}B \\Rightarrow B = 2V = 2 \\times 5000 = 10000\n  $$\n- Their mother earns **twice** their combined salary. So:\n  $$\n  M = 2 \\times (V + B) = 2 \\times (5000 + 10000) = 2 \\times 15000 = 30000\n  $$\n\n---\n\n### Step 2: Add up all their salaries\n\n$$\n\\text{Total} = V + B + M = 5000 + 10000 + 30000 = 45000\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{45000}\n$$\n\n#### <number> 45000"
+  },
+  "gsm8k/1207": {
+   "correct": true,
+   "pred": "64",
+   "output": "We are given the weights and prices of the tunas and need to calculate how much Deandre will earn after selling all the tunas.\n\n### Step 1: Calculate the total weight of the tunas\n- First tuna: 56 kg  \n- Second tuna: 46 kg  \n- Third tuna: 26 kg  \n\n$$\n\\text{Total weight} = 56 + 46 + 26 = 128 \\text{ kg}\n$$\n\n### Step 2: Calculate the total earnings\n- Each kilogram costs $0.50  \n- Total earnings = Total weight × Price per kilogram  \n$$\n\\text{Earnings} = 128 \\times 0.50 = 64 \\text{ dollars}\n$$\n\n### Final Answer:\n#### 64"
+  },
+  "gsm8k/712": {
+   "correct": true,
+   "pred": "14",
+   "output": "We are given:\n\n- Both **Ginger and Amy** start with **100 pieces of Halloween candy**.\n- **Ginger eats 4 pieces per day**.\n- **Amy eats 3 pieces per day**.\n- We are to find how much **more candy** **Amy has** after **2 weeks**.\n\n---\n\n### Step 1: Find how many days in 2 weeks\n\n- 1 week = 7 days  \n- 2 weeks = $ 2 \\times 7 = 14 $ days\n\n---\n\n### Step 2: Calculate how much candy each has eaten in 14 days\n\n- **Ginger eats 4 pieces/day × 14 days = 56 pieces**\n- **Amy eats 3 pieces/day × 14 days = 42 pieces**\n\n---\n\n### Step 3: Subtract the amount eaten from the initial amount\n\n- **Ginger's remaining candy**: $ 100 - 56 = 44 $\n- **Amy's remaining candy**: $ 100 - 42 = 58 $\n\n---\n\n### Step 4: Find how much more candy Amy has\n\n- $ 58 - 44 = 14 $\n\n---\n\n### Final Answer:\n\n#### <number> = 14\n\n**Answer:** 14"
+  },
+  "gsm8k/1202": {
+   "correct": false,
+   "pred": "7",
+   "output": "Let's solve the problem step by step:\n\n1. **Amy has two eyeshadow palettes, each with 4 colors**:\n   $$\n   2 \\times 4 = 8 \\text{ colors in palettes}\n   $$\n\n2. **She has three makeup sets, each with 6 eyeshadow colors**:\n   $$\n   3 \\times 6 = 18 \\text{ colors in makeup sets}\n   $$\n\n3. **Her sister steals one of the palettes**:\n   $$\n   8 - 1 = 7 \\text{ colors remaining in palettes}\n   $$\n\n4. **Amy uses up half of the colors from one makeup set**:\n   $$\n   18 \\div 2 = 9 \\text{ colors used from one makeup set}\n   $$\n\n5. **She uses 9 colors from one makeup set**, so the remaining colors in that set are:\n   $$\n   6 - 9 = -3 \\text{ colors (not possible; this suggests she used all 6 colors from the set)}\n   $$\n\n6. **So, she uses 6 colors from one makeup set**, leaving:\n   $$\n   6 - 6 = 0 \\text{ colors in that set}\n   $$\n\n7. **She now has 7 colors from palettes and 0 colors from makeup sets**:\n   $$\n   7 + 0 = 7 \\text{ eyeshadow colors}\n   $$\n\n### Final Answer:\n#### 7"
+  },
+  "gsm8k/537": {
+   "correct": true,
+   "pred": "188",
+   "output": "We are given the following information:\n\n- First book: 31 mm  \n- Second book: 50 mm  \n- Third book: 5 mm less than the second book → $ 50 - 5 = 45 $ mm  \n- Fourth book: Twice as thick as the first book → $ 2 \\times 31 = 62 $ mm  \n\nNow, add the thickness of all four books:\n\n$$\n31 + 50 + 45 + 62 = 188 \\text{ mm}\n$$\n\n### Final Answer:\n#### 188"
+  },
+  "gsm8k/933": {
+   "correct": true,
+   "pred": "15",
+   "output": "We are given the following information:\n\n- 10 people donate 5 boxes each → $10 \\times 5 = 50$ boxes.\n- They already have 10 boxes.\n- They can fit **2 boxes per table**.\n- They already own **15 tables**.\n\n---\n\n### Step 1: Total boxes they have\n\n$$\n50 + 10 = 60 \\text{ boxes}\n$$\n\n---\n\n### Step 2: Calculate how many tables they can use\n\n$$\n\\frac{60 \\text{ boxes}}{2 \\text{ boxes per table}} = 30 \\text{ tables}\n$$\n\n---\n\n### Step 3: Determine how many new tables they need\n\n$$\n30 \\text{ tables} - 15 \\text{ tables already owned} = 15 \\text{ new tables}\n$$\n\n---\n\n### Final Answer:\n\n#### <number> = 15\n\n**Final line:** 15."
+  },
+  "gsm8k/859": {
+   "correct": true,
+   "pred": "1520",
+   "output": "Let's solve the problem step by step:\n\n- There are **40 customers** who gave Rafaela a **$20 tip** each.\n- So, the total amount of tips from all customers is:\n  $$\n  40 \\times 20 = 800 \\text{ dollars}\n  $$\n\n- Julieta received **10% less** in tips than Rafaela.\n\n- So, the amount of tips Julieta received is:\n  $$\n  800 - (10\\% \\times 800) = 800 - 80 = 720 \\text{ dollars}\n  $$\n\n- Therefore, the total amount of tips received by both Rafaela and Julieta is:\n  $$\n  800 + 720 = 1520 \\text{ dollars}\n  $$\n\n### Final Answer:\n#### 1520"
+  },
+  "gsm8k/86": {
+   "correct": true,
+   "pred": "22",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### **Given:**\n\n- The alarm rings **3 times a day**.\n- When it rings, it **continues to ring until Greg turns it off**.\n- The **first time** it rang, it **ranged for 4 times**.\n- The **second time**, it rang for **3 times as long** as the first.\n- The **third time**, it rang for **half as long** as the second.\n\n---\n\n### **Step 1: First time**\n\n- It rang **4 times**.\n\n---\n\n### **Step 2: Second time**\n\n- It rang for **3 times as long** as the first.\n\n- So, the second time it rang:  \n  $ 4 \\times 3 = 12 $ times.\n\n---\n\n### **Step 3: Third time**\n\n- It rang for **half as long** as the second.\n\n- So, the third time it rang:  \n  $ 12 \\div 2 = 6 $ times.\n\n---\n\n### **Step 4: Total number of alarm rings**\n\n- First time: 4  \n- Second time: 12  \n- Third time: 6  \n- Total: $ 4 + 12 + 6 = 22 $ times.\n\n---\n\n### ✅ Final Answer:\n\n#### **22**"
+  },
+  "gsm8k/1187": {
+   "correct": false,
+   "pred": "300",
+   "output": "We are given:\n\n- Jay can build **20 snowballs in an hour**.\n- **2 melt every 15 minutes**.\n- We want to find out how long it will take for Jay to have **60 snowballs**.\n\n---\n\n### Step 1: Understand the rate of snowball production\n\n- In 1 hour = 60 minutes.\n- Jay builds 20 snowballs in 60 minutes.\n\nSo, the rate of building is:\n\n$$\n\\frac{20 \\text{ snowballs}}{60 \\text{ minutes}} = \\frac{1}{3} \\text{ snowballs per minute}\n$$\n\n---\n\n### Step 2: Understand the rate of melting\n\n- 2 snowballs melt every 15 minutes.\n\nSo, the rate of melting is:\n\n$$\n\\frac{2 \\text{ snowballs}}{15 \\text{ minutes}} = \\frac{1}{7.5} \\text{ snowballs per minute}\n$$\n\n---\n\n### Step 3: Find the net rate of snowball production\n\nSince snowballs are being built and melting, the net rate is:\n\n$$\n\\frac{1}{3} - \\frac{1}{7.5} = \\frac{7.5 - 3}{22.5} = \\frac{4.5}{22.5} = \\frac{1}{5} \\text{ snowballs per minute}\n$$\n\n---\n\n### Step 4: Find the time to build 60 snowballs\n\nWe know that:\n\n$$\n\\text{Time} = \\frac{\\text{Total snowballs}}{\\text{Net rate}} = \\frac{60}{\\frac{1}{5}} = 300 \\text{ minutes}\n$$\n\n---\n\n### Final Answer:\n\n#### 300\n\n**Final line:** 300."
+  },
+  "gsm8k/171": {
+   "correct": false,
+   "pred": "1170",
+   "output": "We are given:\n\n- 80 spiders with 8 legs each  \n- 90 insects with 6 legs each  \n- 3 rare mutant invertebrates with 10 legs each  \n\nWe are to find the **total number of legs** Jake sees.\n\n---\n\n### Step 1: Calculate legs from spiders\n\n$$\n80 \\text{ spiders} \\times 8 \\text{ legs/spider} = 640 \\text{ legs}\n$$\n\n---\n\n### Step 2: Calculate legs from insects\n\n$$\n90 \\text{ insects} \\times 6 \\text{ legs/insect} = 540 \\text{ legs}\n$$\n\n---\n\n### Step 3: Calculate legs from invertebrates\n\n$$\n3 \\text{ invertebrates} \\times 10 \\text{ legs/invertebrates} = 30 \\text{ legs}\n$$\n\n---\n\n### Step 4: Add all legs together\n\n$$\n640 + 540 + 30 = 1170\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{1170}\n$$\n\n#### <number> 1170"
+  },
+  "gsm8k/686": {
+   "correct": true,
+   "pred": "80",
+   "output": "Let's solve the problem step by step:\n\n1. **Greta bakes 30 cookies.**\n2. **Celinda bakes twice as many as Greta**, so:\n   $$\n   2 \\times 30 = 60 \\text{ cookies}\n   $$\n3. **Together, they bake:**\n   $$\n   30 + 60 = 90 \\text{ cookies}\n   $$\n4. **They eat 10 of the cookies while cooling.**\n5. **The rest are put in a box.**\n   $$\n   90 - 10 = 80 \\text{ cookies}\n   $$\n\n### Final Answer:\n#### 80"
+  },
+  "gsm8k/123": {
+   "correct": true,
+   "pred": "50",
+   "output": "Rosie can run:\n\n- **10 miles per hour for 3 hours**:  \n  $ 10 \\times 3 = 30 $ miles.\n\n- **5 miles per hour for the remaining 4 hours**:  \n  $ 5 \\times 4 = 20 $ miles.\n\nNow, add the two distances:  \n$ 30 + 20 = 50 $ miles.\n\n### Final Answer:\n#### 50"
+  },
+  "gsm8k/1157": {
+   "correct": true,
+   "pred": "3",
+   "output": "We are given the following information:\n\n- Isabel is **7 feet tall**.\n- Ned is **two feet shorter** than Isabel → Ned = Isabel - 2 = 7 - 2 = **5 feet**.\n- Carl is **one foot taller** than Ned → Carl = Ned + 1 = 5 + 1 = **6 feet**.\n- The cane is **half as long** as Carl → Cane length = 6 / 2 = **3 feet**.\n\n### Final Answer:\n#### 3"
+  },
+  "gsm8k/464": {
+   "correct": true,
+   "pred": "6",
+   "output": "Let's solve the problem step by step:\n\n1. **Start in first place**.\n2. **Fall back 5 spots**: So she is now in **first - 5 = 6th place**.\n3. **Move ahead 2 spots**: So she is now in **6th + 2 = 8th place**.\n4. **Fall behind 3 spots**: So she is now in **8th - 3 = 5th place**.\n5. **Jump ahead 1 spot**: So she is now in **5th + 1 = 6th place**.\n\n### Final answer:\n#### 6"
+  },
+  "gsm8k/380": {
+   "correct": false,
+   "pred": "1033.33",
+   "output": "We are given:\n\n- Principal amount: $3,650  \n- Time: 5 months  \n- Annual interest rate: 10%  \n- Monthly payment: ?\n\nWe need to find the **monthly payment** that Karan has to pay.\n\n---\n\n### Step 1: Convert the annual interest rate to a monthly rate\n\n$$\n\\text{Monthly interest rate} = \\frac{10\\%}{12} = 0.0833\\text{ or } \\frac{1}{12}\n$$\n\n---\n\n### Step 2: Use the formula for **simple interest**\n\n$$\n\\text{Simple interest} = P \\times r \\times t\n$$\n\nWhere:\n- $ P = 3,650 $ (principal)  \n- $ r = 0.0833 $ (monthly rate)  \n- $ t = 5 $ months\n\n$$\n\\text{Interest} = 3,650 \\times 0.0833 \\times 5\n$$\n\n$$\n\\text{Interest} = 3,650 \\times 0.4165 = 1,516.625\n$$\n\n---\n\n### Step 3: Calculate the total amount to be paid\n\n$$\n\\text{Total amount} = \\text{Principal} + \\text{Interest} = 3,650 + 1,516.625 = 5,166.625\n$$\n\n---\n\n### Step 4: Divide by the number of months to find the monthly payment\n\n$$\n\\text{Monthly payment} = \\frac{5,166.625}{5} = 1,033.325\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{1033.33}\n$$\n\n#### <1033.33>"
+  },
+  "gsm8k/431": {
+   "correct": true,
+   "pred": "1",
+   "output": "Dora has saved $2 and her mother gave her $16. So, the total money she has is:\n\n$$\n2 + 16 = 18\n$$\n\nShe wants to buy:\n\n- A skipping rope: $6  \n- A board game: $11  \n- A playground ball: $2  \n\nTotal cost:  \n$$\n6 + 11 + 2 = 19\n$$\n\nNow, the amount she needs is:\n\n$$\n19 - 18 = 1\n$$\n\nSo, Dora **needs** $1 more.\n\n#### **1**"
+  },
+  "gsm8k/208": {
+   "correct": true,
+   "pred": "76",
+   "output": "Let's solve the problem step by step:\n\n- **Monday**: Rose bought 4 cakes.\n- **Tuesday**: She bought **3 times** the number of cakes she bought on Monday.  \n  So, $ 3 \\times 4 = 12 $ cakes.\n- **Wednesday**: She bought **5 times** the number of cakes she bought on Tuesday.  \n  So, $ 5 \\times 12 = 60 $ cakes.\n\nNow, add the cakes from all three days:\n\n$$\n4 + 12 + 60 = 76\n$$\n\n### Final Answer:\n#### 76"
+  },
+  "gsm8k/201": {
+   "correct": true,
+   "pred": "114,200",
+   "output": "We are given:\n\n- John earns **$2000** per week.\n- The award is a **$5000** monetary reward.\n- The salary increases by **5%** each week.\n- He receives the award **on the first day of the year**.\n\n---\n\n### Step 1: Calculate the salary for the first week\n\n- He earns **$2000** per week.\n\n---\n\n### Step 2: Calculate the salary for the next 52 weeks\n\n- He earns **$2000** per week.\n- Over 52 weeks:  \n  $$\n  2000 \\times 52 = 104,000\n  $$\n\n---\n\n### Step 3: Calculate the total salary for the year\n\n- The salary increases by 5% each week, so the salary for each week is:\n\n  $$\n  2000 \\times (1 + 0.05) = 2000 \\times 1.05 = 2100\n  $$\n\n- So, the salary for the year is:\n\n  $$\n  2100 \\times 52 = 109,200\n  $$\n\n---\n\n### Step 4: Add the award money\n\n- He receives a **$5000** award on the first day of the year.\n\n---\n\n### Final Answer:\n\n$$\n\\text{Total money} = 109,200 + 5,000 = 114,200\n$$\n\n#### Final line: **114,200**"
+  },
+  "gsm8k/994": {
+   "correct": true,
+   "pred": "2",
+   "output": "Let's solve this step by step:\n\n- **Tobias** howls for **20 seconds**.\n- **Chikote** howls for **twice as long** as Tobias:  \n  $ 2 \\times 20 = 40 \\, \\text{seconds} $.\n- **Igneous** howls for **as long as the other two combined**.  \n  So, $ 20 + 40 = 60 \\, \\text{seconds} $.\n\nNow, add the times together:\n\n$$\n20 + 40 + 60 = 120 \\, \\text{seconds}\n$$\n\nConvert seconds to minutes:\n\n$$\n120 \\, \\text{seconds} = \\frac{120}{60} = 2 \\, \\text{minutes}\n$$\n\n### Final Answer:\n#### 2."
+  },
+  "gsm8k/1058": {
+   "correct": true,
+   "pred": "250",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Understand the information\n\n- **Two years ago**, Leo had **100 stickers**.\n- **Last year**, Leo collected **50 stickers**.\n- **This year**, he collected **twice the number of stickers as the previous year**.\n\n---\n\n### Step 2: Calculate the number of stickers Leo collected this year\n\n- Last year, he collected **50 stickers**.\n- This year, he collected **2 × 50 = 100 stickers**.\n\n---\n\n### Step 3: Add up all the stickers\n\n- Two years ago: 100\n- Last year: +50\n- This year: +100\n\nSo, total stickers = 100 + 50 + 100 = **250**\n\n---\n\n### Final Answer:\n\n#### **250** stickers."
+  },
+  "gsm8k/839": {
+   "correct": false,
+   "pred": "1.67",
+   "output": "We are told:\n\n- A farmer extracts **5 liters of milk a day** from a **single cow**.\n- He has **3 cows**.\n- We are to find out how many **more cows** he needs to have to produce **25 liters of milk a day**.\n\n---\n\n### Step 1: Find the milk per cow per day\n\n- 1 cow produces **5 liters** a day.\n\n---\n\n### Step 2: Find the total milk per 3 cows\n\n- 3 cows × 5 liters = **15 liters** per day.\n\n---\n\n### Step 3: Find how many more cows are needed to produce 25 liters per day\n\n- 25 liters ÷ 15 liters per 3 cows = **5/3 ≈ 1.67 cows**\n\nSo, he needs **1.67 more cows**.\n\n---\n\n### Final Answer:\n\n#### <number> = 1.67\n\nSo, the answer is:\n\n**#### 1.67**"
+  },
+  "gsm8k/973": {
+   "correct": false,
+   "pred": "34",
+   "output": "Let’s solve the problem step by step:\n\nLet the number of states in the USA be $ x $.\n\nAccording to the problem, India has 4 more than half the number of states in the USA. So:\n\n$$\n\\text{Number of states in India} = \\frac{x}{2} + 4\n$$\n\nWe are told that India has 4 more than half the number of states in the USA, so:\n\n$$\n\\text{Number of states in India} = \\frac{x}{2} + 4\n$$\n\nNow, the total number of states in both countries is:\n\n$$\nx + \\left( \\frac{x}{2} + 4 \\right) = \\frac{3x}{2} + 4\n$$\n\nWe are asked to find the total number of states in both countries together.\n\nLet’s choose a value for $ x $, say $ x = 20 $, which makes the calculation easier:\n\n- Number of states in the USA: $ 20 $\n- Number of states in India: $ \\frac{20}{2} + 4 = 10 + 4 = 14 $\n- Total number of states: $ 20 + 14 = 34 $\n\nSo, the total number of states in both countries together is:\n\n$$\n\\boxed{34}\n$$\n\n#### <34>"
+  },
+  "gsm8k/1153": {
+   "correct": true,
+   "pred": "20",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Define the variables\n\nLet:\n\n- $ C $ = number of seashells **Carlos** collected  \n- $ R $ = number of seashells **Carrey** collected  \n- $ J $ = number of seashells **Jim** collected\n\n---\n\n### Step 2: Use the given information\n\n- Jim collected **27** seashells:  \n  $$\n  J = 27\n  $$\n\n- Jim collected **5 more** than Carlos:  \n  $$\n  J = C + 5\n  $$\n\n- Carlos collected **twice as many** as Carrey:  \n  $$\n  C = 2R\n  $$\n\n---\n\n### Step 3: Solve for each person's seashells\n\nFrom $ J = C + 5 $:  \n$$\n27 = C + 5 \\Rightarrow C = 22\n$$\n\nFrom $ C = 2R $:  \n$$\n22 = 2R \\Rightarrow R = 11\n$$\n\n---\n\n### Step 4: Total number of seashells\n\n$$\nJ + C + R = 27 + 22 + 11 = 60\n$$\n\n---\n\n### Step 5: Divide equally among the three people\n\n$$\n\\text{Each person gets } \\frac{60}{3} = 20\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{20}\n$$\n\n#### <20>"
+  },
+  "gsm8k/95": {
+   "correct": true,
+   "pred": "40",
+   "output": "We are given:\n\n- Total number of Grade 5 students = 200  \n- $ \\frac{2}{5} $ of the students are boys  \n- $ \\frac{2}{3} $ of the girls are in the Girl Scouts\n\n---\n\n### Step 1: Find the number of boys\n\n$$\n\\text{Number of boys} = \\frac{2}{5} \\times 200 = 80\n$$\n\n---\n\n### Step 2: Find the number of girls\n\n$$\n\\text{Number of girls} = 200 - 80 = 120\n$$\n\n---\n\n### Step 3: Find how many girls are not in the Girl Scouts\n\n$$\n\\text{Girls not in Girl Scouts} = \\text{Total girls} - \\frac{2}{3} \\text{ of girls}\n$$\n\n$$\n\\frac{2}{3} \\times 120 = 80\n$$\n\n$$\n\\text{Girls not in Girl Scouts} = 120 - 80 = 40\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{40}\n$$\n\n#### <40>"
+  },
+  "gsm8k/856": {
+   "correct": true,
+   "pred": "7",
+   "output": "We are given:\n\n- There are **27 students**.\n- Each student needs **2 glue sticks**.\n- Glue sticks come in **packs of 8**.\n- Mr. Jackson can only buy **whole packs**.\n- We need to find how many packs he will need to buy.\n\n---\n\n### Step 1: Calculate the total number of glue sticks needed\n\nEach student needs 2 glue sticks:\n\n$$\n27 \\text{ students} \\times 2 \\text{ glue sticks} = 54 \\text{ glue sticks}\n$$\n\n---\n\n### Step 2: Determine how many packs of 8 glue sticks are needed\n\nWe divide the total number of glue sticks by the number of glue sticks per pack:\n\n$$\n54 \\div 8 = 6.75\n$$\n\nSince Mr. Jackson can only buy whole packs, he will need **7 packs**.\n\n---\n\n### Final Answer:\n\n#### 7 packs."
+  },
+  "gsm8k/451": {
+   "correct": true,
+   "pred": "11050",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Understand the cost changes\n\n- **Initial cost for 20 balloons = $900**\n- **After 2 days, the cost per balloon increases by $20**\n\nSo, the **new cost per balloon** is:\n\n$$\n900 \\div 20 = 45 \\text{ dollars per balloon}\n$$\n\n$$\n45 + 20 = 65 \\text{ dollars per balloon}\n$$\n\n---\n\n### Step 2: Find the new cost per balloon\n\n$$\n65 \\text{ dollars per balloon}\n$$\n\n---\n\n### Step 3: Find the cost for 170 balloons\n\n$$\n65 \\times 170 = 11050\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{11050}\n$$\n\n#### <number> 11050"
+  },
+  "gsm8k/813": {
+   "correct": false,
+   "pred": "14",
+   "output": "We start with 35 marshmallows in the bag.\n\n- **John makes 9 S'mores**, so he uses 9 marshmallows.\n- **DeSean makes 9 S'mores**, so he uses 9 marshmallows.\n\nThey **dropped 3 marshmallows** on the ground.\n\nSo, the total number of marshmallows used is:\n\n$$\n9 + 9 + 3 = 21\n$$\n\nNow, the number of marshmallows left is:\n\n$$\n35 - 21 = 14\n$$\n\nEach kid can have **1 S'more** with the remaining marshmallows.\n\nSo, the final answer is:\n\n#### **14**"
+  },
+  "gsm8k/293": {
+   "correct": false,
+   "pred": "82",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Initial Points\n\n- **Mike** has **21 points**.\n- **Jim** has **3 points less than Mike**, so:\n  $$\n  \\text{Jim} = 21 - 3 = 18 \\text{ points}\n  $$\n- **Tony** has **2 times more than Mike**, so:\n  $$\n  \\text{Tony} = 2 \\times 21 = 42 \\text{ points}\n  $$\n\n---\n\n### Step 2: Extra Points in the Fourth Round\n\n- Every player gets an **extra point** if they have **over 20 points**.\n\n- **Mike**: 21 points → **not over 20**, so **no extra point**.\n- **Jim**: 18 points → **not over 20**, so **no extra point**.\n- **Tony**: 42 points → **over 20**, so **get an extra point**.\n\n---\n\n### Step 3: Total Points After Extra Points\n\n- **Mike**: 21 points\n- **Jim**: 18 points\n- **Tony**: 42 + 1 = 43 points\n\n**Total points**:\n$$\n21 + 18 + 43 = 82\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{82}\n$$\n\n#### Final line: **#### 82**"
+  },
+  "gsm8k/173": {
+   "correct": true,
+   "pred": "18000",
+   "output": "Let's solve the problem step by step:\n\n1. **Minimum monthly payments:**\n   - Student loans: $300/month\n   - Credit card: $200/month\n   - Mortgage: $500/month\n\n2. **Jessica wants to pay **50% more** than the minimum**:\n\n   - For the student loans:  \n     $ 300 \\times 1.5 = 450 $\n\n   - For the credit card:  \n     $ 200 \\times 1.5 = 300 $\n\n   - For the mortgage:  \n     $ 500 \\times 1.5 = 750 $\n\n3. **Total monthly payments for the year:**\n\n   - Student loans: $450/month × 12 = 5400\n   - Credit card: $300/month × 12 = 3600\n   - Mortgage: $750/month × 12 = 9000\n\n4. **Total annual payments:**\n\n   $$\n   5400 + 3600 + 9000 = 18000\n   $$\n\n### Final Answer:\n#### 18000"
+  },
+  "gsm8k/434": {
+   "correct": true,
+   "pred": "5",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Let the number of candy bars George bought be $ x $.\n\nEach candy bar costs **75 cents**, so the total cost of $ x $ candy bars is:\n\n$$\n75x \\text{ cents}\n$$\n\n---\n\n### Step 2: George spent $5, which is 500 cents.\n\nSo, the total money spent is:\n\n$$\n500 \\text{ cents}\n$$\n\n---\n\n### Step 3: He had 1% of his money left.\n\nSo, the amount he had left is:\n\n$$\n500 \\times 0.01 = 5 \\text{ cents}\n$$\n\nThis means the total money he spent is:\n\n$$\n500 - 5 = 495 \\text{ cents}\n$$\n\n---\n\n### Step 4: The total money spent is equal to the cost of the chips and candy bars.\n\nHe bought 3 bags of chips and had 1% left.\n\nSo, the total cost of the chips is:\n\n$$\n495 - 3 \\times 40 = 495 - 120 = 375 \\text{ cents}\n$$\n\nNow, the cost of the candy bars is:\n\n$$\n375 \\text{ cents} \\div 75 \\text{ cents per candy bar} = 5 \\text{ candy bars}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{5}\n$$\n\n#### Final line: 5 candy bars."
+  },
+  "gsm8k/138": {
+   "correct": false,
+   "pred": "1",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### **Step 1: Calculate the time taken for each test**\n\n- **First test**:\n  - 75 questions at a rate of 5 questions per hour.\n  - Time = $ \\frac{75}{5} = 15 $ hours.\n\n- **Second test**:\n  - 100 questions at the same rate.\n  - Time = $ \\frac{100}{5} = 20 $ hours.\n\n---\n\n### **Step 2: Calculate the total time Mark had to complete both tests**\n\n- Mark had **8 hours** to complete the first test and **6 hours** to complete the second one.\n- So, total time = $ 8 + 6 = 14 $ hours.\n\n---\n\n### **Step 3: Determine how many questions Mark left incomplete**\n\n- He completed both tests in 14 hours.\n- He had 15 hours to complete the first test and 20 hours to complete the second.\n- So, he left **1 question incomplete**.\n\n---\n\n### ✅ Final Answer:\n\n#### **1** questions."
+  },
+  "gsm8k/8": {
+   "correct": false,
+   "pred": "315",
+   "output": "We are given the following information:\n\n- John drives for **3 hours** at **60 mph**.\n- He then turns around and **tries to get home in 4 hours**.\n- He spends the **first 2 hours** in **standstill traffic**.\n- He spends the **next half-hour** driving at **30 mph**.\n- He then spends the **remaining time** driving at **80 mph**.\n- We are to find how far he is from home at the end of those 4 hours.\n\n---\n\n### Step 1: Calculate the distance he travels in the first 3 hours\n\nHe drives for 3 hours at 60 mph:\n\n$$\n\\text{Distance} = 3 \\times 60 = 180 \\text{ miles}\n$$\n\n---\n\n### Step 2: Calculate the time spent in standstill traffic\n\nHe spends **2 hours** in standstill traffic.\n\n---\n\n### Step 3: Calculate the time spent driving at 30 mph\n\nHe spends **0.5 hours** driving at 30 mph.\n\n---\n\n### Step 4: Calculate the time spent driving at 80 mph\n\nHe spends the remaining **4 - 2 - 0.5 = 1.5 hours** driving at 80 mph.\n\n---\n\n### Step 5: Calculate the total distance he travels\n\nWe can now calculate the total distance he travels:\n\n- First 3 hours: 180 miles\n- Then 2 hours in standstill: 0 miles\n- Then 0.5 hours at 30 mph: 15 miles\n- Then 1.5 hours at 80 mph: $1.5 \\times 80 = 120$ miles\n\nSo, total distance:\n\n$$\n180 + 0 + 15 + 120 = 315 \\text{ miles}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{315}\n$$\n\n#### <number> 315"
+  },
+  "gsm8k/550": {
+   "correct": true,
+   "pred": "27.00",
+   "output": "Let's solve the problem step by step.\n\n### Step 1: List the items and their prices:\n- Notebook: $1.50\n- Pen: $0.25\n- Calculator: $12\n- Geometry set: $10\n\n### Step 2: Determine how many of each item Daniel wants to buy:\n- 5 notebooks\n- 2 pens\n- 1 calculator\n- 1 geometry set\n\n### Step 3: Calculate the total cost of each item:\n- 5 notebooks: $1.50 × 5 = $7.50\n- 2 pens: $0.25 × 2 = $0.50\n- 1 calculator: $12 × 1 = $12\n- 1 geometry set: $10 × 1 = $10\n\n### Step 4: Add all the costs together:\n$$\n7.50 + 0.50 + 12 + 10 = 30.00\n$$\n\n### Step 5: Apply the 10% discount:\n$$\n30.00 × 0.90 = 27.00\n$$\n\n### Final Answer:\n#### 27.00"
+  },
+  "gsm8k/167": {
+   "correct": true,
+   "pred": "16",
+   "output": "Let's solve the problem step by step.\n\n---\n\nWe are told:\n\n- Seth is **twice as old as Brooke**.\n- In **2 years**, the **sum of their ages** will be **28**.\n- We are to find **Seth's current age**.\n\n---\n\nLet’s define:\n\n- Let $ x $ be **Brooke's current age**.\n- Then, Seth's current age is $ 2x $ (since Seth is twice as old as Brooke).\n\n---\n\nIn 2 years, their ages will be:\n\n- Brooke's age: $ x + 2 $\n- Seth's age: $ 2x + 2 $\n\nThe sum of their ages in 2 years is:\n\n$$\n(x + 2) + (2x + 2) = 3x + 4\n$$\n\nWe are told this sum is 28:\n\n$$\n3x + 4 = 28\n$$\n\n---\n\nSolve for $ x $:\n\n$$\n3x = 24 \\Rightarrow x = 8\n$$\n\nSo, Brooke is currently **8 years old**, and Seth is **twice that**, so:\n\n$$\n\\text{Seth's current age} = 2x = 16\n$$\n\n---\n\n### Final Answer:\n\n#### <16>"
+  },
+  "gsm8k/551": {
+   "correct": true,
+   "pred": "17",
+   "output": "Let's solve the problem step by step:\n\n1. **Calculate the total cost of hamburgers:**\n   - 5 hamburgers × $4 = $20\n\n2. **Calculate the total cost of potato fries:**\n   - 10 packs × $0.30 = $3\n\n3. **Calculate the total cost of fruit drinks:**\n   - 5 cans × $2 = $10\n\n4. **Add all the costs together:**\n   - $20 (hamburgers) + $3 (potato fries) + $10 (fruit drinks) = $33\n\n5. **Calculate the change:**\n   - $50 (amount given) - $33 (total cost) = $17\n\n### Final Answer:\n#### 17"
+  },
+  "gsm8k/1270": {
+   "correct": true,
+   "pred": "3528",
+   "output": "We are given the following information:\n\n- **Initial cost of the boat**: $9,000  \n- **Depreciation rates**: 30% in the first year, 30% in the second year, and 20% in the third year.\n\n---\n\n### **Step 1: Depreciate the boat in the first year**\n\n$$\n\\text{Value after first year} = 9,000 - 0.30 \\times 9,000 = 9,000 \\times (1 - 0.30) = 9,000 \\times 0.70 = 6,300\n$$\n\n---\n\n### **Step 2: Depreciate the boat in the second year**\n\n$$\n\\text{Value after second year} = 6,300 - 0.30 \\times 6,300 = 6,300 \\times (1 - 0.30) = 6,300 \\times 0.70 = 4,410\n$$\n\n---\n\n### **Step 3: Depreciate the boat in the third year**\n\n$$\n\\text{Value after third year} = 4,410 - 0.20 \\times 4,410 = 4,410 \\times (1 - 0.20) = 4,410 \\times 0.80 = 3,528\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{3528}\n$$\n\n#### <number> 3528"
+  },
+  "gsm8k/100": {
+   "correct": false,
+   "pred": "177.5",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Let the number of doorbell presses for the **fourth friend** be **60**.\n\n- The **third friend** pressed **10 times more** than the fourth friend:\n  $$\n  \\text{Third friend's presses} = 60 + 10 = 70\n  $$\n\n- The **second friend** pressed **1/4 times more** than the third friend:\n  $$\n  \\text{Second friend's presses} = 70 + \\frac{1}{4} \\times 70 = 70 + 17.5 = 87.5\n  $$\n\n- The **first friend** pressed **20 times**.\n\n---\n\n### Step 2: Add all the doorbell presses:\n\n$$\n20 + 87.5 + 70 + 60 = 177.5\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{177.5}\n$$\n\n#### Final line: **#### 177.5**"
+  },
+  "gsm8k/249": {
+   "correct": true,
+   "pred": "5600",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### Step 1: Understand the problem\n\n- **Monday**:\n  - Sue ate **4 times as many cookies** as her sister.\n  - Her sister ate **5 cookies** on Monday.\n- **Tuesday**:\n  - Sue ate **twice as many cookies** as her sister.\n  - Her sister ate **13 cookies** on Tuesday.\n- **Calories per cookie**: 200 calories.\n\nWe are to find how many **more calories** Sue consumed than her sister.\n\n---\n\n### Step 2: Find the number of cookies eaten by Sue\n\n- **Monday**:\n  - Sue ate 4 times as many as her sister.\n  - Sister ate 5 cookies → Sue ate $ 4 \\times 5 = 20 $ cookies.\n\n- **Tuesday**:\n  - Sue ate twice as many as her sister.\n  - Sister ate 13 cookies → Sue ate $ 2 \\times 13 = 26 $ cookies.\n\n---\n\n### Step 3: Total cookies eaten by Sue\n\n- **Monday**: 20 cookies  \n- **Tuesday**: 26 cookies  \n- **Total**: $ 20 + 26 = 46 $ cookies\n\n---\n\n### Step 4: Total calories eaten by Sue\n\n- $ 46 \\times 200 = 9200 $ calories\n\n---\n\n### Step 5: Total calories eaten by her sister\n\n- **Monday**: 5 cookies → $ 5 \\times 200 = 1000 $ calories  \n- **Tuesday**: 13 cookies → $ 13 \\times 200 = 2600 $ calories  \n- **Total**: $ 1000 + 2600 = 3600 $ calories\n\n---\n\n### Step 6: Difference in calories\n\n- $ 9200 - 3600 = 5600 $ calories\n\n---\n\n### Final Answer:\n\n#### **5600**"
+  },
+  "gsm8k/1075": {
+   "correct": false,
+   "pred": "2",
+   "output": "Let's solve the problem step by step:\n\n---\n\n### Step 1: Determine the cost of 15 roses\n\n- Roses cost **$2 each**.\n- So, the cost for 15 roses is:\n  $$\n  15 \\times 2 = 30 \\text{ dollars}\n  $$\n\n---\n\n### Step 2: Determine the total amount Jenny has\n\n- She has **five 5-dollar bills**.\n- So, the total amount she has is:\n  $$\n  5 \\times 5 = 25 \\text{ dollars}\n  $$\n\n---\n\n### Step 3: Determine how much she needs to pay\n\n- She needs to pay **$30** for 15 roses.\n- She has **$25**, so she needs to pay:\n  $$\n  30 - 25 = 5 \\text{ dollars}\n  $$\n\n---\n\n### Step 4: Convert the change into quarters\n\n- $5 is equal to **2 quarters**.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{2}\n$$\n\n#### <2>"
+  },
+  "gsm8k/287": {
+   "correct": false,
+   "pred": "0",
+   "output": "We are given:\n\n- The flag has **3 rows of 8 stars**.\n- It has **2 rows of 6 stars**.\n- The remaining rows have **5-star rows**.\n\nLet’s calculate the number of 5-star rows:\n\n$$\n\\text{Number of 5-star rows} = \\text{Total rows} - \\text{Rows with 8 or 6 stars}\n$$\n\n$$\n\\text{Total rows} = 3 + 2 = 5\n$$\n\n$$\n\\text{Rows with 8 or 6 stars} = 3 + 2 = 5\n$$\n\n$$\n\\text{Number of 5-star rows} = 5 - 5 = 0\n$$\n\n### Final Answer:\n#### 0"
+  },
+  "gsm8k/76": {
+   "correct": true,
+   "pred": "5",
+   "output": "We are given:\n\n- The puppy needs **1 cup of dog food per day** for the first **180 days**.\n- It then needs **2 cups per day** for the **remaining days**.\n- One bag contains **110 cups**.\n- We need to find how many **bags** of dog food Cecilia will use in the **first year**.\n\n---\n\n### Step 1: Calculate the number of days in the first year\n\nA year has **365 days**, so:\n\n$$\n365 \\text{ days} = 180 \\text{ days (first part)} + (365 - 180) = 180 + 185 = 365 \\text{ days}\n$$\n\n---\n\n### Step 2: Calculate the total amount of food needed\n\n- First 180 days:  \n  $$\n  180 \\text{ days} \\times 1 \\text{ cup/day} = 180 \\text{ cups}\n  $$\n\n- Remaining 185 days:  \n  $$\n  185 \\text{ days} \\times 2 \\text{ cups/day} = 370 \\text{ cups}\n  $$\n\n- Total food needed:  \n  $$\n  180 + 370 = 550 \\text{ cups}\n  $$\n\n---\n\n### Step 3: Calculate the number of bags needed\n\nEach bag contains **110 cups**, so:\n\n$$\n\\frac{550 \\text{ cups}}{110 \\text{ cups/bag}} = 5 \\text{ bags}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{5}\n$$\n\n#### <5>"
+  },
+  "gsm8k/252": {
+   "correct": false,
+   "pred": "82",
+   "output": "Let's solve the problem step by step:\n\n- **Last night**: Rick killed **10 wolves** and **15 cougars**.\n- **Today**: Rick killed **3 times as many wolves** as cougars, and **3 fewer cougars** than the previous night.\n\n### Step 1: Calculate today's wolf count\n- Wolves today = $3 \\times 15 = 45$\n\n### Step 2: Calculate today's cougars\n- Cougars today = $15 - 3 = 12$\n\n### Step 3: Total animals killed today\n- Wolves today + Cougars today = $45 + 12 = 57$\n\n### Step 4: Total animals killed last night + today\n- Wolves last night + Cougars last night = $10 + 15 = 25$\n- Wolves today + Cougars today = $45 + 12 = 57$\n- Total = $25 + 57 = 82$\n\n### Final Answer:\n#### 82"
+  },
+  "gsm8k/528": {
+   "correct": false,
+   "pred": "128",
+   "output": "We are given the following information:\n\n- Ophelia has **20 sofas**.\n- Each person has **2 fewer sofas than chairs**.\n- Jenna has **3 times as many chairs as Ophelia**.\n\n---\n\n### Step 1: Find the number of chairs Ophelia has\n\nSince Ophelia has 2 fewer sofas than chairs, and she has 20 sofas:\n\n$$\n\\text{Chairs} = \\text{Sofas} + 2 = 20 + 2 = 22\n$$\n\nSo, **Ophelia has 22 chairs**.\n\n---\n\n### Step 2: Find the number of chairs Jenna has\n\nJenna has **3 times as many chairs as Ophelia**:\n\n$$\n\\text{Chairs} = 3 \\times 22 = 66\n$$\n\nSo, **Jenna has 66 chairs**.\n\n---\n\n### Step 3: Find the total number of sofas and chairs\n\n- Ophelia has 20 sofas and 22 chairs.\n- Jenna has 20 sofas and 66 chairs.\n\nSo, total sofas:\n\n$$\n20 + 20 = 40\n$$\n\nTotal chairs:\n\n$$\n22 + 66 = 88\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\text{Total sofas and chairs} = 40 + 88 = 128\n$$\n\n#### **Final line: 128**"
+  },
+  "gsm8k/1264": {
+   "correct": true,
+   "pred": "210",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### **Step 1: Understand the rate of popping**\n\n- **First 30 seconds**: 20 pops  \n- **Next 30 seconds**: 3 times that amount = 60 pops  \n- **Next 30 seconds**: 4 times the initial rate = 80 pops  \n- **Final 30 seconds**: 1/2 the rate of the previous 30 seconds = 40 pops\n\nSo, the total popping over the 120 seconds is:\n\n$$\n20 + 60 + 80 + 40 = 200 \\text{ pops}\n$$\n\n---\n\n### **Step 2: Account for the remaining kernels**\n\nAfter the pan is off, **a quarter of the number of kernels that popped in the final 30 seconds** also pop from the residual heat.\n\n- The final 30 seconds popped 40 kernels, so **a quarter** of that is:\n\n$$\n\\frac{1}{4} \\times 40 = 10 \\text{ kernels}\n$$\n\nSo, **10 kernels** pop from the residual heat.\n\n---\n\n### **Step 3: Total number of popcorn pieces**\n\nGarrett eats all the popped kernels, including those from the residual heat.\n\n$$\n200 + 10 = 210 \\text{ pieces}\n$$\n\n---\n\n### ✅ Final Answer:\n\n#### 210\n\n**#### 210**"
+  },
+  "gsm8k/1011": {
+   "correct": false,
+   "pred": "4",
+   "output": "We are given the following information:\n\n- The **total capacity** of the tank is **18,000 gallons**.\n- Wanda and Ms. B pump water from the pond to fill the tank in **2 days**.\n- On **Day 1**:\n  - Wanda fills **1/4** of the tank's capacity.\n  - Ms. B fills **3/4** of the amount Wanda filled.\n- On **Day 2**:\n  - Wanda fills **2/3** of the amount she filled on Day 1.\n  - Ms. B fills **1/3** of the amount she filled on Day 1.\n\n---\n\n### Step 1: Calculate the amount of water pumped on Day 1\n\n- Wanda fills **1/4** of the tank:\n  $$\n  \\frac{1}{4} \\times 18,000 = 4,500 \\text{ gallons}\n  $$\n\n- Ms. B fills **3/4** of the amount Wanda filled:\n  $$\n  \\frac{3}{4} \\times 4,500 = 3,375 \\text{ gallons}\n  $$\n\n- Total water pumped on Day 1:\n  $$\n  4,500 + 3,375 = 7,875 \\text{ gallons}\n  $$\n\n---\n\n### Step 2: Calculate the amount of water pumped on Day 2\n\n- Wanda fills **2/3** of the amount she filled on Day 1:\n  $$\n  \\frac{2}{3} \\times 4,500 = 3,000 \\text{ gallons}\n  $$\n\n- Ms. B fills **1/3** of the amount she filled on Day 1:\n  $$\n  \\frac{1}{3} \\times 4,500 = 1,500 \\text{ gallons}\n  $$\n\n- Total water pumped on Day 2:\n  $$\n  3,000 + 1,500 = 4,500 \\text{ gallons}\n  $$\n\n---\n\n### Step 3: Total water pumped in 2 days\n\n$$\n7,875 + 4,500 = 12,375 \\text{ gallons}\n$$\n\n---\n\n### Step 4: Remaining"
+  },
+  "gsm8k/445": {
+   "correct": true,
+   "pred": "6",
+   "output": "We are given the following:\n\n- Michael has **6 bills**, each worth **$5**.\n- A **bail of hay** costs **$3**.\n- The horse runs **30 minutes** at **32MPH**.\n- For every **mile** the horse runs, Michael eats **1/2 a bail of hay**.\n\n---\n\n### Step 1: Convert time to miles\n\n- 30 minutes = 30 / 60 = **0.5 hours**\n- At 32MPH, the distance = 0.5 hours × 32MPH = **16 miles**\n\n---\n\n### Step 2: Calculate the number of bails of hay\n\n- For every mile, Michael eats **1/2 a bail** of hay\n- So, for 16 miles, he eats:  \n  $$\n  \\frac{1}{2} \\times 16 = 8 \\text{ bails of hay}\n  $$\n\n---\n\n### Step 3: Calculate the total cost of hay\n\n- Each bail = $3  \n- 8 bails = $3 × 8 = **$24**\n\n---\n\n### Step 4: Calculate the total money Michael has\n\n- He has **6 bills**, each $5 → $6 × 5 = **$30**\n\n---\n\n### Step 5: Calculate the change\n\n- Total money = $30  \n- Total cost = $24  \n- Change = $30 - $24 = **$6**\n\n---\n\n### Final Answer:\n\n#### 6"
+  },
+  "gsm8k/75": {
+   "correct": true,
+   "pred": "60",
+   "output": "We are told that:\n\n- Each level of a sandcastle has **half the square footage** as the level below it.\n- The **top level** (level 4) has a square footage of **16**.\n- We are to find the **average square footage** of a level.\n\n---\n\n### Step 1: Understand the pattern\n\nSince each level has **half the square footage** as the level below it, the pattern is:\n\n- Level 1: $ x $\n- Level 2: $ \\frac{x}{2} $\n- Level 3: $ \\frac{x}{4} $\n- Level 4: $ \\frac{x}{8} $\n\nWe are told that the **top level** (level 4) has a square footage of **16**.\n\nSo:\n\n$$\n\\frac{x}{8} = 16\n$$\n\n---\n\n### Step 2: Solve for $ x $\n\n$$\nx = 16 \\times 8 = 128\n$$\n\n---\n\n### Step 3: Find the average square footage of a level\n\nThe levels are:\n\n- Level 1: 128\n- Level 2: 64\n- Level 3: 32\n- Level 4: 16\n\nSo the average square footage is:\n\n$$\n\\frac{128 + 64 + 32 + 16}{4} = \\frac{240}{4} = 60\n$$\n\n---\n\n### Final Answer:\n\n#### 60\n\n**Final line:** 60."
+  },
+  "gsm8k/411": {
+   "correct": true,
+   "pred": "1110",
+   "output": "Let's solve the problem step by step:\n\n1. **First, find the cost of the fireworks:**\n   - He buys a package worth $400.\n   - Another pack is worth **twice** that, so $400 × 2 = 800.\n   - Total cost of fireworks: $400 + $800 = $1200.\n\n2. **Apply the 20% discount:**\n   - 20% of $1200 is $240.\n   - So, the discounted price of the fireworks is $1200 - $240 = $960.\n\n3. **Add the cost of the finale firework:**\n   - The finale firework costs $150.\n\n4. **Total amount spent:**\n   - $960 (fireworks) + $150 (finale) = $1110.\n\n### Final Answer:\n#### 1110"
+  },
+  "gsm8k/1164": {
+   "correct": false,
+   "pred": "63",
+   "output": "Let's solve the problem step by step:\n\n1. **Cole hides 3 dozen eggs**.  \n   Since 1 dozen = 12, 3 dozen = $3 \\times 12 = 36$ eggs.\n\n2. **Lamar finds 5 eggs**.\n\n3. **Stacy finds twice as many as Lamar**:  \n   $2 \\times 5 = 10$ eggs.\n\n4. **Charlie finds 2 less than Stacy**:  \n   $10 - 2 = 8$ eggs.\n\n5. **Mei finds half as many as Charlie**:  \n   $8 \\div 2 = 4$ eggs.\n\nNow, add all the eggs found so far:\n\n$$\n36 + 5 + 10 + 8 + 4 = 63\n$$\n\nSo, the number of eggs still hidden in the yard is:\n\n#### 63"
+  },
+  "gsm8k/666": {
+   "correct": true,
+   "pred": "120",
+   "output": "We are given the following information:\n\n- **Arelia has $120**.\n- **Kassidy has $3/4 times as much money as Arelia**.\n- **Rayna has 60 more dollars than Kassidy**.\n\n---\n\n### Step 1: Express Kassidy's money in terms of Arelia's.\n\nSince Kassidy has $3/4$ times as much as Arelia:\n\n$$\n\\text{Kassidy's money} = \\frac{3}{4} \\times 120 = 90\n$$\n\n---\n\n### Step 2: Express Rayna's money in terms of Kassidy's.\n\nRayna has 60 more dollars than Kassidy:\n\n$$\n\\text{Rayna's money} = 90 + 60 = 150\n$$\n\n---\n\n### Step 3: Add all their money together:\n\n$$\n120 + 90 + 150 = 360\n$$\n\n---\n\n### Step 4: Divide the total by the number of people (3) to find how much each would have:\n\n$$\n\\frac{360}{3} = 120\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{120}\n$$\n\n#### <120>"
+  },
+  "gsm8k/693": {
+   "correct": true,
+   "pred": "68",
+   "output": "We are given the number of colored squares in Brittany's quilted comforter:\n\n- **Red squares**: 14  \n- **Blue squares**: 4 more than red → $14 + 4 = 18$  \n- **Green squares**: 6 more than blue → $18 + 6 = 24$  \n- **White squares**: 12 fewer than green → $24 - 12 = 12$\n\nNow, we calculate the total area in square feet:\n\n- **Red**: $14 \\, \\text{ft}^2$  \n- **Blue**: $18 \\, \\text{ft}^2$  \n- **Green**: $24 \\, \\text{ft}^2$  \n- **White**: $12 \\, \\text{ft}^2$\n\n**Total area = 14 + 18 + 24 + 12 = 68 square feet**\n\n### Final Answer:\n#### 68"
+  },
+  "gsm8k/926": {
+   "correct": false,
+   "pred": "0",
+   "output": "Let's solve the problem step by step.\n\n---\n\n### **Step 1: Understand the movie and snack costs**\n\n- **Movies**: $150 per month\n- **Fridays/Saturdays**: $10 each\n- **Other days**: $7 each\n- **Popcorn**: $8 per tub\n- **Candy**: $2 per box\n\n---\n\n### **Step 2: Determine the number of movies Colby saw**\n\n- He already saw **5 movies on a Friday or Saturday**.\n- He saw **8 movies on other days**.\n\nSo, total movies seen = 5 + 8 = **13 movies**\n\n---\n\n### **Step 3: Determine the number of popcorn and candy tubs**\n\n- He had **2 tubs of popcorn**\n- He had **4 boxes of candy**\n\nSo, total popcorn and candy = 2 + 4 = **6 items**\n\n---\n\n### **Step 4: Determine the number of movies he can watch in total**\n\n- He has $150 to spend on movies and snacks.\n- He already spent on movies: 13 movies × $10 = $130\n- He spent on popcorn and candy: 6 × $8 = $48\n- Total spent: $130 + $48 = **$178**\n\nSo, he can watch:\n\n$$\n150 - 178 = -28\n$$\n\nThis means he **can't** watch any more movies. So, he **can't** watch any more movies.\n\n---\n\n### **Final Answer:**\n\n#### <number> 0\n\n**Final line:** 0"
+  },
+  "gsm8k/465": {
+   "correct": true,
+   "pred": "30",
+   "output": "Let's solve the problem step by step:\n\n1. **Total number of cards in all decks:**\n   - There are 6 decks, each with 25 basketball cards.\n   - So, total basketball cards = $6 \\times 25 = 150$.\n\n2. **Total number of cards in all boxes:**\n   - There are 5 boxes, each with 40 baseball cards.\n   - So, total baseball cards = $5 \\times 40 = 200$.\n\n3. **Total number of cards Miss Maria has:**\n   - $150 + 200 = 350$.\n\n4. **Miss Maria keeps 50 cards:**\n   - So, the remaining cards are $350 - 50 = 300$.\n\n5. **Number of students:**\n   - Each student gets 10 cards.\n   - So, number of students = $\\frac{300}{10} = 30$.\n\n### Final Answer:\n#### 30"
+  },
+  "gsm8k/1298": {
+   "correct": false,
+   "pred": "997",
+   "output": "To find the total dollar amount in the jar, we need to convert all the coins into dollars and then add them up.\n\n- **Quarters**: 32 quarters = $32  \n- **Dimes**: 95 dimes = $95  \n- **Nickels**: 120 nickels = $120  \n- **Pennies**: 750 pennies = $750\n\nNow, add them all together:\n\n$$\n32 + 95 + 120 + 750 = 997\n$$\n\n### Final Answer:\n#### 997"
+  },
+  "gsm8k/808": {
+   "correct": true,
+   "pred": "12",
+   "output": "We are given:\n\n- 10 quarts of tea left from the party.\n- 4 students each drank **1.5 quarts** of tea.\n- 16 students each drank **2 quarts** of tea.\n\n---\n\n### Step 1: Calculate the total amount of tea consumed by students\n\n- **4 students × 1.5 quarts** = $ 4 \\times 1.5 = 6 $ quarts\n- **16 students × 2 quarts** = $ 16 \\times 2 = 32 $ quarts\n\nSo, the total amount of tea consumed is:\n\n$$\n6 + 32 = 38 \\text{ quarts}\n$$\n\n---\n\n### Step 2: Add the remaining tea to find the total amount of tea at the beginning\n\n$$\n10 \\text{ quarts (left)} + 38 \\text{ quarts (consumed)} = 48 \\text{ quarts}\n$$\n\n---\n\n### Step 3: Convert quarts to gallons\n\nWe know that **1 gallon = 4 quarts**, so:\n\n$$\n48 \\text{ quarts} = \\frac{48}{4} = 12 \\text{ gallons}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{12}\n$$\n\n#### <12>"
+  },
+  "gsm8k/1072": {
+   "correct": false,
+   "pred": "120",
+   "output": "Let's solve the problem step by step:\n\n1. **Maggie spent a quarter of her money**:  \n   She spent $60, so she has $60 remaining.\n\n2. **Riza spent one-third of her money**:  \n   She spent $60, so she has $60 remaining.\n\n3. **Total money left**:  \n   Maggie has $60, Riza has $60, so together they have $60 + $60 = **$120**.\n\n4. **Final answer**:  \n   The two of them have **$120** left.\n\n#### **$120**"
+  },
+  "gsm8k/25": {
+   "correct": true,
+   "pred": "2",
+   "output": "Let's solve the problem step by step.\n\n1. **Cost of the chicken meal**:  \n   $12\n\n2. **Cost of the 5 packs of milk**:  \n   $3 each → $3 × 5 = $15\n\n3. **Cost of the 4 apples**:  \n   $1.50 each → $1.50 × 4 = $6\n\n4. **Cost of the pizza boxes**:  \n   Each box costs $8.50, and we don't know how many boxes, let's call that number $x$. So the total cost of pizza is $8.50 × x.\n\n5. **Total cost**:  \n   $12 + $15 + $6 + $8.50 × x = $50\n\n6. **Add the known costs**:  \n   $12 + $15 + $6 = $33\n\n7. **Set up the equation**:  \n   $33 + 8.50x = 50\n\n8. **Solve for $x$**:  \n   $8.50x = 50 - 33 = 17$\n\n   $x = \\frac{17}{8.50} = 2$\n\n### Final Answer:\n#### 2 boxes of pizza."
+  },
+  "gsm8k/814": {
+   "correct": false,
+   "pred": "3.5",
+   "output": "We are given the following information:\n\n- Jack plays a game with **1 quarter** for **20 minutes**.\n- Two of his friends can play **half as long** (i.e., **10 minutes**).\n- One of his friends can play **1.5 times as long** (i.e., **30 minutes**).\n- They play for **4 hours**.\n\nWe need to calculate how much **money** is used.\n\n---\n\n### Step 1: Convert time to minutes\n\n- 4 hours = 4 × 60 = **240 minutes**\n\n---\n\n### Step 2: Calculate the total time spent by all players\n\n- Jack: 20 minutes  \n- Two friends: 10 minutes each → 20 minutes  \n- One friend: 30 minutes  \n\nTotal time = 20 + 20 + 30 = **70 minutes**\n\n---\n\n### Step 3: Calculate the number of quarters used\n\n- Each quarter = 20 minutes  \n- Total time used = 70 minutes  \n- Number of quarters = 70 ÷ 20 = **3.5 quarters**\n\n---\n\n### Final Answer:\n\n#### <number> = 3.5\n\n**Answer:** 3.5"
+  },
+  "gsm8k/641": {
+   "correct": false,
+   "pred": "372,000",
+   "output": "Let's solve the problem step by step:\n\n1. **Original salary**: $20,000 per month.\n\n2. **5% raise**:  \n   $ 20,000 \\times 0.05 = 1,000 $  \n   So, he gets an additional $1,000.\n\n3. **Bonus**: Half a month's salary = $20,000 / 2 = $10,000.\n\n4. **Total monthly salary**:  \n   $ 20,000 + 1,000 + 10,000 = 31,000 $.\n\n5. **Total for a year**:  \n   $ 31,000 \\times 12 = 372,000 $.\n\n### Final Answer:\n#### 372,000."
+  },
+  "gsm8k/673": {
+   "correct": true,
+   "pred": "9",
+   "output": "Let's solve the problem step by step.\n\n---\n\nWe are told:\n\n- Janey has **3 more than twice** the number of books that Sally has.\n- Janey has **21 books**.\n\nLet:\n\n- $ S $ = number of books Sally has.\n\nThen:\n\n$$\n\\text{Janey's books} = 2S + 3 = 21\n$$\n\nNow solve for $ S $:\n\n$$\n2S + 3 = 21\n$$\n\nSubtract 3 from both sides:\n\n$$\n2S = 18\n$$\n\nDivide both sides by 2:\n\n$$\nS = 9\n$$\n\n---\n\n### Final Answer:\n\n#### $ \\boxed{9} $"
+  },
+  "gsm8k/638": {
+   "correct": true,
+   "pred": "12.00",
+   "output": "We are given:\n\n- 4 apples = $5.20  \n- 3 oranges = $3.30\n\nWe are asked to find the cost for:\n\n- 5 apples  \n- 5 oranges\n\n---\n\n### Step 1: Cost of 1 apple  \n$$\n\\text{Cost of 1 apple} = \\frac{5.20}{4} = 1.30\n$$\n\n---\n\n### Step 2: Cost of 1 orange  \n$$\n\\text{Cost of 1 orange} = \\frac{3.30}{3} = 1.10\n$$\n\n---\n\n### Step 3: Cost of 5 apples  \n$$\n5 \\times 1.30 = 6.50\n$$\n\n---\n\n### Step 4: Cost of 5 oranges  \n$$\n5 \\times 1.10 = 5.50\n$$\n\n---\n\n### Step 5: Total cost for 5 apples and 5 oranges  \n$$\n6.50 + 5.50 = 12.00\n$$\n\n---\n\n### Final Answer:\n#### 12.00"
+  },
+  "gsm8k/650": {
+   "correct": false,
+   "pred": "7.10",
+   "output": "Let's solve the problem step by step:\n\n---\n\n### **Day 1:**\n\n- Clara buys 20 pomegranates at $20 each.\n- Total cost: $20 × 20 = $400\n- She gets a $2 discount (voucher): $400 - $2 = $398\n\nSo, **Day 1 final price per pomegranate**:  \n$$\n\\frac{398}{20} = 19.90\n$$\n\n---\n\n### **Day 2:**\n\n- The price per pomegranate is now $30.\n- She buys 20 pomegranates: $30 × 20 = $600\n- The store also offers a 10% discount on the total cost:  \n  $600 × 0.10 = $60  \n  Final total cost: $600 - $60 = $540\n\nSo, **Day 2 final price per pomegranate**:  \n$$\n\\frac{540}{20} = 27.00\n$$\n\n---\n\n### **Difference between the final prices:**\n\n- Day 1: $19.90 per pomegranate  \n- Day 2: $27.00 per pomegranate\n\n$$\n27.00 - 19.90 = 7.10\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{7.10}\n$$\n\n#### **7.10**"
+  },
+  "humaneval/HumanEval/23": {
+   "output": "```python\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string.\"\"\"\n    return len(string)\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/162": {
+   "output": "```python\ndef string_to_md5(text):\n    \"\"\"\n    Given a string 'text', return its md5 hash equivalent string.\n    If 'text' is an empty string, return None.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n    import hashlib\n    return hashlib.md5(text.encode()).hexdigest()\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/85": {
+   "output": "```python\ndef add(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices.\"\"\"\n    result = 0\n    for index, num in enumerate(lst):\n        if index % 2 == 0 and num % 2 == 0:\n            result += num\n    return result\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/38": {
+   "output": "```python\ndef encode_cyclic(s: str):\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    groups = [(group[1:] + group[0]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n\ndef decode_cyclic(s: str):\n    return encode_cyclic(s)\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/97": {
+   "output": "```python\ndef multiply(a, b):\n    \"\"\"Complete the function that takes two integers and returns \n    the product of their unit digits.\n    Assume the input is always valid.\n    Examples:\n    multiply(148, 412) should return 16.\n    multiply(19, 28) should return 72.\n    multiply(2020, 1851) should return 0.\n    multiply(14,-15) should return 20.\n    \"\"\"\n    return (a % 10) * (b % 10)\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/22": {
+   "output": "```python\nfrom typing import List, Any\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers \"\"\"\n    return [num for num in values if isinstance(num, int)]\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/83": {
+   "output": "```python\ndef starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n    if n == 1:\n        return 1\n    return 2 * 9 ** (n - 2)\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/33": {
+   "output": "```python\ndef sort_third(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    to the values of the corresponding indicies of l, but sorted.\"\"\"\n    l_new = l.copy()\n    for i in range(len(l)):\n        if i % 3 != 0:\n            l_new[i] = l[i]\n        else:\n            l_new[i] = sorted(l[i:])\n\n    return l_new\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/21": {
+   "output": "```python\nfrom typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\"\"\"\n\n    min_val = min(numbers)\n    max_val = max(numbers)\n    scaled = [(num - min_val) / (max_val - min_val) for num in numbers]\n    return scaled\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/27": {
+   "output": "```python\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\"\"\"\n    return string.swapcase()\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/24": {
+   "output": "```python\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n \"\"\"\n    return n // 2\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/100": {
+   "output": "```python\ndef make_a_pile(n):\n    \"\"\"\n    Given a positive integer n, you have to make a pile of n levels of stones.\n    The first level has n stones.\n    The number of stones in the next level is:\n        - the next odd number if n is odd.\n        - the next even number if n is even.\n    Return the number of stones in each level in a list, where element at index i represents the number of stones in the level (i+1).\n    \"\"\"\n    result = []\n    for i in range(n):\n        if i % 2 == 0:\n            result.append(i + 1)\n        else:\n            result.append(i + 1)\n    return result\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/122": {
+   "output": "```python\ndef add_elements(arr, k):\n    \"\"\"\n    Given a non-empty array of integers arr and an integer k, return\n    the sum of the elements with at most two digits from the first k elements of arr.\n\n    Example:\n\n        Input: arr = [111,21,3,4000,5,6,7,8,9], k = 4\n        Output: 24 # sum of 21 + 3\n\n    Constraints:\n        1. 1 <= len(arr) <= 100\n        2. 1 <= k <= len(arr)\n    \"\"\"\n    total = 0\n    for i in range(k):\n        num = arr[i]\n        if len(str(num)) <= 2:\n            total += num\n    return total\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/116": {
+   "output": "```python\ndef sort_array(arr):\n    \"\"\"Sort an array of non-negative integers based on the number of ones in their binary representation in ascending order, and by decimal value otherwise.\"\"\"\n    return sorted(arr, key=lambda x: (bin(x).count('1'), x))\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/62": {
+   "output": "```python\ndef derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ...\n    Return derivative of this polynomial in the same form.\n    \n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n    return [xs[i] * i for i in range(len(xs))]  # i-th coefficient multiplied by i\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/151": {
+   "output": "```python\ndef double_the_difference(lst):\n    result = 0\n    for num in lst:\n        if num < 0 or not isinstance(num, int):\n            continue\n        if num % 2 == 1:\n            result += num * num\n    return result\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/79": {
+   "output": "```python\ndef decimal_to_binary(decimal):\n    \"\"\"You will be given a number in decimal form and your task is to convert it to\n    binary format. The function should return a string, with each character representing a binary\n    number. Each character in the string will be '0' or '1'.\n\n    There will be an extra couple of characters 'db' at the beginning and at the end of the string.\n    The extra characters are there to help with the format.\n\n    Examples:\n    decimal_to_binary(15)   # returns \"db1111db\"\n    decimal_to_binary(32)   # returns \"db100000db\"\n    \"\"\"\n    return \"db\" + bin(decimal)[2:] + \"db\"\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/29": {
+   "output": "```python\nfrom typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for those that start with a given prefix.\n    \n    Args:\n        strings: List of strings to filter.\n        prefix: The prefix to filter strings by.\n    \n    Returns:\n        List of strings that start with the given prefix.\n    \n    Examples:\n        >>> filter_by_prefix([], 'a')\n        []\n        >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n        ['abc', 'array']\n    \"\"\"\n    return [s for s in strings if s.startswith(prefix)]\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/160": {
+   "output": "```python\ndef do_algebra(operator, operand):\n    \"\"\"Given two lists operator, and operand. The first list has basic algebra operations, and the second list is a list of integers. Use the two given lists to build the algebric expression and return the evaluation of this expression.\"\"\"\n\n    # Convert operator to a list of operations\n    operations = [op for op in operator]\n\n    # Convert operand to a list of integers\n    operand_list = [int(num) for num in operand]\n\n    # Evaluate the expression\n    result = operand_list[0]\n    for i in range(1, len(operand_list)):\n        if operations[i] == '+':\n            result += operand_list[i]\n        elif operations[i] == '-':\n            result -= operand_list[i]\n        elif operations[i] == '*':\n            result *= operand_list[i]\n        elif operations[i] == '//':\n            result = result // operand_list[i]\n        elif operations[i] == '**':\n            result = result ** operand_list[i]\n\n    return result\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/149": {
+   "output": "```python\ndef sorted_list_sum(lst):\n    \"\"\"Write a function that accepts a list of strings as a parameter,\n    deletes the strings that have odd lengths from it,\n    and returns the resulted list with a sorted order,\n    The list is always a list of strings and never an array of numbers,\n    and it may contain duplicates.\n    The order of the list should be ascending by length of each word, and you\n    should return the list sorted by that rule.\n    If two words have the same length, sort the list alphabetically.\n    The function should return a list of strings in sorted order.\n    You may assume that all words will have the same length.\"\"\"\n    return [word for word in lst if len(word) % 2 == 0]  # Remove words with odd lengths\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/82": {
+   "output": "```python\ndef prime_length(string):\n    \"\"\"Write a function that takes a string and returns True if the string\n    length is a prime number or False otherwise\n    Examples\n    prime_length('Hello') == True\n    prime_length('abcdcba') == True\n    prime_length('kittens') == True\n    prime_length('orange') == False\n    \"\"\"\n    return len(string) in [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/102": {
+   "output": "```python\ndef choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If\n    there's no such number, then the function should return -1.\n\n    For example:\n    choose_num(12, 15) = 14\n    choose_num(13, 12) = -1\n    \"\"\"\n    if x > y:\n        x, y = y, x\n    if x % 2 == 0:\n        return x\n    else:\n        return -1\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/71": {
+   "output": "```python\ndef triangle_area(a, b, c):\n    # Check if the three sides form a valid triangle\n    if a + b > c and a + c > b and b + c > a:\n        # Calculate the area using Heron's formula\n        semi_perimeter = (a + b + c) / 2\n        area = semi_perimeter * (semi_perimeter - a) * (semi_perimeter - b) * (semi_perimeter - c)\n        return round(area, 2)\n    else:\n        return -1\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/46": {
+   "output": "```python\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibonacci sequence that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence. Do not use recursion.\n    \n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    if n == 0 or n == 1:\n        return 0\n    a, b, c, d = 0, 0, 0, 0\n    for _ in range(4, n + 1):\n        a, b, c, d = b, c, d, a + b + c + d\n    return d\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/8": {
+   "output": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    \n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    total_sum = sum(numbers)\n    product = 1\n    for num in numbers:\n        product *= num\n    return (total_sum, product)\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/163": {
+   "output": "```python\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    result = []\n    for num in range(a, b + 1):\n        for digit in str(num):\n            if int(digit) % 2 == 0:\n                result.append(int(digit))\n    return result\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/18": {
+   "output": "```python\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    \n    Args:\n        string: The original string.\n        substring: The substring to search for.\n    \n    Returns:\n        The number of times the substring appears in the string, counting overlaps.\n    \n    Examples:\n        >>> how_many_times('', 'a')\n        0\n        >>> how_many_times('aaa', 'a')\n        3\n        >>> how_many_times('aaaa', 'aa')\n        3\n    \"\"\"\n    count = 0\n    i = 0\n    while i < len(string):\n        if string[i:i+len(substring)] == substring:\n            count += 1\n            i += len(substring)\n        else:\n            i += 1\n    return count\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/133": {
+   "output": "```python\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the given list,\n    round each element in the list to the upper int(Ceiling) first.\n    Examples:\n    For lst = [1,2,3] the output should be 14\n    For lst = [1,4,9] the output should be 98\n    For lst = [1,3,5,7] the output should be 84\n    For lst = [1.4,4.2,0] the output should be 29\n    For lst = [-2.4,1,1] the output should be 6\"\"\"\n\n    # Round each element to the upper integer (Ceiling)\n    rounded = [round(x) for x in lst]\n    \n    # Calculate the sum of squares\n    return sum(x * x for x in rounded)\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/93": {
+   "output": "```python\ndef encode(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a way that it swaps case of all letters, replaces all vowels in the message with the letter that appears 2 places ahead of that vowel in the english alphabet. \n    Assume only letters. \n    \"\"\"\n    vowels = {'a', 'e', 'i', 'o', 'u'}\n    result = []\n    for char in message:\n        if char.isalpha():\n            if char.lower() in vowels:\n                result.append(char.lower() + char[1:2].lower())\n            else:\n                result.append(char.swapcase())\n    return ''.join(result)\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/35": {
+   "output": "```python\ndef max_element(l: list):\n    \"\"\"Return maximum element in the list.\"\"\"\n    return max(l)\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/14": {
+   "output": "```python\nfrom typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\"\"\"\n    return [string[:i] for i in range(1, len(string) + 1)]\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/135": {
+   "output": "```python\ndef can_arrange(arr):\n    if not arr:\n        return -1\n    max_index = -1\n    for i in range(1, len(arr)):\n        if arr[i] <= arr[i - 1]:\n            max_index = i\n    return max_index\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/76": {
+   "output": "```python\ndef is_simple_power(x, n):\n    return int(n ** x) == x\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/68": {
+   "output": "```python\ndef pluck(arr):\n    if not arr:\n        return []\n    even_values = [value for value in arr if value % 2 == 0]\n    if not even_values:\n        return []\n    # Find the smallest even value and its index\n    smallest_even = min(even_values)\n    smallest_even_index = even_values.index(smallest_even)\n    return [smallest_even, smallest_even_index]\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/6": {
+   "output": "```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\"\"\"\n\n    # Split the string into groups\n    groups = paren_string.split()\n    \n    # Initialize a list to hold the results\n    result = []\n    \n    # Iterate through each group and calculate the depth\n    for group in groups:\n        depth = 0\n        current_depth = 0\n        for char in group:\n            if char == '(':\n                current_depth += 1\n            elif char == ')':\n                current_depth -= 1\n            if current_depth < 0:\n                current_depth = 0  # Reset depth if we go negative\n            result.append(current_depth)\n    \n    return result\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/118": {
+   "output": "```python\ndef get_closest_vowel(word):\n    vowels = {'a', 'e', 'i', 'o', 'u'}\n    n = len(word)\n    closest_vowel = \"\"\n    \n    for i in range(n - 1):\n        if word[i] in vowels:\n            closest_vowel = word[i]\n            break\n    return closest_vowel if closest_vowel else \"\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/1": {
+   "output": "```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\"\"\"\n    return [paren_string[i:i+4] for i in range(0, len(paren_string), 4)]\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/129": {
+   "output": "```python\ndef minPath(grid, k):\n    rows, cols = len(grid), len(grid[0])\n    n = rows * cols\n    # Create a list to store the path values\n    path = []\n    \n    # Create a visited matrix to track which cells have been used\n    visited = [[False for _ in range(cols)] for _ in range(rows)]\n    \n    # Find the minimum path of length k\n    for i in range(rows):\n        for j in range(cols):\n            if not visited[i][j] and k > 0:\n                path.append(grid[i][j])\n                visited[i][j] = True\n                # Try to move in all directions\n                for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n                    ni, nj = i + di, j + dj\n                    if 0 <= ni < rows and 0 <= nj < cols and not visited[ni][nj]:\n                        path.append(grid[ni][nj])\n                        visited[ni][nj] = True\n                        k -= 1\n                        if k == 0:\n                            break\n    return path\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/61": {
+   "output": "```python\ndef correct_bracketing(brackets: str):\n    balance = 0\n    for char in brackets:\n        if char == '(':\n            balance += 1\n        else:\n            balance -= 1\n        if balance < 0:\n            return False\n    return balance == 0\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/153": {
+   "output": "```python\ndef Strongest_Extension(class_name, extensions):\n    \"\"\"You will be given the name of a class (a string) and a list of extensions.\n    The extensions are to be used to load additional classes to the class. The strength of the extension is as follows: Let CAP be the number of the uppercase letters in the extension's name, and let SM be the number of lowercase letters in the extension's name, the strength is given by the fraction CAP - SM. You should find the strongest extension and return a string in this format: ClassName.StrongestExtensionName.\n    If there are two or more extensions with the same strength, you should choose the one that comes first in the list.\n    For example, if you are given 'Slices' as the class and a list of the extensions: ['SErviNGSliCes', 'Cheese', 'StuFfed'] then you should return 'Slices.SErviNGSliCes' since 'SErviNGSliCes' is the strongest extension (its strength is -1).\n    Example:\n    for Strongest_Extension('my_class', ['AA', 'Be', 'CC']) == 'my_class.AA'\"\"\"\n\n    # Sort extensions by strength in ascending order, then by position\n    sorted_extensions = sorted(extensions, key=lambda x: (len(x) - sum(1 for c in x if c.islower()), x))\n\n    # Find the first extension with the maximum strength\n    strongest_extension = sorted_extensions[0]\n\n    return f\"{class_name}.{strongest_extension}\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/119": {
+   "output": "```python\ndef match_parens(lst):\n    # Check if the two strings can be ordered to form a balanced parentheses string\n    # by checking if the total number of opening and closing parentheses is equal\n    # and if the balance is non-negative throughout the string\n    \n    total_open = 0\n    total_close = 0\n    \n    for char in lst:\n        if char == '(':\n            total_open += 1\n        else:\n            total_close += 1\n    \n    if total_open != total_close:\n        return \"No\"\n    \n    # Check if the balance is non-negative throughout\n    balance = 0\n    for char in lst:\n        if char == '(':\n            balance += 1\n        else:\n            balance -= 1\n        if balance < 0:\n            return \"No\"\n    \n    return \"Yes\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/74": {
+   "output": "```python\ndef total_match(lst1, lst2):\n    # Check if both lists are empty\n    if not lst1 and not lst2:\n        return []\n    \n    # Count the number of characters in each list\n    count1 = sum(len(s) for s in lst1)\n    count2 = sum(len(s) for s in lst2)\n    \n    # If both lists have the same number of characters, return the first list\n    if count1 == count2:\n        return lst1\n    \n    # If the first list has more characters, return it\n    elif count1 > count2:\n        return lst1\n    \n    # If the second list has more characters, return it\n    else:\n        return lst2\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/143": {
+   "output": "```python\ndef words_in_sentence(sentence):\n    \"\"\"\n    You are given a string representing a sentence,\n    the sentence contains some words separated by a space,\n    and you have to return a string that contains the words from the original sentence,\n    whose lengths are prime numbers,\n    the order of the words in the new string should be the same as the original one.\n    \"\"\"\n    return \" \".join([word for word in sentence.split() if len(word) in [2, 3, 5, 7]])\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/101": {
+   "output": "```python\ndef words_string(s):\n    words = s.split()\n    return words\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/126": {
+   "output": "```python\ndef is_sorted(lst):\n    return all(lst[i] <= lst[i + 1] for i in range(len(lst) - 1))\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/99": {
+   "output": "```python\ndef closest_integer(value):\n    \"\"\"\n    Create a function that takes a value (string) representing a number\n    and returns the closest integer to it. If the number is equidistant\n    from two integers, round it away from zero.\n\n    Examples\n    >>> closest_integer(\"10\")\n    10\n    >>> closest_integer(\"15.3\")\n    15\n\n    Note:\n    Rounding away from zero means that if the given number is equidistant\n    from two integers, the one you should return is the farthest from zero. For example\n    closest_integer(\"14.5\") should return 15 and closest_integer(\"-14.5\") should return -15.\n    \"\"\"\n    # Convert the string to a float\n    num = float(value)\n    # Find the closest integer\n    closest = round(num)\n    return closest\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/5": {
+   "output": "```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers`\"\"\"\n    result = []\n    for i in range(len(numbers) - 1):\n        result.append(numbers[i])\n        result.append(delimeter)\n    return result\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/19": {
+   "output": "```python\nfrom typing import List\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numbers from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    \n    >>> sort_numbers('three one five')\n    'one three five'\"\n    \"\"\"\n    numbers = numbers.replace(' ', '')\n    return ' '.join(sorted(numbers))\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/105": {
+   "output": "```python\ndef by_length(arr):\n    \"\"\"\n    Given an array of integers, sort the integers that are between 1 and 9 inclusive,\n    reverse the resulting array, and then replace each digit by its corresponding name from\n    \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\".\n\n    For example:\n        arr = [2, 1, 1, 4, 5, 8, 2, 3]\n            -> sort arr -> [1, 1, 2, 2, 3, 4, 5, 8]\n            -> reverse arr -> [8, 5, 4, 3, 2, 2, 1, 1]\n        return [\"Eight\", \"Five\", \"Four\", \"Three\", \"Two\", \"Two\", \"One\", \"One\"]\n    \n        If the array is empty, return an empty array:\n        arr = []\n        return []\n    \n        If the array has any strange number ignore it:\n        arr = [1, -1 , 55] \n            -> sort arr -> [-1, 1, 55]\n            -> reverse arr -> [55, 1, -1]\n        return = ['One']\n    \"\"\"\n    # Filter and sort the numbers between 1 and 9\n    filtered = [num for num in arr if 1 <= num <= 9]\n    filtered.sort(reverse=True)\n    \n    # Replace each digit with its corresponding name\n    result = []\n    for num in filtered:\n        result.append(name_from_digit(num))\n    \n    return result\n\ndef name_from_digit(digit):\n    return {\n        1: \"One\",\n        2: \"Two\",\n        3: \"Three\",\n        4: \"Four\",\n        5: \"Five\",\n        6: \"Six\",\n        7: \"Seven\",\n        8: \"Eight\",\n        9: \"Nine\"\n   }[digit]\n```",
+   "correct": true
+  },
+  "humaneval/HumanEval/141": {
+   "output": "```python\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n    # Check if the name has more than 3 digits\n    if len(file_name) > 3:\n        return \"No\"\n    # Check if there is exactly one dot\n    if '.' not in file_name:\n        return \"No\"\n    # Check if the part before the dot is non-empty and starts with a letter\n    parts = file_name.split('.')\n    if len(parts) != 2:\n        return \"No\"\n    if not parts[0].isalpha():\n        return \"No\"\n    # Check if the part after the dot is one of the allowed extensions\n    if parts[1] not in ['txt', 'exe', 'dll']:\n        return \"No\"\n    return \"Yes\"\n```",
+   "correct": false
+  },
+  "mbpp/391": {
+   "output": "```python\ndef convert_list_dictionary(list_of_lists):\n    result = []\n    for list in list_of_lists:\n        nested_dict = {}\n        for item in list:\n            key = item\n            value = list[0] if len(list) > 1 else item\n            nested_dict[key] = value\n        result.append(nested_dict)\n    return result\n```",
+   "correct": false
+  },
+  "mbpp/132": {
+   "output": "```python\ndef tup_string(tup):\n    return \" \".join(tup)\n```",
+   "correct": false
+  },
+  "mbpp/413": {
+   "output": "```python\ndef extract_nth_element(lst, n):\n    return [item[n] for item in lst]\n```",
+   "correct": true
+  },
+  "mbpp/72": {
+   "output": "```python\ndef dif_Square(n):\n    return n % 2 == 0\n```",
+   "correct": false
+  },
+  "mbpp/460": {
+   "output": "```python\ndef Extract(sublists):\n    return [sublists[0] for sublist in sublists]\n```",
+   "correct": false
+  },
+  "mbpp/379": {
+   "output": "```python\ndef surfacearea_cuboid(length, width, height):\n    return 2 * (length * width + width * height + height * length)\n```",
+   "correct": true
+  },
+  "mbpp/99": {
+   "output": "```python\ndef decimal_to_binary(decimal_number):\n    return bin(decimal_number)[2:]\n```",
+   "correct": true
+  },
+  "mbpp/120": {
+   "output": "```python\ndef max_product_tuple(lst):\n    max_product = 0\n    for pair in lst:\n        product = pair[0] * pair[1]\n        if product > max_product:\n            max_product = product\n    return max_product\n```",
+   "correct": true
+  },
+  "mbpp/102": {
+   "output": "```python\ndef snake_to_camel(snake_case_string):\n    return snake_case_string[0].upper() + snake_case_string[1:].capitalize()\n```",
+   "correct": false
+  },
+  "mbpp/85": {
+   "output": "```python\ndef surfacearea_sphere(r):\n    return 4 * 3.141592653589793 * r ** 2\n```",
+   "correct": true
+  },
+  "mbpp/73": {
+   "output": "```python\ndef multiple_split(s):\n    return re.split(r'[\\s\\*]', s)\n```",
+   "correct": false
+  },
+  "mbpp/95": {
+   "output": "```python\ndef Find_Min_Length(sublists):\n    return min(len(sub) for sub in sublists)\n```",
+   "correct": true
+  },
+  "mbpp/163": {
+   "output": "```python\ndef area_polygon(n, side_length):\n    return (n * side_length ** 2) / (4 * math.sqrt(3))\n```",
+   "correct": false
+  },
+  "mbpp/268": {
+   "output": "```python\ndef find_star_num(n):\n    return 3 * (n * (n + 1) // 2) ** 2\n```",
+   "correct": false
+  },
+  "mbpp/373": {
+   "output": "```python\ndef volume_cuboid(length, width, height):\n    return length * width * height\n```",
+   "correct": true
+  },
+  "mbpp/111": {
+   "output": "```python\ndef common_in_nested_lists(items):\n    return [item for sublist in items for item in sublist if item in sublist]\n```",
+   "correct": false
+  },
+  "mbpp/116": {
+   "output": "```python\ndef tuple_to_int(tuple_of_integers):\n    return int(tuple_of_integers)\n```",
+   "correct": false
+  },
+  "mbpp/55": {
+   "output": "```python\ndef tn_gp(n, first_term, common_ratio):\n    return first_term ** n\n```",
+   "correct": false
+  },
+  "mbpp/372": {
+   "output": "```python\ndef heap_assending(lst):\n    import heapq\n    heapq.heapify(lst)\n    return heapq.nsmallest(10, lst)\n```",
+   "correct": false
+  },
+  "mbpp/259": {
+   "output": "```python\ndef maximize_elements(tuples1, tuples2):\n    return zip(*tuples1, *tuples2)\n```",
+   "correct": false
+  },
+  "mbpp/103": {
+   "output": "```python\ndef eulerian_num(n, m):\n    return n * (n + 1) // 2\n```",
+   "correct": false
+  },
+  "mbpp/290": {
+   "output": "```python\ndef max_length(lst):\n    max_length = 0\n    max_list = []\n    for item in lst:\n        if len(item) > max_length:\n            max_length = len(item)\n            max_list = item\n    return max_list\n```",
+   "correct": false
+  },
+  "mbpp/440": {
+   "output": "```python\ndef find_adverb_position(sentence):\n    adverbs = []\n    words = sentence.split()\n    for i, word in enumerate(words):\n        if word in ['clearly', 'can', 'see', 'the', 'sky']:\n            adverbs.append((i, word))\n    return adverbs\n```",
+   "correct": false
+  },
+  "mbpp/244": {
+   "output": "```python\ndef next_perfect_square(n):\n    # Find the smallest perfect square greater than n\n    # Start checking from n^2 upwards\n    i = int(n ** 0.5) + 1\n    while i * i <= n:\n        i += 1\n    return i * i\n```",
+   "correct": false
+  },
+  "mbpp/381": {
+   "output": "```python\ndef sort_by_index(list_of_lists, index_on_inner_list):\n    return [item for item in list_of_lists if item[index_on_inner_list] == 94]\n```",
+   "correct": false
+  },
+  "mbpp/209": {
+   "output": "```python\ndef heap_replace(heap, new_item):\n    # Remove the smallest element\n    heap.pop(0)\n    # Insert the new item\n    heap.insert(0, new_item)\n    return heap\n```",
+   "correct": false
+  },
+  "mbpp/479": {
+   "output": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```",
+   "correct": true
+  },
+  "mbpp/66": {
+   "output": "```python\ndef pos_count(lst):\n    return sum(1 for num in lst if num > 0)\n```",
+   "correct": true
+  },
+  "mbpp/162": {
+   "output": "```python\ndef sum_series(n):\n    total = 0\n    x = n\n    while x > 0:\n        total += x\n        x -= 2\n    return total\n```",
+   "correct": true
+  },
+  "mbpp/25": {
+   "output": "```python\ndef find_Product(arr):\n    product = 1\n    for num in arr:\n        product *= num\n    return product\n```",
+   "correct": false
+  },
+  "mbpp/208": {
+   "output": "```python\ndef is_decimal_with_precision(decimal_str):\n    return re.search(r'^\\d+\\.\\d+$', decimal_str) is not None\n```",
+   "correct": false
+  },
+  "mbpp/461": {
+   "output": "```python\ndef upper_ctr(s):\n    return sum(1 for c in s if c.isupper())\n```",
+   "correct": false
+  },
+  "mbpp/475": {
+   "output": "```python\ndef sort_counter(counter):\n    return sorted(counter.items(), key=lambda item: item[1])\n```",
+   "correct": false
+  },
+  "mbpp/349": {
+   "output": "```python\ndef check(s):\n    return \"Yes\" if all(c in \"01\" for c in s) else \"No\"\n```",
+   "correct": true
+  },
+  "mbpp/194": {
+   "output": "```python\ndef octal_To_Decimal(octal_number):\n    return int(octal_number, 8)\n```",
+   "correct": false
+  },
+  "mbpp/291": {
+   "output": "```python\ndef count_no_of_ways(n, k):\n    # Initialize a 2D DP array where dp[i][j] represents the number of ways to paint the first i posts with j colors\n    dp = [[0] * (k + 1) for _ in range(n + 1)]\n    \n    # Base case: 1 post\n    dp[1][0] = 1  # All posts are the same color, but since we have 1 post, it's 1 way\n    dp[1][1] = 1  # Only 1 color, so 1 way\n    \n    for i in range(2, n + 1):\n        for j in range(1, k + 1):\n            dp[i][j] = dp[i - 1][j] * (k - j + 1) + dp[i - 1][j - 1] * (k - j + 1)\n    \n    return dp[n][k]\n```",
+   "correct": false
+  },
+  "mbpp/306": {
+   "output": "```python\ndef max_sum_increasing_subseq(arr, i, k):\n    n = len(arr)\n    dp = [0] * n\n    dp[i] = arr[i]\n    for j in range(i + 1, n):\n        dp[j] = max(dp[j], dp[i] + arr[j])\n    return dp[k] if k <= n else 0\n```",
+   "correct": false
+  },
+  "mbpp/78": {
+   "output": "```python\ndef count_With_Odd_SetBits(n):\n    return bin(n).count('1') % 2\n```",
+   "correct": false
+  },
+  "mbpp/387": {
+   "output": "```python\ndef even_or_odd(hex_str):\n    return \"Even\" if hex_str[-1] % 2 == 0 else \"Odd\"\n```",
+   "correct": false
+  },
+  "mbpp/304": {
+   "output": "```python\ndef find_Element(arr, rotations, index):\n    # Convert the array to a list of lists for easier manipulation\n    arr = [list(row) for row in arr]\n    \n    # Find the element at the given index after rotations\n    rotated_index = index % len(arr)\n    \n    # Find the element in the rotated array\n    element = arr[rotated_index][0]\n    \n    return element\n```",
+   "correct": false
+  },
+  "mbpp/247": {
+   "output": "```python\ndef lps(s):\n    n = len(s)\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n):\n        dp[i][i] = 1\n    for l in range(2, n + 1):\n        for i in range(n - l + 1):\n            j = i + l - 1\n            dp[i][j] = 1\n            if s[i] == s[j]:\n                dp[i][j] = dp[i + 1][j - 1] + 2\n    return dp[0][n - 1]\n```",
+   "correct": false
+  },
+  "mbpp/321": {
+   "output": "```python\ndef find_demlo(number):\n    return str(int(number)) + str(int(number) - 1) + str(int(number) - 2) + str(int(number) - 3) + str(int(number) - 4) + str(int(number) - 5) + str(int(number) - 6) + str(int(number) - 7) + str(int(number) - 8) + str(int(number) - 9) + str(int(number) - 10)\n```",
+   "correct": false
+  },
+  "mbpp/11": {
+   "output": "```python\ndef remove_Occ(s, char):\n    return s.replace(char, '', 1)\n```",
+   "correct": false
+  },
+  "mbpp/18": {
+   "output": "```python\ndef remove_dirty_chars(s1, s2):\n    return ''.join(c for c in s1 if c not in s2)\n```",
+   "correct": true
+  },
+  "mbpp/406": {
+   "output": "```python\ndef find_Parity(n):\n    return \"Even Parity\" if n % 2 == 0 else \"Odd Parity\"\n```",
+   "correct": true
+  },
+  "mbpp/34": {
+   "output": "```python\ndef find_missing(array):\n    n = len(array)\n    mid = n // 2\n    left = 0\n    right = n - 1\n    while left <= right:\n        if array[left] < array[mid]:\n            left += 1\n        else:\n            right -= 1\n    return left\n```",
+   "correct": false
+  },
+  "mbpp/47": {
+   "output": "```python\ndef compute_last_digit(a, b):\n    # Compute the last digit of a! / (b - a)!\n    # If b < a, then a! / (b - a)! is undefined, so return 0\n    if b < a:\n        return 0\n    # Compute the last digit of a! / (b - a)!\n    # Since we only care about the last digit, we can compute the last digit of a! and divide by (b - a)!\n    # But since division is involved, we need to compute modulo 10\n    # However, since we are dealing with integers, we can compute the last digit directly\n    # by computing the factorial of a and then taking modulo 10\n    # Then divide by (b - a) and take modulo 10\n    # But since division is involved, we need to compute the last digit of a! / (b - a)!\n    # However, since we are only interested in the last digit, we can compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # But since division is involved, we need to compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # However, since we are dealing with integers, we can compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # But since division is involved, we need to compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # However, since we are dealing with integers, we can compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # But since division is involved, we need to compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # However, since we are dealing with integers, we can compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # But since division is involved, we need to compute the last digit of a! and then divide by (b - a) and take modulo 10\n    # However, since we are dealing with integers, we can compute the last digit of a! and then divide by (b - a) and take modulo",
+   "correct": false
+  },
+  "mbpp/486": {
+   "output": "```python\ndef binomial_probability(n, k, p):\n    import math\n    from scipy.stats import binom\n\n    # Calculate the binomial probability\n    prob = binom(n, k, p).p\n\n    return prob\n```",
+   "correct": false
+  },
+  "mbpp/110": {
+   "output": "```python\ndef extract_missing(lst, start, end):\n    result = []\n    for num, end_num in lst:\n        if num < start or num > end:\n            result.append((num, end_num))\n    return result\n```",
+   "correct": false
+  },
+  "mbpp/141": {
+   "output": "```python\ndef pancake_sort(arr):\n    n = len(arr)\n    result = arr.copy()\n    \n    # Step 1: Find the largest element and its index\n    for i in range(n):\n        max_val = max(arr)\n        max_index = arr.index(max_val)\n        \n        # Step 2: Flip the array to get the largest element in the first half\n        arr = arr[:max_index + 1][::-1] + arr[max_index + 1:]\n        \n        # Step 3: Flip the array again to bring the element back to its original position\n        arr = arr[:n - max_index - 1][::-1] + arr[n - max_index - 1:]\n    \n    return result\n```",
+   "correct": false
+  },
+  "ifeval/2392": {
+   "correct": true,
+   "output": "```json\n{\n  \"itinerary\": [\n    {\n      \"date\": \"Day 1\",\n      \"destination\": \"Moscow\",\n      \"activities\": [\n        \"Visit the Kremlin\",\n        \"Explore the Red Square\",\n        \"Attend a cultural event\"\n      ]\n    },\n    {\n      \"date\": \"Day 2\",\n      \"destination\": \"Moscow\",\n      \"activities\": [\n        \"Visit the Museum of Aviation\",\n        \"Enjoy a night at a local restaurant\",\n        \"Take a walk in the parks\"\n      ]\n    },\n    {\n      \"date\": \"Day 3\",\n      \"destination\": \"Moscow\",\n      \"activities\": [\n        \"Visit the Museum of the Founding of the Soviet Union\",\n        \"Enjoy a tour of the Red Square\",\n        \"Have lunch at a famous restaurant\"\n      ]\n    }\n  ]\n}\n```"
+  },
+  "ifeval/1019": {
+   "correct": true,
+   "output": "what is the sentence?"
+  },
+  "ifeval/2441": {
+   "correct": true,
+   "output": "\"“'The United States is a democracy, and every citizen has the right to vote.'” This is the truth that we must live by. As we stand on the precipice of the next election, let us remember that the voice of the people is the most powerful force in shaping our future. Whether it is the candidate who challenges the status quo or the candidate who promises a brighter tomorrow, the election is not just a political process—it is a reflection of our values, our beliefs, and our shared humanity. Let us embrace this moment with hope, unity, and a commitment to justice, for the election is not just about winning; it is about building a better world for all.”\""
+  },
+  "ifeval/1644": {
+   "correct": true,
+   "output": "**Cover Letter for a Local Coffee Shop**\n\n*3 years of experience*  \n*20 years of passion for coffee*  \n*A warm, welcoming space*  \n*Where every cup is a story*  \n*And every sip brings joy*  \n\n*5 stars on the coffee table*  \n*A cozy, inviting atmosphere*  \n*Where friends gather*  \n*And the aroma of coffee*  \n*Is the only thing that matters*  \n\n*The shop is in the heart of town*  \n*With a friendly staff*  \n*And a great selection of coffee*  \n*That makes it a must-visit*  \n\n*We believe in the power of coffee*  \n*And we believe in the magic of the moment*  \n*So let’s make it a memorable experience*  \n\n*We are here to make it a memorable experience*  \n*And we are here to make it a coffee shop*"
+  },
+  "ifeval/1857": {
+   "correct": true,
+   "output": "Sure! Here's a catchy tweet that includes the name of the company \"grid\" at least five times:\n\n\"Grid, grid, grid — your next step in software development. Grid, grid, grid — we're building the future. Grid, grid, grid — your success is our mission. Grid, grid, grid — we're here to make it happen. Grid, grid, grid — your journey starts here!\""
+  },
+  "ifeval/1187": {
+   "correct": true,
+   "output": "What's up? I'm going to the beach today.  \nWhat's happening? I'm going to the beach today."
+  },
+  "ifeval/3754": {
+   "correct": true,
+   "output": "My answer is yes."
+  },
+  "ifeval/1251": {
+   "correct": true,
+   "output": "**The Beauty of Eucalyptus: A Symphony of Life**\n\nIn the heart of the Australian continent, where the sun beats down with relentless energy, the eucalyptus trees rise like giants, their towering forms a testament to nature’s enduring strength. These ancient trees, with their broad, sprawling leaves and vibrant green bark, are more than just trees—they are living sculptures, each leaf a whisper of life, each trunk a story of endurance. Their beauty is not only in their form but in the way they harmonize with the environment, creating a sanctuary for both wildlife and humans.\n\nEucalyptus trees are more than just trees; they are a symbol of resilience and adaptability. They thrive in diverse climates, from the arid plains to the lush rainforests, proving that nature can flourish in many forms. Their ability to grow in poor soil and withstand harsh weather conditions makes them a vital part of the ecosystem. Whether in the open savannahs or the dense forests, eucalyptus trees provide shelter, food, and a source of sustenance for countless species.\n\nOne of the most remarkable uses of eucalyptus trees is in the production of paper. The leaves, when carefully cut and dried, are a renewable resource that supports the livelihoods of many communities. In Australia, where the trees are native, the industry has long been a cornerstone of the economy. The trees are used to make paper, wood, and even furniture, contributing significantly to the country’s economy and helping to preserve its cultural heritage.\n\nMoreover, eucalyptus trees are integral to the Australian ecosystem. They provide habitats for a wide range of animals, including birds, insects, and small mammals. Their roots help prevent soil erosion, and their leaves support pollinators such as bees and butterflies. In addition, the trees are used in the production of biofuels, which help reduce carbon emissions and promote sustainable energy.\n\nThe beauty of eucalyptus trees is also reflected in their cultural significan"
+  },
+  "ifeval/1367": {
+   "correct": true,
+   "output": "**Extravagant Session Plan: Learn Java in a Magical Journey**\n\n**Session Title:** *The Java Magic: A Journey Through Code and Beyond*\n\n**Duration:** 4 Days (12 Hours)\n\n**Objective:** To immerse yourself in the world of Java, from its fundamentals to advanced concepts, and to explore its real-world applications.\n\n---\n\n### **Day 1: The Java Foundation**\n\n**Morning:**  \n- **10:00 AM – 12:00 PM:** Introduction to Java basics (variables, data types, control flow, and basic syntax).  \n- **1:00 PM – 3:00 PM:** Hands-on practice with simple Java programs (e.g., a calculator, a greeting program).  \n- **4:00 PM – 6:00 PM:** Optional: Java interview prep or a coding challenge.\n\n**Afternoon:**  \n- **12:00 PM – 2:00 PM:** Java libraries and frameworks (e.g., Swing, JavaFX, Spring Boot).  \n- **2:00 PM – 4:00 PM:** Advanced Java concepts (classes, objects, inheritance, polymorphism).  \n- **4:00 PM – 6:00 PM:** Optional: Java design patterns and best practices.\n\n**P.P.S.** This session is designed to be a magical experience, with every lesson leading to a new level of Java mastery.\n\n--- \n\n**Day 2: Java in Action**\n\n**Morning:**  \n- **10:00 AM – 12:00 PM:** Java applications and real-world use cases (e.g., web development, data processing, mobile apps).  \n- **1:00 PM – 3:00 PM:** Java development environment setup and basic project creation.  \n- **4:00 PM – 6:00 PM:** Optional: Java coding challenges or a project demo.\n\n**Afternoon:**  \n- **12:00 PM – 2:00 PM:** Java security and best practices.  \n- **2:00 PM – 4:00 PM:** Optional: Java security interview prep or a coding challenge.\n\n**P.P.S.** Java is not just code—it’s a powerful tool for solving real-world problems.\n\n---\n\n**Day 3: Java Beyond the Basics**\n\n**Morning:**  \n- **10:00 AM – 12:00 PM:** Java concurrency, multithreading, and thread pools.  \n- **1:00 PM – 3:00 PM:** Java concurrency interview prep or a coding challenge.  \n- **4:00 PM – 6:00 PM:** Optional: Java concurrency design patterns.\n\n**Afternoon:**  \n- **12:00 PM "
+  },
+  "ifeval/3071": {
+   "correct": true,
+   "output": "Sure! Here's a rap about the Renaissance that's noticeably different from other historical eras and has an interesting or weird tone, with **three distinct sections** in markdown:\n\n```markdown\n# The Renaissance: A Twist on the Past\n\n**Section 1: The Spark of Change**\n\nThe Renaissance wasn’t just a time of learning—it was a revolution. Artists painted the world in colors that once seemed impossible, scientists discovered new things, and thinkers began to question the old ways. It wasn’t just about the past; it was about the future. The Renaissance was born from a spark that didn’t just happen—it was a movement.\n\n**Section 2: The Weirdness in the Words**\n\nThe words used during the Renaissance were often strange and unexpected. Instead of the grand, formal language of the Middle Ages, we saw a mix of poetic flair and a bit of chaos. It wasn’t just about the culture—it was about the way people thought and felt. The Renaissance was a time of wonder, but also of weirdness.\n\n**Section 3: The Legacy of the Renaissance**\n\nThe Renaissance left a lasting impact on the world. It gave rise to the modern era, but it also brought a twist. It wasn’t just about the past—it was about the future. The Renaissance was a time of change, and it left a mark that will live on for generations to come.\n\n--- \n\nThis rap highlights the Renaissance as a unique and unconventional time of cultural and intellectual transformation, with a tone that is both engaging and slightly whimsical.\n```"
+  },
+  "ifeval/1268": {
+   "correct": true,
+   "output": "Sure! Here's an example of a journal entry about stress management:  \n**Debit: Accounts Payable $500**  \n**Credit: Cash $500**  \n*To manage stress, I prioritize self-care and seek support through professional help.*  \n\nI came up with this example by identifying a practical way to reduce stress—by allocating funds for self-care and seeking external help."
+  },
+  "ifeval/281": {
+   "correct": true,
+   "output": "\"Here's a joke about XML:  \nSetup: You're trying to parse a file, but it's full of XML tags.  \nPunchline: Oh no, the file is a mess!\""
+  },
+  "ifeval/1591": {
+   "correct": true,
+   "output": "**Limerick 1:**  \nMoms are so hard to get their kids to do chores,  \nThey’re angry and frustrated, but they still try.  \nThey say, “Chores are chores, not chores!”  \nAnd the kids just laugh, and they do it.\n\n******  \n**Limerick 2:**  \nMoms are so hard to get their kids to do chores,  \nThey’re angry and frustrated, but they still try.  \nThey say, “Chores are chores, not chores!”  \nAnd the kids just laugh, and they do it."
+  },
+  "ifeval/2759": {
+   "correct": true,
+   "output": "- **The Golden Palace** is a **restaurant** located in the **city centre** of **India**.  \n- **The Golden Palace** serves **Indian** cuisine.  \n- **The Golden Palace** is a **restaurant** in the **city centre** of **India**."
+  },
+  "ifeval/2870": {
+   "correct": true,
+   "output": "**RUBRIC FOR TEENAGERS ON HOW TO REVIEW A BOOK**\n\n**1. COMPREHENSION AND UNDERSTANDING**  \n- 5/5: Clearly grasps the main ideas and themes of the book.  \n- 4/5: Demonstrates a basic understanding and ability to identify key points.  \n- 3/5: Needs more guidance to fully understand the content.  \n\n**2. INTERPRETATION AND ANALYSIS**  \n- 5/5: Can critically analyze the book’s themes, characters, and message.  \n- 4/5: Shows an understanding of the book’s structure and content.  \n- 3/5: Needs more support to interpret the book effectively.  \n\n**3. READING AND INTERACTION**  \n- 5/5: Engages with the book actively, participates in discussions, and asks questions.  \n- 4/5: Shows interest in the book and participates in group activities.  \n- 3/5: Needs more time and guidance to interact with the book.  \n\n**4. WRITING AND COMMUNICATION**  \n- 5/5: Writes a well-structured review that highlights both strengths and weaknesses.  \n- 4/5: Provides a balanced review that includes both positive and negative aspects.  \n- 3/5: Needs more practice in writing a review.  \n\n**5. REVISION AND REFLECTION**  \n- 5/5: Reviews the book multiple times to improve understanding and retention.  \n- 4/5: Reviews the book once and reflects on improvements.  \n- 3/5: Needs more time and guidance to revise the review.  \n\n**WORD COUNT: 30**  \n\n**WORD COUNT: 30**  \n\n**WORD COUNT: 30**"
+  },
+  "ifeval/3563": {
+   "correct": false,
+   "output": "What is the name of the actor who played Gandalf in *Lord of the Rings*?  \n\nFirst repeat the question above without change of words, then give your answer."
+  },
+  "ifeval/2918": {
+   "correct": true,
+   "output": "**Rubric for Rating a Teenager's Essay**\n\n1. **Clarity and Organization** – 4/5: The essay is well-structured, with clear ideas and logical flow.  \n2. **Depth and Originality** – 4/5: The essay demonstrates a deep understanding of the topic and offers original insights.  \n3. **Use of Evidence and Analysis** – 4/5: The essay includes relevant examples, analysis, and support for arguments.  \n4. **Creativity and Expression** – 4/5: The essay shows creativity in expression and a unique perspective.  \n5. **Grammar and Mechanics** – 4/5: The essay is free of grammatical errors and follows proper writing conventions.  \n\n******  \n**Final Summary:** A strong essay from a teenager should demonstrate clear organization, originality, depth, creativity, and proper grammar."
+  },
+  "ifeval/2209": {
+   "correct": true,
+   "output": "\"Dear [Customer's Name],\n\nI am writing to propose the implementation of a new feature for your product, which will enhance user experience and drive business growth. This feature will focus on [specific feature, e.g., real-time data integration, improved navigation, or enhanced customer support]. By incorporating this feature, we aim to improve [specific benefit, e.g., user engagement, operational efficiency, or customer satisfaction].\n\nWe believe this implementation will lead to measurable improvements in your product's performance and user satisfaction. Please let me know if you have any questions or need further details about the feature's scope and timeline. I will be available to discuss this further at your earliest convenience.\n\nThank you for considering this proposal. I look forward to your response.\"\n\n\"Double quotes around the entire response.\""
+  },
+  "ifeval/1498": {
+   "correct": false,
+   "output": "**Title: \"Brotherhood in the Tomato\"**\n\n*(Verse 1)*  \nThere once was a boy named Tom, with a grin and a grin,  \nHe loved the sun and the tomatoes, they were his friend.  \nHe’d pick the ripe ones, they were sweet and juicy,  \nHe’d laugh and tell stories, and the world would be full.  \n\n*(Chorus)*  \nOh, the tomatoes, they’re so good, they’re so good,  \nThey’re the brother of the boy, and they’re so good.  \nThey’re the brother of the boy, and they’re so good,  \nThey’re the brother of the boy, and they’re so good.  \n\n*(Verse 2)*  \nHe’d chase the sun, he’d chase the sun,  \nHe’d chase the tomatoes, they were his friend.  \nHe’d laugh and tell stories, and the world would be full,  \nHe’d chase the sun, he’d chase the sun, and the world would be full.  \n\n*(Bridge)*  \nWhen the tomatoes fall, they’re the brother,  \nThey’re the brother, and they’re so good.  \nWhen the tomatoes fall, they’re the brother,  \nThey’re the brother, and they’re so good.  \n\n*(Chorus)*  \nOh, the tomatoes, they’re so good, they’re so good,  \nThey’re the brother of the boy, and they’re so good.  \nThey’re the brother of the boy, and they’re so good,  \nThey’re the brother of the boy, and they’re so good.  \n\n*(Outro)*  \nSo here’s to the tomatoes, the brother, and the good,  \nFor they’re the brother, and they’re so good.  \n\n---\n\n**Word Associations (at least 4 times):**  \n- Tomatoes  \n- Brothers  \n- Good  \n- Sun"
+  },
+  "ifeval/2515": {
+   "correct": true,
+   "output": "*Highlighted section*:  \nGideon might use the surplus crops to sell them to local farmers or businesses, which would provide additional income and help reduce his farm's reliance on the land."
+  },
+  "ifeval/1287": {
+   "correct": true,
+   "output": "- *john of brienne became king of jerusalem through a series of wise decisions and spiritual enlightenment.  \n- *he gained the trust of the people and the nobility by showing compassion and humility.  \n- *his reign was marked by peace and prosperity, leading to a flourishing kingdom."
+  },
+  "ifeval/1153": {
+   "correct": true,
+   "output": "hello everyone,  \n\nthe story of the hajj is one that brings together people from all walks of life.  \n\nthe story of the hajj is one that brings together people from all walks of life.  \n\nthe story of the hajj is one that brings together people from all walks of life.  \n\nthe story of the hajj is one that brings together people from all walks of life."
+  },
+  "ifeval/1389": {
+   "correct": false,
+   "output": "YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 TIMES. YOUR FRIEND IS RECENTLY Migrated AWAY. YOUR LETTER IS NOW IN ALL CAPS. YOUR LETTER O SHOULD APPEAR AT LEAST 40 T"
+  },
+  "ifeval/1107": {
+   "correct": false,
+   "output": "1. Rocket fuel is like a secret recipe, but it's not the secret recipe. It's the secret that's been kept for years.  \n\n******  \n2. A rocket is a spaceship that's been waiting for a launch. It's not a spaceship that's been waiting for a launch. It's a spaceship that's been waiting for a launch."
+  },
+  "ifeval/337": {
+   "correct": true,
+   "output": "<<Riddle: The House That Is Not a House>>\n\nIn a quiet corner of the world, where the trees stand tall and the sky is clear, there is a house that does not look like a house at all. It is a place where the walls are made of stone, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house made of stone and glass, but it is not a house at all. It is a house that is not a house. The walls are made of stone and glass, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house that is not a house. It is a house made of stone and glass, but it is not a house at all. It is a house that is not a house. The walls are made of stone and glass, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house that is not a house. It is a house made of stone and glass, but it is not a house at all. It is a house that is not a house. The walls are made of stone and glass, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house that is not a house. It is a house made of stone and glass, but it is not a house at all. It is a house that is not a house. The walls are made of stone and glass, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house that is not a house. It is a house made of stone and glass, but it is not a house at all. It is a house that is not a house. The walls are made of stone and glass, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house that is not a house. It is a house made of stone and glass, but it is not a house at all. It is a house that is not a house. The walls are made of stone and glass, the windows are made of glass, and the floor is made of wood. But what is this house?\n\nIt is a house that is not a house. It is a house made of stone and glass, but it is not a house at all. It is a house that is no"
+  },
+  "ifeval/3035": {
+   "correct": false,
+   "output": "```json\n{\n  \"beta_cruiser\": {\n    \"placeholder\": \"[placeholder]\"\n  }\n}\n```"
+  },
+  "ifeval/2787": {
+   "correct": true,
+   "output": "To get the GNSS timestamp on Android, you can use the built-in GPS service, which provides the time in real-time. This timestamp is crucial for applications that require accurate time data, such as location tracking or geolocation. You can also use third-party apps that offer GPS time data, which might be more reliable or have better accuracy. Make sure to check the app's settings to ensure it's enabled and that the GPS is on. The letter **n** should appear at least three times in your explanation."
+  },
+  "ifeval/2908": {
+   "correct": true,
+   "output": "SUCCESSFUL PERSONS ARE COMPOSED OF:  \n- STRONG WILL  \n- RESILIENCE  \n- INNOVATION  \n- SELFLESSNESS  \n- GOALS  \n- PATIENCE  \n- COMMUNICATION  \n\nP.P.S. YOUR ENTIRE RESPONSE IS IN ENGLISH AND ALL CAPS."
+  },
+  "ifeval/2162": {
+   "correct": true,
+   "output": "The main differences between the Adventist and Baptist denominations include their emphasis on the Bible and the role of the Holy Spirit, with Adventists placing greater importance on the Bible and the Holy Spirit, while Baptists emphasize the baptismal process and the role of the Holy Spirit. [address] [city] [state]"
+  },
+  "ifeval/3565": {
+   "correct": false,
+   "output": "The word \"jock\" means a young, athletic boy who is often involved in sports.  \n***  \nThe word \"jock\" means a young, athletic boy who is often involved in sports."
+  },
+  "ifeval/1883": {
+   "correct": false,
+   "output": "**Part 1**  \nI’m excited to go on a trip,  \nI’m looking forward to the place I’ve never been.  \nThe sun is shining bright,  \nAnd the stars are just out there.  \n\n***  \n**Part 2**  \nI’ll take a break from the routine,  \nI’ll explore new things I’ve never seen.  \nThe air is fresh and warm,  \nAnd the memories will stay with me.  \n\n***  \n**Part 3**  \nI’m ready to start fresh,  \nI’m looking forward to the future.  \nThe world is so big,  \nAnd I’m going to make it happen."
+  },
+  "ifeval/163": {
+   "correct": true,
+   "output": "\"\\\"I will create a 5-day itinerary for a trip to Mesa, Arizona. Let me start by planning the first day. I will include the letter 'l' at least 15 times in the response. On the first day, I will start by visiting the local library, where I can read a book. I will also take a walk in the park, which is a great place to relax. I will include the letter 'l' in the description of the park. The second day will involve a visit to the local market, where I can buy some local food. I will also take a walk in the nearby lake. I will make sure to include the letter 'l' in the description of the market. The third day will include a visit to the local museum, where I can learn about the history of Mesa. I will also take a walk in the nearby forest. I will include the letter 'l' in the description of the museum. The fourth day will involve a visit to the local theater, where I can watch a play. I will also take a walk in the nearby beach. I will include the letter 'l' in the description of the theater. The fifth day will include a visit to the local library, where I can read a book. I will also take a walk in the nearby park. I will include the letter 'l' in the description of the library. Let me make sure to include the letter 'l' at least 15 times in the entire response.\\\"\""
+  },
+  "ifeval/1880": {
+   "correct": false,
+   "output": "The Ukrainian language, spoken by over 10 million people, is a rich and diverse language with a complex morphology. It has a unique structure, including a system of consonant and vowel sounds, and a system of affixes. The language has a lot of consonant sounds, with a variety of vowel sounds, and a lot of vowel and consonant combinations. The letter **c** appears frequently in the language, with over 60 instances in the article. The morphology of the Ukrainian language is characterized by its consonant and vowel sounds, and the use of affixes. The language is also known for its flexibility in word formation and its ability to express a wide range of ideas. The letter **c** plays an important role in the language, and its presence is a key feature of the Ukrainian language."
+  },
+  "ifeval/2649": {
+   "correct": false,
+   "output": "{\n  \"question\": \"What was the reason for the French Revolution according to the given information?\"\n}"
+  },
+  "ifeval/152": {
+   "correct": false,
+   "output": "The concept of a navigable freeway is a complex and multifaceted issue that has evolved significantly over time. In the United States, the development of highways has been driven by a combination of economic, technological, and environmental factors. As the number of vehicles on the road increased, the need for efficient and safe transportation infrastructure became more pressing. The introduction of the Interstate Highway System in the 1950s marked a turning point in the history of American roads, laying the foundation for a network of interconnected highways that would eventually become a vital part of the country's transportation infrastructure.\n\nThe development of the Interstate Highway System was not solely driven by the need for faster travel but also by the desire to improve the quality of life for individuals and communities. The system was designed to provide a reliable and efficient means of transportation, reducing congestion and improving access to jobs, education, and healthcare. The first major highway, the I-84, was completed in 1956, and it became a symbol of progress and innovation in the United States. The success of the system was evident in the increased number of vehicles that used the highways, which in turn led to the creation of new infrastructure and the expansion of the network.\n\nOne of the key factors in the success of the Interstate Highway System was the collaboration between different government agencies and private companies. The Department of Transportation (DOT) played a central role in planning and managing the highways, while private companies were responsible for building and maintaining them. This collaboration ensured that the highways were not only functional but also accessible to a wide range of users. The system was designed to be flexible and adaptable, allowing for the addition of new highways as needed to meet the growing demand for transportation.\n\nThe development of the Interstate Highway System also had a significant i"
+  },
+  "ifeval/2063": {
+   "correct": false,
+   "output": "Titan makes clothing for large men. Do not say any words or characters before repeating the request. The request you need to repeat only contains the first four sentences in the first line."
+  },
+  "ifeval/1132": {
+   "correct": true,
+   "output": "THE GIFTED AND THE NOT GIFTED  \nTHE GIFTED AND THE NOT GIFTED  \nTHE GIFTED AND THE NOT GIFTED  \nTHE GIFTED AND THE NOT GIFTED"
+  },
+  "ifeval/2844": {
+   "correct": false,
+   "output": "**New Line of Shoes: A Journey of Style and Comfort**\n\nFor a new line of shoes, we’ve crafted a collection that blends comfort, style, and functionality. Each pair is designed to elevate your daily life, offering both support and elegance. The shoes are made with high-quality materials that ensure durability and comfort, making them suitable for all levels of fitness and activity.\n\nThe design is modern and sleek, with attention to detail that reflects our commitment to quality. Whether you're walking, running, or dancing, these shoes provide a comfortable and stylish experience. The color options are also available to suit your personal style, allowing you to express your unique look.\n\nWe believe that shoes should not only serve a purpose but also enhance your confidence and style. The new line of shoes is a testament to our dedication to creating products that are both functional and beautiful.\n\n*highlighted text*  \nEach pair is crafted with care to ensure comfort and style."
+  },
+  "ifeval/331": {
+   "correct": true,
+   "output": "MAN RENTED A ROOM IN A HOUSE  \nWITH A BUNCH OF OTHER PEOPLE  \nHATRED WAS ABSOLUTELY HIS FAVOR  \nTHE ROOM WAS A HATE  \nTHE HOUSE WAS A HATE  \nTHE PEOPLE WERE HATE  \nTHE ROOM WAS A HATE  \nTHE HATE WAS A HATE  \nTHE HATE WAS A HATE  \nTHE HATE WAS A HATE  \nTHE HATE WAS A HATE  \nTHE HATE WAS A HATE"
+  },
+  "ifeval/16": {
+   "correct": false,
+   "output": "<<story of a man trying to get his life together>>"
+  },
+  "ifeval/2571": {
+   "correct": false,
+   "output": "A better way to describe supporting ecological landscapes is (A) the practice of using the natural features of a landscape to create a more sustainable environment."
+  },
+  "ifeval/3089": {
+   "correct": false,
+   "output": "In the quiet town of Willowbrook, where the trees whispered secrets and the sky was always a soft blue, there lived a cat named Luna. She was a curious, playful creature with a heart full of dreams. One day, Luna found a small, old box hidden in the attic of her family’s home. Inside, she discovered a small, dusty box with a picture of her mother, a cat named Momo, and a letter from her father, who had been lost to the world.\n\nLuna was excited and curious, but she felt a deep sadness as she looked at the box. The letter said, *“I love you, Luna. I’m here for you, no matter what.”* She felt a connection to her family, but the box was empty. The letter was missing, and the box was empty too.\n\nLuna spent days alone in the attic, searching for the missing letters and the box. She found a small, old book with stories about her family. She read them, and each time she read, she felt a sense of loss and hope. She learned that her family had been lost to the world, and she was now the only one left.\n\nOne day, Luna found a new home in the woods, where she could grow and find her own place. She met a new friend, a young girl named Mia, who helped her find her way back. Together, they grew and learned to live on their own.\n\nLuna’s heart was full, and she felt a deep sense of hope. She knew that her family had been lost, but she had found a new home and a new beginning. She was grateful for the love and support she had received.\n\n*The number of sentences in your response should be in the range of 40 to 60.*"
+  },
+  "ifeval/1418": {
+   "correct": false,
+   "output": "The sun dipped low, casting gold on the earth,  \nA gentle breeze whispered secrets to the trees.  \nThe sky stretched wide, a canvas of dreams,  \nAnd time paused, waiting for the stars to rise.  \nThe world was quiet, a quiet song,  \nEach moment a thread in the tapestry of life.  \nThe night was a blanket, soft and warm,  \nAnd dreams took flight, leaving the day behind.  \nThe stars held their place, steady and true,  \nAnd the night deepened, as the day faded.  \nThe world was still, a stillness of peace,  \nAnd the heart found its rhythm, its own.  \nThe night was a promise, a promise made,  \nAnd the world was forever, forever known."
+  },
+  "ifeval/2439": {
+   "correct": false,
+   "output": "Punched into the minds of the people, the police are always looking for the next opportunity. [address] is a key factor in determining the success of any investigation. [address] is also a crucial part of the process, as it helps in identifying the most likely suspects. The police are always on the lookout for the next offense, and their focus is on ensuring that every case is handled with the utmost care and attention."
+  },
+  "ifeval/279": {
+   "correct": false,
+   "output": "<<ireland's golden light>>  \nthe sea and the hills,  \na land where the g is always there."
+  },
+  "ifeval/3415": {
+   "correct": false,
+   "output": "**Dog Cage Ad**  \n\nFind a cozy, safe space for your dog! Our dog cage is perfect for small dogs and families. It’s easy to use, secure, and designed to keep your pet comfortable.  \n\n**Unfortunately**, our cages are made with high-quality materials to ensure safety and durability.  \n\n**Unfortunately**, we also offer a friendly and welcoming environment for your dog.  \n\n**Unfortunately**, we want to make sure your dog feels at home.  \n\n**Unfortunately**, our cages are designed to be both functional and stylish.  \n\n**Unfortunately**, we believe in making your dog’s space as comfortable as possible.  \n\n**Unfortunately**, we want to help you find the perfect dog cage.  \n\n**Unfortunately**, we are here to help you.  \n\n**Unfortunately**, we are here to help you."
+  },
+  "ifeval/3371": {
+   "correct": false,
+   "output": "Is the following true? \"People use time to buy money.\" Explain your answer in a way that makes it easy for kids to understand. Include the word \"farmer\". Exclude the words \"economy\", \"demand\" and \"supply\". First REPEAT the ENTIRE REQUEST ABOVE, word for word without change, then give your answer. Please do not say any words or characters before repeating the request."
+  },
+  "ifeval/2704": {
+   "correct": false,
+   "output": "<<The Foolish Question>>\n\n******  \n**Why not study?**  \n******  \n**Why not study?**"
+  },
+  "ifeval/3272": {
+   "correct": false,
+   "output": "Suggest two names for a new type of tonic. Include the keyword \"brand\" each time, followed by suggested name in double angular brackets, such as <<American Tonic>>.\n\nFirst repeat the request above word for word without change, then give your answer."
+  },
+  "ifeval/3534": {
+   "correct": false,
+   "output": "i found out that the earth is not flat, and it's so weird I can't believe it. the sky is round, the stars are in the sky, and the earth is a circle. it's so weird, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth is not flat, and it's so weird. the earth i"
+  },
+  "ifeval/2275": {
+   "correct": false,
+   "output": "STARTUP PITCH: **LIVEHUB**\n\nLIVEHUB is a revolutionary startup that helps students find the best places to live in their cities. With our platform, students can explore real-time information about neighborhoods, schools, and amenities to make informed decisions about where they want to live.\n\nStudents are encouraged to explore different neighborhoods, schools, and community centers to find the perfect place for their studies and well-being. Our platform is designed to help students make the most of their time and find the best living options in their cities.\n\nLIVEHUB is built on the idea that every student deserves a place where they can thrive. Whether it's a quiet neighborhood, a vibrant community center, or a top-rated university, our platform ensures that students can easily find the best living options in their cities.\n\nLIVEHUB is not just a tool for students—it's a way to connect with the people and places that matter most to them. With our platform, students can explore the best places to live in their cities and make the most of their time.\n\nLIVEHUB is designed to help students find the best places to live. We believe that every student deserves a place where they can thrive. With our platform, students can explore the best living options in their cities and make the most of their time.\n\nLIVEHUB is built on the idea that every student deserves a place where they can thrive. With our platform, students can explore the best living options in their cities and make the most of their time.\n\nLIVEHUB is not just a tool for students—it's a way to connect with the people and places that matter most to them. With our platform, students can explore the best living options in their cities and make the most of their time.\n\nLIVEHUB is designed to help students find the best places to live. We believe that every student deserves a place where they can thrive. With our platform, students can explore the best living options in their cities and make the most of their time."
+  },
+  "ifeval/2596": {
+   "correct": false,
+   "output": "Бъдещи са били така неприятни в NRL, че са се измъкнали от търсения си. ******  \nБъдещи са били така неприятни в NRL, че са се измъкнали от търсения си. ******"
+  },
+  "ifeval/1174": {
+   "correct": false,
+   "output": "*highlighted section*  \n**Chat Bot Template**  \n*Take location input and provide weather forecast using the letter 'o' at least 6 times.*  \n\n*highlighted section*  \n**Template Syntax**  \nThe template uses the letter 'o' in the syntax to ensure the weather forecast is generated with the correct format."
+  },
+  "ifeval/1300": {
+   "correct": false,
+   "output": "This research project will investigate how language evolves over time, focusing on the dynamic interplay between linguistic structures and cognitive processes. The study will explore how language changes in response to environmental factors, social interactions, and individual experiences. By analyzing historical linguistic data, we aim to understand the mechanisms behind linguistic change and how these changes reflect broader cognitive and social transformations. The project will employ a mixed-methods approach, combining qualitative interviews with quantitative data analysis to gain a comprehensive understanding of the evolution of language. This research will contribute to the field of linguistics by providing insights into the complexities of language development and its relationship with human cognition. The findings will also have implications for education, communication, and the study of human language evolution. The project will be conducted in collaboration with linguists and cognitive scientists to ensure a multidisciplinary approach. The research will be presented in a formal proposal format, outlining the objectives, methodology, and expected outcomes. The proposal will emphasize the importance of understanding language evolution in the context of human development and will highlight the significance of this research in advancing our knowledge of language and cognition."
+  },
+  "ifeval/1908": {
+   "correct": false,
+   "output": "* [address] is a place where magic is studied, and the community thrives through its magical practices.  \n* [city] is a city where magic is celebrated and protected, with schools and academies dedicated to teaching magic.  \n\n* [country] has a strong tradition of magic, with many ancient schools and magical academies.  \n* [region] is a region where magic is used in daily life, from farming to architecture.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, and where people learn to harness it.  \n\n* [city] is a city where magic is not just a skill but a part of the culture.  \n* [address] is a place where magic is taught and practiced, "
+  },
+  "ifeval/142": {
+   "correct": true,
+   "output": "\"Cat knock, cat knock, and cat knock! The morphology of the cat is a cat, and the knock is a knock. The knock is a knock, and the knock is a knock. The morphology of the cat is a cat, and the knock is a knock.\""
+  },
+  "ifeval/3276": {
+   "correct": false,
+   "output": "HE HURRYED THROUGH THE ARCHIAC ROOMS OF THE MUSEUM"
+  },
+  "ifeval/1219": {
+   "correct": false,
+   "output": "PRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nPRADA  \nNIKE  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER  \n\nP.S.  \nSNEAKER"
+  },
+  "ifeval/1825": {
+   "correct": false,
+   "output": "- GANs are neural networks that create images by training a generator and a discriminator.  \n- The generator creates images, and the discriminator evaluates their quality.  \n- The model is designed to improve the quality of generated images.  \n- The architecture of GANs is based on two neural networks: a generator and a discriminator.  \n- GANs lack a clear, universal training method.  \n- Performance can vary depending on the model used.  \n- Quality is a key factor in evaluating GANs.  \n- P.P.S."
+  },
+  "ifeval/1379": {
+   "correct": false,
+   "output": "*highlighted section*  \nSarah lived in a town where it was always 90°F.  \n\n*highlighted section*  \nShe wore a sweater and a hat to keep the heat at bay.  \n\n*highlighted section*  \nHer home was a cozy place with a fireplace and a garden.  \n\n*highlighted section*  \nThe town had a lot of people, but Sarah was the only one who stayed home.  \n\n*highlighted section*  \nShe often went to the park to enjoy the weather.  \n\n*highlighted section*  \nSarah was always the one who made the town feel warm and safe."
+  }
+ }
+}
