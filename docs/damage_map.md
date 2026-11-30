@@ -58,6 +58,13 @@ pool, so damage per capability maps directly to an allocation of recovery data.
 - The first 680-question suite is `data/eval_suite_v1.jsonl`; its results are in `results/eval_v1/`. Do not mix
   the two.
 
+## Collapse rule
+
+Levels of a method are evaluated from low to high. Once a level has collapsed (mean `kept` over the 7 capabilities
+below 0.3), the higher levels of that method are skipped and listed in `results/eval/<model>/skipped.json`: a
+collapsed model pruned further says nothing new. Example: Qwen3-1.7B at 20% width drops MMLU and ARC to chance and
+math, calculation and code to about 0.
+
 ## Damage measure
 
 - **kept** (main measure): of the items the dense model answers correctly, the fraction the pruned model still

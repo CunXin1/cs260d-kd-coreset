@@ -132,6 +132,10 @@ for name in PRUNED_MODELS:
         if method != "dense":
             k = kept(name, method, t)
             lines.append("| ↳ kept | " + " | ".join(f"{k[a]:.2f}" for a in AXES) + f" | {np.nanmean(list(k.values())):.3f} |")
+    skipped = EVAL / name.replace("/", "__") / "skipped.json"
+    if skipped.exists():
+        lines += ["", "Not evaluated (a lower level already collapsed): " + ", ".join(
+            f"{t} ({why})" for t, why in json.loads(skipped.read_text(encoding="utf-8")).items())]
     lines.append("")
 
 # overview: one radar per model at the matched 20% level
