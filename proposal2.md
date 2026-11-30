@@ -23,7 +23,7 @@ Four families with different architectures and training recipes, all instruction
 | Ministral 3 (Mistral AI) | 3B, 8B (Instruct-2512, BF16 release) | Multimodal checkpoints (3.9B / 8.9B including the vision encoder). Apache-2.0 |
 
 - **One pruning implementation.** All four families use gated MLPs (gate / up / down projections), so a single implementation covers them.
-- **Multimodal checkpoints.** For Gemma 4 and Ministral 3 we prune and evaluate only the language model and leave the vision and audio encoders untouched.
+- **Multimodal checkpoints.** For Gemma 4 and Ministral 3 the main study prunes and evaluates only the language model and leaves the vision and audio encoders untouched. Section 2.6 studies what pruning does to vision.
 - **What the four families buy us.** They tell us whether a damage pattern is a property of scale or of a particular training recipe.
 - **Size axis for Gemma 4.** Its "effective" size differs from its stored size, so we report both and use effective size on the scaling axis.
 
@@ -56,6 +56,20 @@ We vary family, model size, keep ratio r, budget N ∈ {1k, 4k, 16k} prompts, Lo
 - Which capabilities come back first, and which never fully come back?
 - Where is the limit: at which keep ratio does LoRA recovery stop working, and does this limit move with size?
 - When does damage-aware allocation beat uniform data, and does the gap shrink as N grows?
+
+### 2.6 Extension: what does pruning do to vision-language models?
+Gemma 4 (E2B, E4B) and Ministral 3 (3B, 8B) are vision-language models: a vision encoder turns the image into tokens, and the language model reasons over them together with the text. This lets us ask how pruning affects seeing, not just text.
+- **Does pruning the language model hurt vision more than text?** We prune only the language model, as in 2.2, and compare the retained fraction on vision tasks with that on text tasks. Visual grounding may sit in the MLP channels that a text-only calibration set rates as unimportant. If so, calibrating on image–text data should change which channels survive.
+- **Which part is safer to prune?** We compare three settings at matched parameter savings: pruning the language model, pruning the vision encoder (MLP channels in its layers), and dropping visual tokens before they enter the language model.
+- **Which vision skills break first?**
+  - Hallucination: POPE.
+  - Reading text and charts in images: TextVQA, ChartQA, DocVQA.
+  - General visual question answering and reasoning: MMBench, MMMU.
+
+  Each skill gets its own entry in the damage map.
+- **Does text-only recovery bring vision back?** We recover the pruned model with the text-only pipeline of 2.3 and test whether vision recovers too. We then compare with a budget-matched mix of image–text answers from the dense model. If vision recovers from text alone, recovery is cheap. If it does not, the recovery data must match the modality, which is a direct data-selection result.
+
+Vision evaluation runs through lmms-eval. All four checkpoints fit on one RTX 4090 for inference. Yidian Chen runs this part in parallel with the text study.
 
 ## 3. Related work
 - **Pruning and recovery.** These methods recover on fixed data and do not ask which data to use or how much.
@@ -95,6 +109,7 @@ What we learned:
 | Dec 3 – 5 | Damage map for the 3–8B models; generate and store teacher answers and top-k probabilities |
 | Dec 5 – 9 | LoRA recovery grid: full grid on Qwen3 (size × keep ratio × budget × allocation), selected points on the other three families; denser grids on the school cluster if granted |
 | Dec 10 – 11 | Fit recovery curves, cross-family comparison, final report |
+| In parallel (Dec 1 – 9) | Vision extension (2.6, Yidian Chen): lmms-eval setup; vision damage map for Gemma 4 and Ministral 3; language-model vs. vision-encoder vs. visual-token pruning; text-only vs. image–text recovery |
 
 **Compute.** One RTX 4090 (24GB) covers:
 - the full damage map for all 11 models;
@@ -106,3 +121,4 @@ We are requesting time on the school cluster for denser recovery grids on the 8B
 **Risks and fallbacks.**
 - If LoRA cannot recover heavy pruning, that limit becomes a reported result, and we add full fine-tuning for the small models.
 - If time is short, we cut in this order: the head/layer pruning axis, then the recovery grids for Ministral 3 and Gemma 4. Their damage maps stay.
+- For the vision extension, the minimum deliverable is the vision damage map for language-model pruning. Vision-encoder and visual-token pruning, and image–text recovery, come after it.
