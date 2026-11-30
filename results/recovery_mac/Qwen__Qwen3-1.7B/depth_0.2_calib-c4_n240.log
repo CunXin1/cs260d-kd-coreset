@@ -1,0 +1,30 @@
+lm_eval is not installed: skipping the instruction-following category
+Qwen/Qwen3-1.7B on mps | depth 0.2 | 240 prompts | eval 240 items
+  teacher answers: 137 prompts with max 256 tokens (26.8 min)
+  teacher answers: 69 prompts with max 512 tokens (53.9 min)
+  teacher answers: 34 prompts with max 768 tokens (85.5 min)
+  teacher set: 189 of 240 kept in 94.9 min; {'kept/calculation': 31, 'kept/code': 30, 'kept/instruction': 29, 'kept/knowledge': 22, 'kept/language': 23, 'kept/math': 30, 'kept/reasoning': 24, 'truncated/calculation': 3, 'truncated/code': 5, 'truncated/instruction': 5, 'truncated/knowledge': 4, 'truncated/language': 1, 'truncated/reasoning': 3, 'wrong/calculation': 1, 'wrong/knowledge': 8, 'wrong/language': 10, 'wrong/math': 4, 'wrong/reasoning': 7}
+pruned: {'source': 'results/pruning/Qwen__Qwen3-1.7B/depth_0.2.json', 'removed_layers': [9, 12, 13, 14, 15, 25], 'total_params_M': 1418.6, 'lm_params_M': 1418.6, 'block_params_M': 1107.4, 'block_nonzero_M': 1107.4, 'live_layers': 22}
+  multiple choice: 120 items
+  generation (max 32 tokens, batch 16): 40 items
+  generation (max 512 tokens, batch 8): 80 items
+[pruned] knowledge=0.200  overall=0.167  reasoning=0.275  language=0.475  math=0.025  calculation=0.025  code=0.000
+[kl_before] {'mean': 1.3459, 'calculation': 1.2032, 'code': 1.003, 'instruction': 1.5538, 'knowledge': 1.6463, 'language': 1.514, 'math': 0.9621, 'reasoning': 1.7505}
+  step 10/48  kd loss 1.2342  lr 1.85e-04  (7.2 min)
+  step 20/48  kd loss 0.8997  lr 1.33e-04  (12.7 min)
+  step 30/48  kd loss 0.7601  lr 6.65e-05  (17.1 min)
+  step 40/48  kd loss 0.6574  lr 1.46e-05  (21.0 min)
+  step 48/48  kd loss 0.7193  lr 0.00e+00  (24.6 min)
+[kl_after] {'mean': 0.4817, 'calculation': 0.1752, 'code': 0.4544, 'instruction': 0.8068, 'knowledge': 0.5911, 'language': 0.5654, 'math': 0.2659, 'reasoning': 0.6085}
+  multiple choice: 120 items
+  generation (max 32 tokens, batch 16): 40 items
+  generation (max 512 tokens, batch 8): 80 items
+[recovered] knowledge=0.275  overall=0.325  reasoning=0.350  language=0.475  math=0.350  calculation=0.375  code=0.125
+done in 202.0 min -> /Users/jingyuhuang/Documents/UCLA/CS 260/cs260d-kd-coreset/results/recovery/Qwen__Qwen3-1.7B/depth_0.2_n240.json
+  knowledge    dense    0.7  pruned 0.200  recovered 0.275
+  overall      dense 0.7792  pruned 0.167  recovered 0.325
+  reasoning    dense  0.975  pruned 0.275  recovered 0.350
+  language     dense  0.575  pruned 0.475  recovered 0.475
+  math         dense  0.925  pruned 0.025  recovered 0.350
+  calculation  dense  0.875  pruned 0.025  recovered 0.375
+  code         dense  0.625  pruned 0.000  recovered 0.125

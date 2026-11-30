@@ -42,11 +42,14 @@ def score_mc(model, tok, item):
     pad = tok.pad_token_id if tok.pad_token_id is not None else 0
     x = torch.tensor([s + [pad] * (L - len(s)) for s in seqs], device=_device(model))
     mask = torch.tensor([[1] * len(s) + [0] * (L - len(s)) for s in seqs], device=x.device)
-    logp = model(input_ids=x, attention_mask=mask, use_cache=False).logits.float().log_softmax(-1)
+    logits = model(input_ids=x, attention_mask=mask, use_cache=False).logits
     lls = []
     for k, (n_ctx, n_cont) in enumerate(spans):
         tgt = x[k, n_ctx:n_ctx + n_cont]
-        ll = logp[k, n_ctx - 1:n_ctx - 1 + n_cont].gather(1, tgt[:, None]).sum().item()
+        # log-softmax only over the continuation (a full choices x L x vocab float copy is large), and index instead of
+        # gather: on Apple MPS (torch 2.11, macOS 14), gather with int64 indices over a 150k vocab aborts the process
+        logp = logits[k, n_ctx - 1:n_ctx - 1 + n_cont].float().log_softmax(-1)
+        ll = logp[torch.arange(n_cont, device=logp.device), tgt].sum().item()
         lls.append(ll / len(item["pairs"][k][1]) if item["norm"] else ll)
     pred = max(range(len(lls)), key=lls.__getitem__)
     return {"correct": pred == item["answer"], "pred": pred}

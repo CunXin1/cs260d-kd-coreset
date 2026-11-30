@@ -46,7 +46,8 @@ kdcore/eval/  suite.py (1,000-question suite, 7 categories x easy/medium/hard ->
 kdcore/recovery/  pool.py (recovery prompt pool -> data/recovery_pool.jsonl), teacher.py (dense model answers offline:
           answer ids + top-20 log-probs -> checkpoints/teacher/<model>/, resumable), train.py (LoRA on the live decoder
           linears, CE + optional top-k KL, finalize = merge and re-mask N:M; score_prompts = NLL gap + embedding),
-          allocate.py (capability damage from the damage map; uniform / proportional / highest_damage / coverage)
+          allocate.py (capability damage from the damage map; uniform / proportional / highest_damage / coverage);
+          teacher_mac.py + distill_mac.py: the Mac (MPS) recovery pilot, not used by recover.py
 kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
 scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_difficulty.py (language difficulty by
           dense-model agreement), run_eval.py, prune_all.py (6 models x GRID = 42 recipes), run_damage_map.py
@@ -58,7 +59,7 @@ scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_diffi
           log checkpoints/recovery_live.log), watch_recovery.py (live progress view),
           analyze_recovery.py (recovered fraction, curves, log-budget laws), measure_speed.py (idle-GPU speed,
           2:4 sparse kernels), compare_references.py (industrial children vs. parents), calib_ablation.py,
-          md_to_docx.py (summary.docx),
+          md_to_docx.py (summary.docx), run_recovery_mac.py (Mac recovery pilot -> results/recovery_mac/, see its README),
           run_prelim.py + oneshot_calibration.py (pilot)
 results/  pilot files; eval/<model>/<tag>.json (eval_v1/: the 680-question suite); pruning/<model>/<tag>.json; pruning_v1/ (first pruning version for the
           6 models: Block Influence depth, no width compensation, 15-45% grid); damage_map/
