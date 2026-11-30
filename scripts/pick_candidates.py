@@ -3,8 +3,9 @@
     python scripts/pick_candidates.py                       # -> results/damage_map/candidates.{json,md}, tradeoff.png
     python scripts/pick_candidates.py --keep 0.6 --min_keep 0.3
 
-accuracy-first  the most compressed setting whose mean kept (over the 7 capabilities) is at least --keep; if none
-                reaches it, the setting with the highest mean kept.
+accuracy-first  among width and depth settings (they really shrink the model; 2:4 zeros still take memory), the
+                most compressed one whose mean kept (over the 7 capabilities) is at least --keep; if none reaches it,
+                the one with the highest mean kept.
 speed-first     among depth and 2:4 settings (the ones that run faster), the one with the highest mean kept, if it
                 is at least --min_keep (not collapsed). Otherwise none, recorded with the reason.
 
@@ -58,11 +59,13 @@ for name in PRUNED_MODELS:
                          "block_params_M": stats.get("block_params_M"), "decode_tok_s": stats.get("decode_tok_s")})
     if not settings:
         continue
-    ok = [s for s in settings if s["mean_kept"] >= args.keep]
+    shrink = [s for s in settings if s["method"] in ("width", "depth")]
+    ok = [s for s in shrink if s["mean_kept"] >= args.keep]
     acc = (max(ok, key=lambda s: (s["removed"], s["mean_kept"])) if ok
-           else max(settings, key=lambda s: s["mean_kept"]))
+           else max(shrink, key=lambda s: s["mean_kept"]))
     acc_note = "" if ok else f"no setting keeps {args.keep:.0%}; best available"
-    fast = [s for s in settings if s["method"] in ("depth", "2:4") and s["mean_kept"] >= args.min_keep]
+    fast = [s for s in settings if s["method"] in ("depth", "2:4") and s["mean_kept"] >= args.min_keep
+            and s["tag"] != acc["tag"]]
     spd = max(fast, key=lambda s: s["mean_kept"]) if fast else None
     out[name] = {"accuracy_first": {**acc, "note": acc_note},
                  "speed_first": spd or {"note": f"every depth / 2:4 setting below {args.min_keep} mean kept"},
@@ -73,7 +76,7 @@ Path(args.out_dir).mkdir(parents=True, exist_ok=True)
 (Path(args.out_dir) / "candidates.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 
 lines = ["# Recovery candidates", "",
-         f"Accuracy-first: the most compressed setting with mean kept >= {args.keep}. Speed-first: the best depth or "
+         f"Accuracy-first: the most compressed width or depth setting with mean kept >= {args.keep}. Speed-first: the best depth or "
          f"2:4 setting with mean kept >= {args.min_keep}. Mean kept = average over the 7 capabilities of the share "
          "of the dense model's correct answers that the pruned model still gets right.", "",
          "| model | accuracy-first | mean kept | speed-first | mean kept |", "|---|---|---|---|---|"]

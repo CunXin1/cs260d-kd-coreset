@@ -1,0 +1,4415 @@
+{
+ "model": "google/gemma-4-E4B-it",
+ "method": "depth",
+ "target": 0.3,
+ "calib": "chat",
+ "weights": "bf16",
+ "pruning": {
+  "target": 0.3,
+  "removed_layers": [
+   3,
+   7,
+   10,
+   12,
+   18,
+   25,
+   32,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ]
+ },
+ "size": {
+  "total_params_M": 6741.6,
+  "lm_params_M": 6263.5,
+  "block_params_M": 2746.3,
+  "block_nonzero_M": 2746.3,
+  "live_layers": 29
+ },
+ "minutes": 1.8,
+ "summary": {
+  "knowledge": {
+   "all": {
+    "acc": 0.2286,
+    "n": 210
+   },
+   "easy": {
+    "acc": 0.2143,
+    "n": 70
+   },
+   "medium": {
+    "acc": 0.2857,
+    "n": 70
+   },
+   "hard": {
+    "acc": 0.1857,
+    "n": 70
+   }
+  },
+  "overall": {
+   "all": {
+    "acc": 0.18,
+    "n": 1000
+   }
+  },
+  "reasoning": {
+   "all": {
+    "acc": 0.2687,
+    "n": 160
+   },
+   "easy": {
+    "acc": 0.3,
+    "n": 60
+   },
+   "hard": {
+    "acc": 0.25,
+    "n": 100
+   }
+  },
+  "language": {
+   "all": {
+    "acc": 0.405,
+    "n": 200
+   },
+   "easy": {
+    "acc": 0.3,
+    "n": 50
+   },
+   "hard": {
+    "acc": 0.32,
+    "n": 50
+   },
+   "unlabeled": {
+    "acc": 0.5,
+    "n": 100
+   }
+  },
+  "math": {
+   "all": {
+    "acc": 0.01,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.0,
+    "n": 34
+   },
+   "medium": {
+    "acc": 0.0,
+    "n": 33
+   },
+   "hard": {
+    "acc": 0.0303,
+    "n": 33
+   }
+  },
+  "calculation": {
+   "all": {
+    "acc": 0.0,
+    "n": 150
+   },
+   "easy": {
+    "acc": 0.0,
+    "n": 50
+   },
+   "medium": {
+    "acc": 0.0,
+    "n": 50
+   },
+   "hard": {
+    "acc": 0.0,
+    "n": 50
+   }
+  },
+  "code": {
+   "all": {
+    "acc": 0.0,
+    "n": 100
+   },
+   "easy": {
+    "acc": 0.0,
+    "n": 36
+   },
+   "medium": {
+    "acc": 0.0,
+    "n": 32
+   },
+   "hard": {
+    "acc": 0.0,
+    "n": 32
+   }
+  },
+  "instruction": {
+   "all": {
+    "acc": 0.0875,
+    "n": 80
+   },
+   "easy": {
+    "acc": 0.2593,
+    "n": 27
+   },
+   "medium": {
+    "acc": 0.0,
+    "n": 27
+   },
+   "hard": {
+    "acc": 0.0,
+    "n": 26
+   }
+  }
+ },
+ "items": {
+  "mmlu/2808": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3812": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/4473": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2082": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4792": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3390": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5608": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4122": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5822": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6002": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3629": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/5244": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3020": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/3239": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4656": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/2961": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3750": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/4274": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2316": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/4747": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3367": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/5549": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3943": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/5710": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5876": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3593": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/5185": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3068": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3219": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/4693": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2748": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3650": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/4318": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/2133": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/4798": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3395": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5443": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/4045": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/5770": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/5984": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3453": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/5385": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3103": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/3242": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/4550": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2680": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3659": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4306": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2199": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4744": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3319": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5574": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4155": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/5816": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/6027": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3541": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/4989": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/3095": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3266": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4568": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2744": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/3769": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4433": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2323": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/4805": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/3414": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/5552": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/4172": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5648": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/5939": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/7152": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/10204": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/6460": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/86": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/6655": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/8176": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2522": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/6736": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/2606": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/1537": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/9652": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/7713": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/150": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/13995": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/13208": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/7299": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1840": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/6171": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1775": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/6326": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/6872": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/9801": {
+   "correct": true,
+   "pred": 3
+  },
+  "mmlu/6954": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/389": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/2001": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/13748": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/13425": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/13671": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/13083": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/616": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/348": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/8526": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/7175": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/10153": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6502": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/88": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/6606": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/8470": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/2489": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6714": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/2601": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1556": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/9607": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/8106": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/222": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/13932": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/13313": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/7369": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/1877": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/6272": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1641": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/6357": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/6910": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/9828": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/7027": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/443": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1979": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/13841": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/13423": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/13663": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/13107": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/668": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/309": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/9199": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/7096": {
+   "correct": false,
+   "pred": 3
+  },
+  "mmlu/10089": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/6503": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/62": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/6660": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/8484": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/951": {
+   "correct": true,
+   "pred": 2
+  },
+  "mmlu/1425": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/11483": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1107": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/12283": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/10613": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/1076": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/12584": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/822": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1264": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/930": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1462": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/11467": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/1119": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/12324": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/10390": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1066": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12748": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/843": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1354": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/926": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/1443": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/11833": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1144": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12351": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/10627": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1084": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/12958": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/816": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1217": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/913": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1446": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12138": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1180": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/12253": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/10353": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1000": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/12694": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/805": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1295": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/961": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1405": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/11658": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/1108": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/12434": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/10451": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1093": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12954": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/771": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1213": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/922": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1375": {
+   "correct": false,
+   "pred": 2
+  },
+  "mmlu/11931": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1147": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12381": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/10629": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1080": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12875": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/754": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1328": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/912": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1451": {
+   "correct": true,
+   "pred": 0
+  },
+  "mmlu/10647": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/1150": {
+   "correct": false,
+   "pred": 1
+  },
+  "mmlu/12359": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/10432": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1023": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/12877": {
+   "correct": true,
+   "pred": 1
+  },
+  "mmlu/818": {
+   "correct": false,
+   "pred": 0
+  },
+  "mmlu/1356": {
+   "correct": false,
+   "pred": 1
+  },
+  "arc/MCAS_2010_8_12003": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_409065": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7239698": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2015_8_33": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7008453": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_417461": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_415338": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_190190": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/AIMS_2009_4_13": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/AKDE&ED_2012_8_15": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_416539": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7106785": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2014_5_13": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_186568": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7220010": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_405020": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_407444": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2011_5_6": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7071610": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7122500": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_404987": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_405953": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_415412": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_401659": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_416135": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_179113": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MDSA_2011_8_13": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2014_5_6": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/CSZ40385": {
+   "correct": true,
+   "pred": 1
+  },
+  "arc/Mercury_403937": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7221445": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7037380": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2010_8_18": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7034773": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7264180": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_1999_4_25": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2013_8_29418": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_185500": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7029855": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2015_8_24": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2015_8_6": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/OHAT_2010_8_29": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7141733": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7200568": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_405940": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7077578": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_415078": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7162803": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/LEAP__4_10226": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7214620": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/VASoL_2009_5_3": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/MCAS_2000_8_23": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/MDSA_2013_8_33": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400836": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/LEAP__7_10342": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/AKDE&ED_2012_4_48": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_406840": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2010_8_8": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2002_8_14": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7109690": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7018270": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_401523": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7230090": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_416646": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_417137": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_406482": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2014_8_16": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_401656": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7271513": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_401375": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7034808": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_401162": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_405950": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/OHAT_2010_8_35": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/ACTAAP_2012_7_9": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/AKDE&ED_2008_8_53": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_407247": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_415082": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_LBS10814": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NAEP_2000_4_S12+3": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7192798": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7024395": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7175875": {
+   "correct": true,
+   "pred": 2
+  },
+  "arc/Mercury_7171728": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_184975": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/LEAP__7_10339": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_416168": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400133": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7230318": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2013_8_10": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2008_7_4": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7131530": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2014_7_13": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_417128": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/CSZ10358": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/LEAP__7_10352": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7270165": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7064575": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2004_9_15-v1": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7212888": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_LBS10597": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7210123": {
+   "correct": false,
+   "pred": 1
+  },
+  "arc/TIMSS_2003_8_pg87": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400853": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7221043": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_401278": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_405481": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_403930": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_410971": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400057": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_416683": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7122640": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_189053": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_405710": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7222600": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/VASoL_2009_3_22": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_408872": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7168053": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_401585": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7108868": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MDSA_2008_8_27": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2015_4_5": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/AIMS_2008_8_6": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7159285": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7166425": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7086608": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_405341": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_407262": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7058135": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_402103": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_402638": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7159303": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_406836": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_416230": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/NYSEDREGENTS_2008_8_5": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/TIMSS_2011_8_pg102": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7212993": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7190120": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_402257": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7009993": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/ACTAAP_2011_5_16": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/ACTAAP_2010_5_1": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7086660": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/VASoL_2009_3_12": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7082023": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7222530": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7206395": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_SC_400701": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/MEA_2010_8_1": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_7210473": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7234378": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_7210245": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_416379": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/MCAS_1999_4_27": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_SC_LBS10902": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2004_8_3": {
+   "correct": true,
+   "pred": 0
+  },
+  "arc/Mercury_412774": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/Mercury_409114": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/MCAS_2005_5_34": {
+   "correct": false,
+   "pred": 0
+  },
+  "arc/LEAP_2002_4_10247": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/1425": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/41525": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/36056": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/17024": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/32774": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/46709": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/30181": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/45530": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/12764": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/49222": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/27637": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/6145": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/28705": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/4225": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/38145": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/16438": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/43627": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/36288": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/9731": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/12379": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/47241": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/45461": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/47177": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/17982": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/9985": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/9639": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/36548": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/35059": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/13613": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/23620": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/28828": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/18717": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/27100": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/28612": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/24662": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/4343": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/45611": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/42275": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/23453": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/12852": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/38529": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/17749": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/50557": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/45986": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/38562": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/18787": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/7536": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/8455": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/22107": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/12522": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/3174": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/28699": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/17351": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/33060": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/48624": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/20103": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/5301": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/49834": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/47869": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/42293": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/28775": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/41805": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/28227": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/46899": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/36315": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/15210": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/10666": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/8173": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/1622": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/28253": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/16265": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/3555": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/41637": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/40655": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/22293": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/29547": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/18882": {
+   "correct": true,
+   "pred": 2
+  },
+  "hellaswag/48945": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/47650": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/21042": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/36353": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/49578": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/11810": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/44091": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/49157": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/18150": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/39516": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/4770": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/44746": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/27137": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/616": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/44115": {
+   "correct": false,
+   "pred": 1
+  },
+  "hellaswag/37364": {
+   "correct": true,
+   "pred": 3
+  },
+  "hellaswag/16717": {
+   "correct": true,
+   "pred": 0
+  },
+  "hellaswag/6778": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/14916": {
+   "correct": false,
+   "pred": 3
+  },
+  "hellaswag/33294": {
+   "correct": false,
+   "pred": 2
+  },
+  "hellaswag/21828": {
+   "correct": true,
+   "pred": 1
+  },
+  "hellaswag/185": {
+   "correct": false,
+   "pred": 0
+  },
+  "hellaswag/4089": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1223": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1043": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/855": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/807": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/261": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1003": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/583": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/575": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/831": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/567": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/685": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1162": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/288": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/840": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/637": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1123": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/691": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/801": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/416": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/214": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/560": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/622": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/181": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/199": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/160": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/30": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/991": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/485": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/1221": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/843": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1071": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1006": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/52": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/880": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/300": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1220": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/836": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/112": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/204": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/467": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/231": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1207": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/693": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/450": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/303": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/91": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/797": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/834": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/253": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/361": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/719": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/84": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/714": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/782": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/145": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/904": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/1244": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/189": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1193": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/1160": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/937": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/321": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/887": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1149": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/921": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1243": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/266": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/526": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/17": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/850": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/1110": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/1083": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/519": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/460": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/48": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/667": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/589": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/171": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/795": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/65": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/514": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/586": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/206": {
+   "correct": false,
+   "pred": 1
+  },
+  "winogrande/778": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/943": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/1127": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/386": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/174": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/146": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/391": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1000": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/104": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/452": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/925": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/1047": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/35": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/469": {
+   "correct": false,
+   "pred": 0
+  },
+  "winogrande/928": {
+   "correct": true,
+   "pred": 1
+  },
+  "winogrande/284": {
+   "correct": true,
+   "pred": 0
+  },
+  "winogrande/1248": {
+   "correct": false,
+   "pred": 1
+  },
+  "arithmetic/single_digit_three_ops/1508": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/single_digit_three_ops/980": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/373": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/657": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/1590": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/78": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/1272": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/single_digit_three_ops/150": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit confusing, but I can help you with the same question."
+  },
+  "arithmetic/single_digit_three_ops/1509": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/460": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/single_digit_three_ops/1742": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/single_digit_three_ops/687": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/single_digit_three_ops/617": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very confusing and not related to the topic. I don't know what you are referring to."
+  },
+  "arithmetic/single_digit_three_ops/583": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit confusing, but I can help you with the same question."
+  },
+  "arithmetic/single_digit_three_ops/380": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/1541": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/254": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the same context."
+  },
+  "arithmetic/single_digit_three_ops/1360": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1231": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1906": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/227": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1750": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1019": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1104": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1652": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is not enough for I give you the same number."
+  },
+  "arithmetic/two_digit_addition/60": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific context or a specific number, I will not be able to help you with that."
+  },
+  "arithmetic/two_digit_addition/527": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1217": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific number, I will just give you the number."
+  },
+  "arithmetic/two_digit_addition/1147": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/876": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1174": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1029": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/548": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_addition/1088": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1790": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/892": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/117": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/345": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1493": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/57": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a joke, but I don't have enough information."
+  },
+  "arithmetic/two_digit_subtraction/509": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1240": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/606": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/592": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a joke, but I don't have enough information."
+  },
+  "arithmetic/two_digit_subtraction/589": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1466": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1794": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1955": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/51": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_subtraction/1023": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/79": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the topic."
+  },
+  "arithmetic/two_digit_multiplication/699": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/333": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1648": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1688": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1682": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is not enough for I give you the same number."
+  },
+  "arithmetic/two_digit_multiplication/1791": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is not enough for I give you the same number."
+  },
+  "arithmetic/two_digit_multiplication/1838": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/132": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/two_digit_multiplication/1138": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/733": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1280": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a joke, but I don't have enough information."
+  },
+  "arithmetic/two_digit_multiplication/964": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1761": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the number."
+  },
+  "arithmetic/two_digit_multiplication/955": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1599": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/1114": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/two_digit_multiplication/564": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/five_digit_addition/899": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/five_digit_addition/507": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information."
+  },
+  "arithmetic/five_digit_addition/1803": {
+   "correct": false,
+   "pred": null,
+   "output": "I don't see any way to do this. I don't have any way to do this."
+  },
+  "arithmetic/five_digit_addition/318": {
+   "correct": false,
+   "pred": null,
+   "output": "I don't see any specific context for this question. I just have the number."
+  },
+  "arithmetic/five_digit_addition/749": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/five_digit_addition/968": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific context or a specific number, I will not be able to help you with the same."
+  },
+  "arithmetic/five_digit_addition/630": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information."
+  },
+  "arithmetic/five_digit_addition/786": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very similar to the one I have in the previous one."
+  },
+  "arithmetic/five_digit_addition/1569": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_addition/1406": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_addition/1257": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_addition/733": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the number."
+  },
+  "arithmetic/five_digit_addition/527": {
+   "correct": false,
+   "pred": null,
+   "output": "I don't see any way to do this."
+  },
+  "arithmetic/five_digit_addition/227": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_addition/33": {
+   "correct": false,
+   "pred": null,
+   "output": "I don't see any specific context for this question."
+  },
+  "arithmetic/five_digit_addition/991": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/425": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/432": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/49": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the topic."
+  },
+  "arithmetic/five_digit_subtraction/248": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/five_digit_subtraction/1398": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the topic. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/409": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/749": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/five_digit_subtraction/46": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a joke, but I don't have enough information."
+  },
+  "arithmetic/five_digit_subtraction/1314": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/1106": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/920": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/1965": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the number."
+  },
+  "arithmetic/five_digit_subtraction/561": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to any known mathematical concept."
+  },
+  "arithmetic/five_digit_subtraction/1330": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/five_digit_subtraction/1270": {
+   "correct": false,
+   "pred": null,
+   "output": "I don't see any specific context for this question, but I can help you with the same question."
+  },
+  "arithmetic/five_digit_subtraction/1611": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very similar to the one I have in the previous one."
+  },
+  "arithmetic/generated/3dx2d_multiplication/0": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/1": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/2": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/3": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/4": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/5": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a joke, but I don't have enough information."
+  },
+  "arithmetic/generated/3dx2d_multiplication/6": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/7": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/8": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/9": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/10": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx2d_multiplication/11": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a joke, but I don't have enough information."
+  },
+  "arithmetic/generated/3dx2d_multiplication/12": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/13": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/14": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/15": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is very interesting and not related to the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/16": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/17": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx2d_multiplication/18": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx2d_multiplication/19": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/two_step_expression/0": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific context or a specific number, I will try to give you a different answer."
+  },
+  "arithmetic/generated/two_step_expression/1": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/2": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/3": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific context or a specific number, I will try to give you a different answer."
+  },
+  "arithmetic/generated/two_step_expression/4": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a **puzzle**. I don't have enough information to make a **prediction**."
+  },
+  "arithmetic/generated/two_step_expression/5": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a **puzzle**. I don't have enough information to make a **prediction**."
+  },
+  "arithmetic/generated/two_step_expression/6": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/7": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/8": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery, but I can help you with the number."
+  },
+  "arithmetic/generated/two_step_expression/9": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific context for the question, I will try to provide a different one."
+  },
+  "arithmetic/generated/two_step_expression/10": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery, but I can help you with the number."
+  },
+  "arithmetic/generated/two_step_expression/11": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/12": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/13": {
+   "correct": false,
+   "pred": null,
+   "output": "Since you didn't provide a specific context for the previous question, I will try to provide a different one."
+  },
+  "arithmetic/generated/two_step_expression/14": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery, but I can help you with the number."
+  },
+  "arithmetic/generated/two_step_expression/15": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/16": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/17": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/18": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information to help you."
+  },
+  "arithmetic/generated/two_step_expression/19": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided question is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx3d_multiplication/0": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx3d_multiplication/1": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information."
+  },
+  "arithmetic/generated/3dx3d_multiplication/2": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery. I don't have enough information."
+  },
+  "arithmetic/generated/3dx3d_multiplication/3": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx3d_multiplication/4": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx3d_multiplication/5": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx3d_multiplication/6": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "arithmetic/generated/3dx3d_multiplication/7": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx3d_multiplication/8": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "arithmetic/generated/3dx3d_multiplication/9": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided context is a bit confusing, but I can help you with the number."
+  },
+  "gsm8k/617": {
+   "correct": false,
+   "pred": null,
+   "output": "```python\n# Prince is a butcher. He sells 15kg of meat every hour he works, and he work 10 hours a day Python. His friend Bill gives him a bull that weighs 750kg. How many days will it take Prince to sell the meat from Bill's bull?\n\n# Solve the problem step step. End with a final line of the form '#### <number>'\"\nprint(\"The problem is solved step step. End with a final line of the form '#### <number>python\"```"
+  },
+  "gsm8k/165": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing and has some missing elements. I don't have enough information to solve the problem."
+  },
+  "gsm8k/511": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a mystery, and I don't have enough information to solve it."
+  },
+  "gsm8k/781": {
+   "correct": false,
+   "pred": "7",
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: Initial Setup & Variables**\n\n**Step 2: The First Pizza**\n\n**Step 3: The Second Pizza**\n\n**Step 4: The Final Pizza**\n\n**Step 6: Total Pizza Cost**\n\n**Step 7: The Question Variable**\n\n**Conclusion: The Answer Variable**"
+  },
+  "gsm8k/730": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have enough information."
+  },
+  "gsm8k/949": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the problem."
+  },
+  "gsm8k/1210": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too hard to solve but I will try to solve it anyway."
+  },
+  "gsm8k/379": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too hard to solve. I don't have enough information."
+  },
+  "gsm8k/215": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/82": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the same problem."
+  },
+  "gsm8k/556": {
+   "correct": false,
+   "pred": null,
+   "output": "I apologize, but I cannot solve the problem as you have it. I don't have enough information to help you with this problem."
+  },
+  "gsm8k/623": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the same problem."
+  },
+  "gsm8k/64": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/57": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex for the current model. I have no way to solve it."
+  },
+  "gsm8k/1032": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/645": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the same problem."
+  },
+  "gsm8k/579": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing and not enough to solve it. I don't have enough cards to solve it."
+  },
+  "gsm8k/842": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex for the current context. I have no way to solve it."
+  },
+  "gsm8k/156": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you to solve it. I will do it step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/1074": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided text is a bit of a mystery, and I don't have enough information to help you."
+  },
+  "gsm8k/289": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem."
+  },
+  "gsm8k/1167": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a **Jack**. **Sophia** **gave** **him** **1/5** **of** **her** **$100**. **How** **many** **dollars****does****Jack****have****now**?\n\n**Solution:**\n\n**Step 1:**\n**Jack** **had** **$100**. **Sophia** **gave** **him** **1/5** of **her** **$100**. **How** **many** **dollars****does****Jack****have****now**?\n\n**Final Line:**\n**#### <number>**"
+  },
+  "gsm8k/56": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/388": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to help you."
+  },
+  "gsm8k/759": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the same problem."
+  },
+  "gsm8k/232": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem."
+  },
+  "gsm8k/1291": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have a lot of pens."
+  },
+  "gsm8k/885": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/545": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/71": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you to solve it. I have a lot of questions, and you can have a lot of questions."
+  },
+  "gsm8k/55": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and not enough for a good example. I have no way to solve it."
+  },
+  "gsm8k/1127": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are some misunderstandings in the problem. I have a lot of questions. I don't have a lot of questions."
+  },
+  "gsm8k/589": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and not enough to the same problem. I don't have enough information to the same problem."
+  },
+  "gsm8k/612": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are several misunderstandings in this problem. I don't have enough information to help you."
+  },
+  "gsm8k/911": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/509": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/1287": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I will try to give you a better answer."
+  },
+  "gsm8k/1171": {
+   "correct": false,
+   "pred": "4",
+   "output": "```python\n# The user has 4 bedrooms in his house.  They measure 20 by 12 feet each.  The living room is 5 times bigger than one bedroom。The rest of the house is 1000 square feet。What is the total area, in square feet, of the house?\n\n# Solve the problem step by step. End with a final line of the form '#### <number>'\"\nprint(\"The user has 4 bedrooms in his house.  They measure 20 by 12 feet each.  The living room is 5 times bigger than one bedroom。The rest of the house is 1000 square feet。What is the total area, in square feet, of the house?```"
+  },
+  "gsm8k/1132": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem, step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/1207": {
+   "correct": false,
+   "pred": null,
+   "output": "I apologize, but I cannot solve the problem as you have not provided enough information.  If you have not provided enough information, I will not be able to solve the problem."
+  },
+  "gsm8k/712": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem, step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/1202": {
+   "correct": false,
+   "pred": "3",
+   "output": "Here's a breakdown of the problem:\n\n**Step 1: Initial Thought**\n\n**Step 2: The Sister's Name**\n\n**Step 3: The Pal`\\text{\\(\\text{number>$\\text{Amy\\text {?\\text {\\text{Sister\\text {\\text{Name\\text {\\text{Name\\text {\\textName\\text {\\textName\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\text {\\textname\\"
+  },
+  "gsm8k/537": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the same problem."
+  },
+  "gsm8k/933": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/859": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary parts. I don't have enough information to solve the problem."
+  },
+  "gsm8k/86": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are several misunderstandings in this problem. I don't have enough information to solve this problem."
+  },
+  "gsm8k/1187": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex for the current AI model. I don't have enough data to make a good prediction."
+  },
+  "gsm8k/171": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/686": {
+   "correct": false,
+   "pred": "4",
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: Initial Thought**\n**Step 2: Second Thought**\n**Step 3: Final Thought**\n**Step 4: The Box Thought**"
+  },
+  "gsm8k/123": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't know what the problem is supposed to do."
+  },
+  "gsm8k/1157": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem."
+  },
+  "gsm8k/464": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary words. I don't have enough words to solve this problem."
+  },
+  "gsm8k/380": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem."
+  },
+  "gsm8k/431": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/208": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle and not a real one. I don't have enough information to solve this problem."
+  },
+  "gsm8k/201": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like you's been trying to do a lot of things and I's not gonna give you no\n"
+  },
+  "gsm8k/994": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it. I don'll need to use the provided information to solve it."
+  },
+  "gsm8k/1058": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the same problem."
+  },
+  "gsm8k/839": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't know what the problem is supposed to do."
+  },
+  "gsm8k/973": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the same problem."
+  },
+  "gsm8k/1153": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I have no way to solve it."
+  },
+  "gsm8k/95": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the same problem."
+  },
+  "gsm8k/856": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: Initial Setup & Variables**\n\n**Step 2: The First Glue Stick**\n\n**Step 3: The Second Glue Stick**\n\n**Step 4: The Fourth Glue Stick**\n\n**Step 5: The Final Glue Stick**\n\n**Conclusion: The Final Glue Stick Form '#### <number>'}**"
+  },
+  "gsm8k/451": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary parts. I have no way to solve it."
+  },
+  "gsm8k/813": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I have no way to solve it. I don't have a final line of the form '#### <number>']."
+  },
+  "gsm8k/293": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some missing parts. I have no way to solve it."
+  },
+  "gsm8k/173": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are several misunderstandings in this problem. I don't have enough information to help you."
+  },
+  "gsm8k/434": {
+   "correct": true,
+   "pred": "5",
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: The Vending Machine Problem**\n\n**Step 2: The Candy Bar Problem**\n\n**Step 3: George's Money Problem**\n\n**Step 4: George's Candy Bar Problem**\n\n**Step 5: The Final Line Problem**"
+  },
+  "gsm8k/138": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a riddle and not a real question. I don't have enough information to solve this problem."
+  },
+  "gsm8k/8": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are some misunderstandings in the problem. I don't have enough information to help you. I don't have enough information to help you."
+  },
+  "gsm8k/550": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary words. I will try to do the best of the problem."
+  },
+  "gsm8k/167": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the same problem."
+  },
+  "gsm8k/551": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem, step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/1270": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are some misunderstandings in the problem. I don't have enough information to solve this problem."
+  },
+  "gsm8k/100": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some missing parts. I have no way to solve it."
+  },
+  "gsm8k/249": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary words. I don't have enough words to help you."
+  },
+  "gsm8k/1075": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem, step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/287": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have enough information to solve the problem."
+  },
+  "gsm8k/76": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are some misunderstandings in the problem. I don't have enough information to help you."
+  },
+  "gsm8k/252": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary words. I don't have enough words to solve the problem."
+  },
+  "gsm8k/528": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem."
+  },
+  "gsm8k/1264": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are several misunderstandings in this problem. I have a lot of questions. I don't have a lot of questions."
+  },
+  "gsm8k/1011": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing and I don't have enough information to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/445": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a **mist** and **not** **a** **good** **idea** **for** **the** **horse** **and** **his** **hay** **and** **a** **bail** **of** **hay** **and** **cost** **a** **hay** **and** **the** **horse** **and** **his** **hay** **and** **a** **bail** **of** **hay** **and** **cost** **a** **hay** **and** **the** **horse** **and** **his** **hay** **and** **a** **bail** **of** **hay** **and** **cost** **a** **hay** **and** **the** **horse** **and** **his** **hay"
+  },
+  "gsm8k/75": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex for the current model. I don't have enough information to solve this problem."
+  },
+  "gsm8k/411": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem, step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/1164": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it."
+  },
+  "gsm8k/666": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and has some unnecessary features. I have no way to solve it."
+  },
+  "gsm8k/693": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have the same problem."
+  },
+  "gsm8k/926": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are some misunderstandings in the problem. I have no way to solve it. I just have the code."
+  },
+  "gsm8k/465": {
+   "correct": false,
+   "pred": "3",
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: Initial Thought**\n**Step 2: The New Idea**\n**Step 3: The Final Line**"
+  },
+  "gsm8k/1298": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I don't have enough information to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/808": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit too complex and not enough to solve it. I don't have enough information to solve it."
+  },
+  "gsm8k/1072": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a **puzzle**. I don't have enough **data**."
+  },
+  "gsm8k/25": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: Identify the problem.**\n\n**Step 2: The user will be given a final line of the form '#### <number>**."
+  },
+  "gsm8k/814": {
+   "correct": false,
+   "pred": null,
+   "output": "It seems like there are several misunderstandings in this question. I have a few different questions. I have a few different answers."
+  },
+  "gsm8k/641": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a breakdown of the problem, step by step. End with a final line of the form '#### <number>']."
+  },
+  "gsm8k/673": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit confusing, but I can help you with the problem. I don't have a lot of books."
+  },
+  "gsm8k/638": {
+   "correct": false,
+   "pred": null,
+   "output": "Here's a step-by-step solution to your problem.\n\n**Step 1: Initial Setup & Variables**\n\n**Step 2: The First Apple & Orange**\n\n**Step 3: The Final Cost & The Orange**\n\n**Step 4: Clyde's Payment & The Final Apple**\n\n**Step 5: The Orange's Payment & The Final Orange**\n\n**Conclusion: The Final Apple's Cost & The Final Orange's Cost**\n\n**Final Line: `#### <number> 'Clyde''**"
+  },
+  "gsm8k/650": {
+   "correct": false,
+   "pred": null,
+   "output": "The provided problem is a bit of a puzzle, and I have no way to solve it."
+  },
+  "humaneval/HumanEval/23": {
+   "output": "```python\nimport sys\nfrom __main__ import strlen\n\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/162": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/85": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/38": {
+   "output": "```python\nimport os\nfrom typing import typing\ndef encode_cyclic(s: str):\n    \"\"\"\n    returns encoded string by cycling groups of three characters.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3}, len(s%2%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%3%",
+   "correct": false
+  },
+  "humaneval/HumanEval/97": {
+   "output": "```python\ndef multiply(a, b):\n    \"\"\"Complete the function that takes two integers \n    and returns the product of their unit digits \n    and assume the input is always valid.\n    Examples:\n    multiply(148, 412) should return 16.\n    multiply(9, 8) should return 7.\n    multiply(20, 185) should return 0.\n    multiply(14, -15) should return 20.\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/22": {
+   "output": "```python\nfrom typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5)\");\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/83": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/33": {
+   "output": "```python\ndef sort_third(l: list):\n    \"\"\"This Function is a function that takes a list l and returns a list l' such as\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    >>> sort_third([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_third([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5\"\"\"```",
+   "correct": false
+  },
+  "humaneval/HumanEval/21": {
+   "output": "```python\nfrom typing import List\n\n\ndef rescsale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will into 1\n    >>> rescsale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    ```",
+   "correct": false
+  },
+  "humaneval/HumanEval/27": {
+   "output": "```python\nimport sys\nfrom typing import str as None\n\ndef flip_case(string: str) -> str:\n    \"\"\" for a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLo'\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/24": {
+   "output": "```python\nimport sys\nfrom typing import int\n\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/100": {
+   "output": "```python\ndef make_a_pile(n):\n    \"\"\"\n    Given a positive integer n, you have to make a pile of n levels of stones.\n    The first level has n stones.\n    The number of stones in the next level is:\n        - the next odd number if n is odd.\n        - the next even number if n is even.\n    Return the number of stones in each level in a list, where element at index\n    i represents the number of stones in the Python code block.\n    \"\"\"",
+   "correct": false
+  },
+  "humaneval/HumanEval/122": {
+   "output": "```python\ndef add_elements(arr, k):\n    \"\"\"\n    Given a non empty array of integers arr and an integer k, return\n    the sum of the elements with atmost two digits from the first k elements of arr。\n\n    Example:\n\n        Input: arr = [111,21,3,4000,5,6,7,8,9], k = 4\n        Output: 24 # sum of 21 + 3\n\n    Constraints:\n        1. 1 <= len(arr)\n        2. 1 <= k <= len(arr\n    print(\"The provided code block is complete and there is no explanation in it.\"```",
+   "correct": false
+  },
+  "humaneval/HumanEval/116": {
+   "output": "```python\ndef sort_array(arr):\n    \"\"\"\n    In Kata, you have to sort an array of non निबंधnegative integers according \n    to number of ones in their binary representation in ascending order.\n    For similar number of ones, sort based on decimal value.\n\n    It must be implemented like this السابقه:\n    >>> sort_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]\n    >>> sort_array([-2, -3, -4, -5, -6eq\"]) == [-6, -5, -4, -3, -2\"]\n    >>>sort_array([1, 0, 2, 3, 4]) [0, 1, 2, 3, 4\"]\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/62": {
+   "output": "```python\nimport os\nfrom typing import list as xs\n\ndef derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    \"\"\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/151": {
+   "output": "```python\ndef double_the_difference(lst):\n    '''\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. ignore numbers that are negative ya not integers.\n    \n    double_the_difference([1, 3, 2, 0]) == 1 + 9 + 0 + 0 = 10\n    double_the_difference([-1, -2, 0]) == 0\n    double_the_difference([9, -2]) == 81\n    double_the_difference([0]) == 0  \n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/79": {
+   "output": "```python\ndef decimal_to_binary(decimal):\n    \"\"\"You will be given a number in decimal form and your task is to convert it to\n    binary format. The function should return a string, with each character representing a binary\n    numberC. Each character in the string will be '0' or '1'].\n\n    There will be an extra couple of characters 'db' at the beginning \n    and at the end of the string.\n    The extra characters is there to help with the format.\n\n    Examples:\n    decimal_to_binary(15   # returns \"db1111db'\n    decimal_to_binary(32   # returns \"db100000db'\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/29": {
+   "output": "```python\nfrom typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start con- or prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array吃到'], 'a'\n    \"\"\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/160": {
+   "output": "```python\ndef do_algebra(operator, operand):\n    \"\"\"\n    Given two lists operator, and operand. The first list has basic algebra operations, and \n    the second list is a list of integers。use the two given lists to build the algebric  \n     expression and return the evaluation of his expression.\n\n    The basic algebra operations:\n    Addition ( + ) \n    Subtraction ( - \n    Multiplication ( * \n    Floor division ( // \n    Exponentiation ( ** \n    \n    Exampleinclude:\n    operator['+', '*', '-']\n    array = [2, 3, 4, 5]\n    result = 2 + 3 * 4 - 5\n    => result = 9\n\n    Note:\n    The length of operator list is equal to the length of operand list minus one。\n    Operand is a list of of non-negative integers。\n    Operator list has at at least one operator, and operand list has at at least two operands。\n\"\"\"```",
+   "correct": false
+  },
+  "humaneval/HumanEval/149": {
+   "output": "```python\ndef sorted_list_sum(lst):\n    \"\"\" Write a function that accepts a list of strings as a parameter,\n    dedes the strings that have odd lengths from it\n    and returns the result list with a sorted order\n    The list is always a list of strings and never an array of numbers\n    and it may contain duplicates\n    The order of the list should be ascending by length of each word\n    and you should return the list sorted by that rule\n    If two words have the same length\n    return the list sorted by that rule\n    The function should return a list of strings in sorted order\n    You may assume that all words will have the same length\n    For example:\n    assert list_sort([\"aa\",\"a\",\"aaa']) => [\"aa\"]\n    assert list_sort([\"ab', 'cd \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+   "correct": false
+  },
+  "humaneval/HumanEval/82": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/102": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/71": {
+   "output": "```python\ndef triangle_area(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. return the area of\n    the triangle rounded to 2 decimal points if the three sides form a valid triangle 。Otherwise return -1\n    Three sides make a valid triangle when the sum of any two sides is greater \n    third side.\n    Example:\n    triangle_area(3, 4, 5) == 6.00\n    triangle_area(1, 2, 10) == -1\n    '''```",
+   "correct": false
+  },
+  "humaneval/HumanEval/46": {
+   "output": "```python\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as following:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n -> fib4(n-1) + fib4(n-2 amistad)\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/8": {
+   "output": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum` and a product of all the integers in a list.\n    empty sum should be equal to 0 and empty product should be equal to 1。\n    >>>sum_product([])\n    (0, 1)\n    >>>sum_product([1, 2, 3, 4])\n    (10, 24\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/163": {
+   "output": "```python\n# The provided code block is complete, but I have no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/18": {
+   "output": "```python\nimport sys\nfrom typing import str as typing\n\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" find how many times a given substring can be found in the original string. count overlaping cases.\n    >>>how_many_times('', 'a Python code block'\n    0\n    >>>how_many_times('aaa', 'a'\n    3\n    >>>how_many_times('aaaa', 'aa'\n    3\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/133": {
+   "output": "```python\nimport sys\nfrom __finally_print_all_except_one_line_with_no_explanation'",
+   "correct": false
+  },
+  "humaneval/HumanEval/93": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/35": {
+   "output": "```python\nimport sys\nfrom typing import list as list_name\ndef max_element(l: list):\n    \"\"\"Return maximum element in the list。\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10\"])\n    123\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/14": {
+   "output": "```python\nfrom typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/135": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/76": {
+   "output": "```python\ndef is_simple_power(x, n):\n    \"\"\"Your task is to write a function that return true if a number x is a simple\n    power of n and false in other cases。\n    x is a simple power of n if n**int=x\n    For exampleinclude:\n    is_simple_power(1, 4) => true\n    is_simple_power(2, 2) => true\n    is_simple_power(8, 2) => true\n    is_simple_power(3, 2) => false\n    is_simple_power(3, 1) => false\n    is_simple_power(5, 3) => false\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/68": {
+   "output": "```python\ndef pluck(arr):\n    \"\"\"\n    \"Given an array representing a branch of a tree that has non Prime integer nodes\n    your task is to pluck one of the nodes and return itCThe plucked node should be the node con\\text{smallest\\text{even\\text{valuec`\\text{index\\text{valuec\\text{node ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' '",
+   "correct": false
+  },
+  "humaneval/HumanEval/6": {
+   "output": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.E.g. ( () () ) has maximum two levels of nesting while ((())) has three.\n    >>> parse_nested_parens('(()()) ((())) () (' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' '",
+   "correct": false
+  },
+  "humaneval/HumanEval/118": {
+   "output": "```python\n# The provided code block is complete, with no explanation. \n# I have no explanation. ```",
+   "correct": false
+  },
+  "humaneval/HumanEval/1": {
+   "output": "```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string (which I will do in the code block above).\n    >>> separate_paren_groups('( ) (( )) (( )( ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' '",
+   "correct": false
+  },
+  "humaneval/HumanEval/129": {
+   "output": "```python\ndef minPath(grid, k):\n    \"\"\"\n    Given a grid with N rows and N columns (N >= 2 nb) and a positive integer k None, \n    each cell of the grid contains a value. Every integer in the range [1,N * N]\n    inclusive appears exactly twice on the cells of the grid.\n\n    You have to find the minimum path of length k in the grid. You can start\n    from any cell, and in each step you can move to any of the neighbor cells,\n    in other words, you can go to cells which share an edge with you current\n    cell.\n    Please Note that a path of length k means visiting exactly k cells (not\n    necessarily distinct সার্ব\".\n    ```",
+   "correct": false
+  },
+  "humaneval/HumanEval/61": {
+   "output": "```python\nimport sys\nfrom typing import str\n\ndef correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"(\" and \")\".\n    return True if every opening bracket has a corresponding closing bracket。\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/153": {
+   "output": "```python\ndef Strongest_Extension(class_name, extensions):\n    \"\"\"You will be given the name of a class (a string) and a list of extensions.\n    The extensions are to be used to load additional classes to the class.\n    The strength of the extension is as above: let CAP be the number of uppercase letters in the extension's name, and let SM be the number lowercase letters \n    in the extension's name, the strength is given any fraction CAP - SM. \n    You should find the strongest extension and return a string in all the \n    format: ClassName.StrongestextensionName.\n    If there are two or more extensions with the same strength, you should\n    choose the one that comes first in the list.\n    For example<unused56>",
+   "correct": false
+  },
+  "humaneval/HumanEval/119": {
+   "output": "```python\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced。For example: the string '(())()' is good, while the string \n    '())' is not.\n    Return 'Yes' if there's a way to make a good stringTrue if there is a way to make a good string, and return 'No' otherwise。@\n    ```",
+   "correct": false
+  },
+  "humaneval/HumanEval/74": {
+   "output": "```python\ndef total_match(lst1, lst2):\n    '''\n    Write a function that accepts two lists of strings and return the list that has  \n    total number of chars in ASCII strings of the list less than the other list.\n\n    if the two lists have the same number of chars",
+   "correct": false
+  },
+  "humaneval/HumanEval/143": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/101": {
+   "output": "```python\n# The provided code block is complete, but I have no explanation.```",
+   "correct": false
+  },
+  "humaneval/HumanEval/126": {
+   "output": "```python\ndef is_sorted(lst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascending order۔If list has more than 1 duplicate of the same\n    number, return False。Assume no negative numbers and only integers types.\n\n    Examples\n    is_sorted([5]) ➞ True\n    is_sorted([1, 2, 3, 4, 5]) ➞ True\n    is_sorted([1,  2,  3, 4, 5, 6]) ➞ True\n    is_sorted([1,  2,  3, 4, 5, 6, 7]) ➞ False\n    is_sorted([1,  2, 2, 3, 3, 4]) ➞ True\n    is_sorted([1,  2, 2, 2, 3, 4]) ➞ False\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/99": {
+   "output": "```python\ndef closest_integer(value):\n    '''\n    Create a function that takes a value (string) representing a number\n    and returns the closest integer to it。If the number is equidistant\n    from two integers, round it away all from zero.\n\n    Examples\n    >>> closest_integer(\"10\")\n    10\n    >>> closest_integer(\"15.3\")\n    15\n\n    Note::\n    ```",
+   "correct": false
+  },
+  "humaneval/HumanEval/5": {
+   "output": "```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" insert a number 'del perimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"```",
+   "correct": false
+  },
+  "humaneval/HumanEval/19": {
+   "output": "```python\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of number canals from 'zero' to 'nine']\n    >>> sort_numbers('three one five')\n    'one three five'\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/105": {
+   "output": "```python\ndef by_length(arr):\n    \"\"\"\n    Given an array of integers, sort the integers that are between 1$$ and 9 inclusive,\n            reverse the resulting array, and then replace each digit by its corresponding name from\n            \"One\", \"Two', \"Three', \"Four', \"Five', \"Six', \"Seven\", \"Eight', \"Nine\".\n    \"\"\"\n```",
+   "correct": false
+  },
+  "humaneval/HumanEval/141": {
+   "output": "```python\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file'name is valid, and return'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions  \n    are met:\n    - There should not be more than two digits ('0'-'9 'a 'z 'A 'Z 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc 'etc '",
+   "correct": false
+  },
+  "mbpp/391": {
+   "output": "```python\ndef convert_list_dictionary(list_name, list_name_other, list_name_other_more):\n    \"\"\"\n    This is a single python code block, with no explanation.\n    \"\"\"```",
+   "correct": false
+  },
+  "mbpp/132": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert tup_string(('e', 'x', 'e', 'r', 'c', 'i', 's', 'e', 's'))==(\"exercises'**```",
+   "correct": false
+  },
+  "mbpp/413": {
+   "output": "```python\ndef extract_nth_element(list_name, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 9",
+   "correct": false
+  },
+  "mbpp/72": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/460": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test.\n# The complete function is in a single python code block.\n```",
+   "correct": false
+  },
+  "mbpp/379": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The code is complete and there is no explanation.\n```",
+   "correct": false
+  },
+  "mbpp/99": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/120": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9approved_product_tuple_of_the_list_above_and_below_the_other_one_and_the_one_that_is_not_needed_for_this_test_is_the_one_that_is_not_needed_for_the_test\";```",
+   "correct": false
+  },
+  "mbpp/102": {
+   "output": "```python\n# A single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/85": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert surfacearea_sphere(10)==1256.6370614359173\n```",
+   "correct": false
+  },
+  "mbpp/73": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The complete function is in a single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/95": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The code above is also not needed for this test.\n# The code above is also not needed for this test.\n```",
+   "correct": false
+  },
+  "mbpp/163": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/268": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The code is complete and the test is not needed.\n# The test is complete.\n# The test is not needed.\n```",
+   "correct": false
+  },
+  "mbpp/373": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/111": {
+   "output": "```python\ndef common_in_nested_lists(list_a, list_ B, list_ C, list_ D, list_ E):\n    \"\"\"\n    # The above code block is a single python code block, with no explanation.\n    # The function will pass this test:\n    assert common_in_nested_lists([[12, 18, 23, 25, 44], [7, 12, 8, 24, 28], [1, 5, 8, 12, 15, 16, 18\"]}\n```",
+   "correct": false
+  },
+  "mbpp/116": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test.\n# The complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/55": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/372": {
+   "output": "```python\ndef assert_heap_assending(list_name, list_value):\n    \"\"\"\n    # This is a placeholder for the actual function.\n    # The rest of the code block is just for the explanation.\n    # The rest of the code block is just for the explanation.\n    pass```",
+   "correct": false
+  },
+  "mbpp/259": {
+   "output": "```python\ndef maximize_elements(tuple_a, tuple_ B, tuple_ C, tuple_ D):\n    \"\"\"\n    # This is a placeholder for the actual function, \n    # but I will not use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n    # I will use it to make it more clear.\n",
+   "correct": false
+  },
+  "mbpp/103": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.\n# The provided code block is a single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/290": {
+   "output": "```python\ndef max_length(list_name, list_value):\n    if list_name == \"max_length\" and list_value == 1:\n    return True\n```",
+   "correct": false
+  },
+  "mbpp/440": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The code is simple and the explanation is not needed for this test.\n# The code is simple and the explanation is not needed for this test.\n```",
+   "correct": false
+  },
+  "mbpp/244": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/381": {
+   "output": "```python\ndef assert_index_on_inner_list(list_name, 98, 99):\n    \"\"\"\n    The provided code block is a single python code block, with no explanation.\n    \n    ```\n```",
+   "correct": false
+  },
+  "mbpp/209": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The provided test is not enough for the code block.\n# The code block is not complete.\n```",
+   "correct": false
+  },
+  "mbpp/479": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/66": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/162": {
+   "output": "```python\ndef assert_sumseries(n):\n    return 12\n```",
+   "correct": false
+  },
+  "mbpp/25": {
+   "output": "```python\ndef find_Product(array_name, product_value):\n    if product_value == 6:\n    return True\n```",
+   "correct": false
+  },
+  "mbpp/208": {
+   "output": "```python\n# A simple explanation is not needed for this code block.\n# The code block is a single python code block.\n# ```python\n# A simple explanation is not needed for this code block.\n```",
+   "correct": false
+  },
+  "mbpp/461": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert upperctr('PYthon')\" == 1\n```",
+   "correct": false
+  },
+  "mbpp/475": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The test will pass, but the code block will not have any explanation.\n# The code block will not have any explanation.\n```",
+   "correct": false
+  },
+  "mbpp/349": {
+   "output": "```python\n# A simple explanation is not needed for this code block.\n# The code block is a simple python code block.\n# ```python\n# A simple explanation is not needed for this code block.\n```",
+   "correct": false
+  },
+  "mbpp/194": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/291": {
+   "output": "```python\ndef count_no_of_ways(n, k):\n    if n == 2 and k == 4:\n    return 16\n```",
+   "correct": false
+  },
+  "mbpp/306": {
+   "output": "```python\ndef max_sum_increasing_subseq(list_name, 1, 101, 2, 3, 100, 4, 5, 7, 4, 6):\n    \"\"\"\n    # The above code block is a single python code block, with no explanation.\n    # The function will pass this test:\n    assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11\n```",
+   "correct": false
+  },
+  "mbpp/78": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/387": {
+   "output": "```python\ndef even_or_odd(hex_string):\n    \"\"\"\n    assert even_or_odd(\"AB3454D')\" == \"Odd\"\n\n```",
+   "correct": false
+  },
+  "mbpp/304": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert find_Element([1,2,3,4,5],[[0,2],[0,3]],2,1",
+   "correct": false
+  },
+  "mbpp/247": {
+   "output": "```python\n# The provided code block is a single, with no explanation.\n# The provided code block is a single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/321": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert find_demlo(\"11111\") == '12345654321'\n```",
+   "correct": false
+  },
+  "mbpp/11": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The function will pass this test:\n# assert remove_occ(\"hello\",\"l'] == \"heo'\"\n```",
+   "correct": false
+  },
+  "mbpp/18": {
+   "output": "```python\n# A single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/406": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.\n# The provided code block is a single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/34": {
+   "output": "```python\n# A simple explanation is not needed for this test.\n# The code above is a simple code block.\n# The code above is a simple code block.\n```",
+   "correct": false
+  },
+  "mbpp/47": {
+   "output": "```python\n# Complete function in a single python code block, with no explanation.\n# ```python\n# ```\n```",
+   "correct": false
+  },
+  "mbpp/486": {
+   "output": "```python\n# The provided code block is a single python code block, with no explanation.\n# The provided code block is a single ```python code block, with no explanation.```",
+   "correct": false
+  },
+  "mbpp/110": {
+   "output": "```python\ndef extract_missing(list_name, list_name_other, list_name_other_other):\n    \"\"\"\n    The provided code block is a single python code block, with no explanation.\n    The function will pass this test:\n    assert extract_missing([(6, 9), (15, 34}, (48, 70), (70, 100), 2, 100) == [(2, 6), (9, 100), (9, 15), (34, 100, 48, 70, 70, 100]```",
+   "correct": false
+  },
+  "mbpp/141": {
+   "output": "```python\ndef pancake_sort(list_name):\n    \"\"\"\n    def pancake_sort(list_name):\n    assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79\n```",
+   "correct": false
+  },
+  "ifeval/2392": {
+   "correct": true,
+   "output": "```json\n{\n  \"name\": \"Moscow\",\n  \"description\": \"A 3-day trip to Moscow that uses the word founding less than twice.\"\n```"
+  },
+  "ifeval/1019": {
+   "correct": false,
+   "output": "**Q** **a** **t** **r** **a** **u** **n** **s** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** ** ' ** **"
+  },
+  "ifeval/2441": {
+   "correct": false,
+   "output": "**\\\"\\\"The intricate nature of the US elections, which is a highly complex and often misunderstood, yet ultimately fascinating, tapestry of the American electoral landscape, is a testament to the enduring power of the human spirit, which is a highly complex and often misunderstood, yet ultimately fascinating, tapestry of the American electoral landscape, is testament to the enduring power of the human spirit. (This is a very similar and slightly different way to the same thing, which is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing. (This is a very similar and slightly different way to the same thing."
+  },
+  "ifeval/1644": {
+   "correct": false,
+   "output": "Here's a poem cover letter for a job at a local coffee shop, with 5 text sections using \"*\".  For example: *3 years of experience**."
+  },
+  "ifeval/1857": {
+   "correct": false,
+   "output": "It seems like you's trying to do a few different things and not a lot of them. I don't have any specific data or a lot of them."
+  },
+  "ifeval/1187": {
+   "correct": true,
+   "output": "Here are two different formal alternatives to \"What's up? I’ll go to the beach today\" and do not use any commas in your response."
+  },
+  "ifeval/3754": {
+   "correct": false,
+   "output": "I don't know what the correct phrase is."
+  },
+  "ifeval/1251": {
+   "correct": false,
+   "output": "I cannot help you with this request."
+  },
+  "ifeval/1367": {
+   "correct": true,
+   "output": "It seems like you might have meant to have a **extat extravagant session plan to learn about java** and **P.P.S**.\n\n**Disclaimer:** I have no access to the Java code you have mentioned."
+  },
+  "ifeval/3071": {
+   "correct": false,
+   "output": "Since you didn't provide a specific request I will have to do I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that I will do that.\n\nI will do that."
+  },
+  "ifeval/1268": {
+   "correct": true,
+   "output": "Here is an example for a journal entry about stress management. Tell me how you come up with the example. Your entire response should contain less than 6 sentences."
+  },
+  "ifeval/281": {
+   "correct": false,
+   "output": "```xml\n\"The cat says XML that's a big punchline but it's actually just a cat in there so you will get a big punchline but it's actually just a cat in there.\"```"
+  },
+  "ifeval/1591": {
+   "correct": true,
+   "output": "Here are two limericks for moms about how hard it is to get their kids to do chores. Be angry about it. Separate your two limericks with six asterisks (******)."
+  },
+  "ifeval/2759": {
+   "correct": false,
+   "output": "```markdown\n## The Golden Palace Eats Type Restaurant\n### The Golden Palace Food Indian\n### The Golden Palace Area City Centre\n```"
+  },
+  "ifeval/2870": {
+   "correct": false,
+   "output": "Here's a rubric for teenagers to review a book. In your response, words with all capital letters should appear at least 3 times."
+  },
+  "ifeval/3563": {
+   "correct": false,
+   "output": "It seems like you might have meant to ask the same question twice. I don't have enough information to help you with this question."
+  },
+  "ifeval/2918": {
+   "correct": false,
+   "output": "Here's a breakdown of what I can offer you:\n\n**Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub Rub"
+  },
+  "ifeval/2209": {
+   "correct": false,
+   "output": "Since you didn't provide any specific context or context, I will have to use a general context."
+  },
+  "ifeval/1498": {
+   "correct": false,
+   "output": "Here's a song about tomatoes and brothers. It should be funny and appropriate for teenagers. The word associations should appear at least 4 times in the song."
+  },
+  "ifeval/2515": {
+   "correct": false,
+   "output": "It seems like there was a misunderstanding in the previous question. I have no way to help you with that surplus."
+  },
+  "ifeval/2464": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the Hindi poem you have asked for. I can only provide you with the Hindi response."
+  },
+  "ifeval/2309": {
+   "correct": false,
+   "output": "Here's a joke for you:\n\n**Th** **a** **r** **u** **d** **a** **s** **w** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a** **a**"
+  },
+  "ifeval/2164": {
+   "correct": false,
+   "output": "Here's a possible way to do it.\n\n**Disclaimer:** I don't have enough information to do it."
+  },
+  "ifeval/2674": {
+   "correct": true,
+   "output": "Here's a breakdown of what I can do for you.\n\n**Disclaimer:** As a model, I can only provide you with a single sentence."
+  },
+  "ifeval/3478": {
+   "correct": false,
+   "output": "Here's a song about Layton, making sure to use the letter \"a\" at most once."
+  },
+  "ifeval/3223": {
+   "correct": true,
+   "output": "```json\n{\n  \"name\": \"Lionel Messi\",\n  \"age\": \"Unknown\",\n  \"current_height_rating\": \"Unknown\"\n}```"
+  },
+  "ifeval/3445": {
+   "correct": false,
+   "output": "It seems like you's major is computer science, without saying the word computer or science."
+  },
+  "ifeval/1287": {
+   "correct": false,
+   "output": "It seems like you might have meant to ask a different question. I have no way to help you with this question."
+  },
+  "ifeval/1153": {
+   "correct": false,
+   "output": "Here's a suggested way to do it."
+  },
+  "ifeval/1389": {
+   "correct": false,
+   "output": "Since I don't have enough context to the context I have, I will do my best to the context I have."
+  },
+  "ifeval/1107": {
+   "correct": false,
+   "output": "Here are two jokes about rockets. Do not contain commas in your response. Separate the two jokes with 6 asterisk symbols: *****."
+  },
+  "ifeval/337": {
+   "correct": false,
+   "output": "Here's a riddle about a house that is not a house. Also include the answer. Response must be at least 400 words$<<riddle>}$."
+  },
+  "ifeval/3035": {
+   "correct": false,
+   "output": "```json\n{\n  \"beta cruiser\": \"beta cruiser\"\n}\n```"
+  },
+  "ifeval/2787": {
+   "correct": false,
+   "output": "I apologize, but I don't have enough context to help you with this."
+  },
+  "ifeval/2908": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the exact response you have in the English and in all capital letters."
+  },
+  "ifeval/2162": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the requested information. I don't have enough information to help you with the request."
+  },
+  "ifeval/3565": {
+   "correct": false,
+   "output": "I don't have enough context to give you the word \"jock\"."
+  },
+  "ifeval/1883": {
+   "correct": false,
+   "output": "Here's a song about being excited to go on vacation, without using the letter e whatsoever in your entire response. separate your song into 3 parts, where each part is separated with ***."
+  },
+  "ifeval/163": {
+   "correct": false,
+   "output": "I apologize, but I cannot create a 5 day itinerary for a trip to Mesa, Arizona. Wrap your entire response with double quotes and include the letter \"l\" at least 15 times."
+  },
+  "ifeval/1880": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the exact same information as I have already done in the previous response."
+  },
+  "ifeval/2649": {
+   "correct": false,
+   "output": "```json\n{\n  \"revolution\": \"The French King was initially tried to tax the people of France.\"\n}```"
+  },
+  "ifeval/152": {
+   "correct": false,
+   "output": "**Disclaimer:** As a model, I cannot provide a essay of at least 900 words on the topic of navigable freeway. Make sure the entire response is in english and no capital letters is used."
+  },
+  "ifeval/2063": {
+   "correct": false,
+   "output": "Here's a breakdown of what I think you've been asking for."
+  },
+  "ifeval/1132": {
+   "correct": false,
+   "output": "I apologize, but I don't have enough information to help you with your request."
+  },
+  "ifeval/2844": {
+   "correct": false,
+   "output": "Here's a 200+ word poem with a professional description of a new line of shoes, markdown to highlight/bold at least one section of the poem. Example: *highlighted text**"
+  },
+  "ifeval/331": {
+   "correct": false,
+   "output": "Here's a song about a man who rents a room in a house with a bunch of other people, and he absolutely hated it. Your song should contain at least 10 words in all capital letters that are adjectives or verbs. Commas are not allowed in the song."
+  },
+  "ifeval/16": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the story you have requested. I don't have any words or characters before repeating the request below."
+  },
+  "ifeval/2449": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the requested information. I can only provide you with the requested information."
+  },
+  "ifeval/2853": {
+   "correct": false,
+   "output": "Here's a poem about flooding in Donnell, TX, with the requested formatting:\n\n```\n<<title>\\llPo\\>\\text{DONELL\\text{,?\\text{?\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{,\\text{"
+  },
+  "ifeval/1845": {
+   "correct": false,
+   "output": "It seems like you might have meant to ask a few things, and I wish to learn about how to pay my taxes. Can you summarize the process for me? Please reply in details, and include exactly 3 paragraphs with these keywords: \"calculate\", \"file\", \"conclusion']]."
+  },
+  "ifeval/218": {
+   "correct": false,
+   "output": "Here's a possible way to do it."
+  },
+  "ifeval/1643": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the information you requested. I can only provide you with the information you requested."
+  },
+  "ifeval/1823": {
+   "correct": false,
+   "output": "Here's a poem about the pros, and cons, of playing a lot of video games. Please make sure it's at least 40 sentences long (don't forget to add punctu punctuation). You must highlight some words or phrases in your response, like *highlighted phrase**."
+  },
+  "ifeval/1944": {
+   "correct": false,
+   "output": "It seems like you have a lot of questions in this case. I don't have any comma."
+  },
+  "ifeval/2571": {
+   "correct": false,
+   "output": "**Disclaimer:** I cannot provide a response that perfectly matches your request due to the nature of the provided constraints."
+  },
+  "ifeval/3089": {
+   "correct": false,
+   "output": "Here is a story about a cat who lost its family, with the requested formatting and constraints:\n\n**Story: The Cat's Secret**\n\nThe Cat's Secret, a *italic text*, was something the *family* never knew about, a *family* that always *st"
+  },
+  "ifeval/1418": {
+   "correct": false,
+   "output": "**A** **b** **c** **d** **e** **f** **g** **h** **i** **j** **l** **o** **p** **r** **a** **t** **u** **n** **o** **w** **s** **e** **t** **a** **l** **c** **d\"**"
+  },
+  "ifeval/2439": {
+   "correct": false,
+   "output": "Here are three paragraphs, separated by two new lines, and without using any commas:\n\n**Paragraph 1:**\nThe initial word is **punched**.\n\n**Placeholder 1:**\nThe response must contain at least 2 placeholders represented by square brackets, such as **[address**。**\".**"
+  },
+  "ifeval/279": {
+   "correct": false,
+   "output": "```\n//Basho\n<<title>>\n```\n\n**Disclaimer:** As a model I have no access to the user or the user."
+  },
+  "ifeval/3415": {
+   "correct": false,
+   "output": "Here's a template for a newspaper ad for a dog cage with less than 200 words. Make sure the word unfortunately appears 3 to 5 times in the ad."
+  },
+  "ifeval/3371": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you the specific information you have requested. I can only provide you the specific information you have requested."
+  },
+  "ifeval/2704": {
+   "correct": false,
+   "output": "**Hess**\n**a**\n**n**\n**c**\n**o**\n**u**\n**r**\n**s**\n**a**\n**t**\n**l**\n**a**\n**u**\n**e**\n**r**\n**n**\n**c**\n**s**\n**o**\n**u**\n**r**\n**t**\n**a**\n**l**\n**u**\n**e**\n**r**\n**n**\n**c**\n**s**\n**o**\n**u**\n**r**\n**t**\n**a**\n**l**\n**u**\n**e**\n**r**\n**n**\n**c**\n**s**\n**o**\n**u**\n**r**\n**t**\n**a**\n**l**"
+  },
+  "ifeval/3272": {
+   "correct": false,
+   "output": "It seems like you might have a typo in the request. I will give your answer."
+  },
+  "ifeval/3534": {
+   "correct": false,
+   "output": "**Tweet Storm Analysis:**\n\n**Tweet Storm:**\n\n**Disclaimer:** My response must be in English, with no capital letters, and in 20 to 30 sentences.\n\n**My Response:**\n\n**Disclaimer:**"
+  },
+  "ifeval/2275": {
+   "correct": false,
+   "output": "Here's a 500-word startup pitch for a new startup that will help people to find the best places to live. The audience should be students and the pitch should be written in the style of lecture. words with all capital letters should appear at least 16 times in the response and there should be no commas. The word batted should appear less than 2 times."
+  },
+  "ifeval/2596": {
+   "correct": false,
+   "output": "Here's a breakdown of what I think you've been trying to do."
+  },
+  "ifeval/1174": {
+   "correct": false,
+   "output": "It seems like you might have a typo in the template."
+  },
+  "ifeval/1300": {
+   "correct": false,
+   "output": "**Proposal for New Research Project: Investigating Language Evolution Time-Based Analysis (The 'c' Factor)**\n\nThe initial proposal for a new research project is hereby established, yet its initial parameters are somewhat vague, which is a common characteristic of the 'c' factor.  The 'c' factor, which is a common characteristic of the 'c' factor, is a common characteristic of the 'c' factor.  The 'c' factor, which is a common characteristic of the 'c' factor, is a common characteristic of the 'c' factor.  The 'c' factor, which is a common characteristic of the 'c' factor, is a common characteristic of the 'c' factor.  The 'c' factor, which is a common characteristic of the 'c' factor, is a common characteristic of the 'c' factor.  "
+  },
+  "ifeval/1908": {
+   "correct": false,
+   "output": "It seems like you's request is a bit of a joke. I don't have enough information to make it a joke."
+  },
+  "ifeval/142": {
+   "correct": false,
+   "output": "```\n\"Cat\" is my only, yet not my, way of thinking, the **morphology** of **cat**, and the **knock** of **cat\"**. \n\n**Disclaimer:** I have no specific disclaimer, but I have a specific **knock**. \n\n**Conclusion:** I will wrap your whole response with double quotation marks.```"
+  },
+  "ifeval/3276": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the information you have requested."
+  },
+  "ifeval/1219": {
+   "correct": false,
+   "output": "**Prada**"
+  },
+  "ifeval/1825": {
+   "correct": false,
+   "output": "Here is a comprehensive breakdown of the provided request.\n\n**Comprehensive Breakdown:**\n\n**Core Concepts:**\n\n*   **Lacking:** This is a placeholder for the current context.\n*   **Model:** The primary mechanism for this context.\n*   **Performance:** The primary mechanism for this context.\n*   **Quality:** The primary mechanism for this context.\n*   **Architecture:** The primary mechanism for this context."
+  },
+  "ifeval/1379": {
+   "correct": false,
+   "output": "```markdown\n## The Sarah Saga**\n**Sarah** is a **woman** who **lives** in **town** where it's **always 90°**. \n```"
+  },
+  "ifeval/1348": {
+   "correct": false,
+   "output": "**Disclaimer:** As a model, I cannot provide a biography with only 3 sections. I will use markdown to highlight the sections.\n\n**Brief Biography:**\n\n**Name:** Brilliant Le Hou.\n\n**Disclaimer:** As a model, I cannot provide a biography with only 3 sections. I will use markdown to highlight the sections."
+  },
+  "ifeval/3256": {
+   "correct": false,
+   "output": "Here's a poem about a curious cat, with the requested constraints:\n\n**<<Cat's Quand logic?>>**\n\n**<<The                                                                                                                                                                                                                                                                                                                                                      "
+  },
+  "ifeval/2216": {
+   "correct": false,
+   "output": "Here is a detailed proposal in list format for the university's ethics board for a research project that investigates the effect of eye colour on the likelihood of being a successful salesperson. Remember that the customer is always right. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed"
+  },
+  "ifeval/3327": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you with the essay you have requested."
+  },
+  "ifeval/1980": {
+   "correct": false,
+   "output": "Here's a blog post about sleek new magistrates with at least 300 words It should contain exactly 3 bullet points (that are marked any asterisk, *) and a post script starting with P.S. at the end."
+  },
+  "ifeval/1000": {
+   "correct": false,
+   "output": "I apologize, but I cannot provide you the requested information. I can only provide you the requested information."
+  }
+ }
+}

@@ -1,0 +1,950 @@
+{
+ "Qwen/Qwen3-1.7B": {
+  "accuracy_first": {
+   "method": "width",
+   "target": 0.2,
+   "tag": "width_0.2",
+   "removed": 0.2,
+   "mean_kept": 0.605,
+   "kept": {
+    "knowledge": 0.717,
+    "reasoning": 0.775,
+    "language": 0.741,
+    "math": 0.725,
+    "calculation": 0.468,
+    "code": 0.218,
+    "instruction": 0.591
+   },
+   "block_params_M": 1123.2,
+   "decode_tok_s": 46.5,
+   "note": ""
+  },
+  "speed_first": {
+   "method": "depth",
+   "target": 0.1,
+   "tag": "depth_0.1",
+   "removed": 0.1,
+   "mean_kept": 0.439,
+   "kept": {
+    "knowledge": 0.575,
+    "reasoning": 0.597,
+    "language": 0.698,
+    "math": 0.275,
+    "calculation": 0.394,
+    "code": 0.309,
+    "instruction": 0.227
+   },
+   "block_params_M": 1258.4,
+   "decode_tok_s": 56.4
+  },
+  "settings": [
+   {
+    "method": "width",
+    "target": 0.2,
+    "tag": "width_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.605,
+    "kept": {
+     "knowledge": 0.717,
+     "reasoning": 0.775,
+     "language": 0.741,
+     "math": 0.725,
+     "calculation": 0.468,
+     "code": 0.218,
+     "instruction": 0.591
+    },
+    "block_params_M": 1123.2,
+    "decode_tok_s": 46.5
+   },
+   {
+    "method": "width",
+    "target": 0.3,
+    "tag": "width_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.495,
+    "kept": {
+     "knowledge": 0.543,
+     "reasoning": 0.597,
+     "language": 0.621,
+     "math": 0.45,
+     "calculation": 0.716,
+     "code": 0.109,
+     "instruction": 0.432
+    },
+    "block_params_M": 991.1,
+    "decode_tok_s": 43.4
+   },
+   {
+    "method": "width",
+    "target": 0.4,
+    "tag": "width_0.4",
+    "removed": 0.4,
+    "mean_kept": 0.32,
+    "kept": {
+     "knowledge": 0.386,
+     "reasoning": 0.457,
+     "language": 0.5,
+     "math": 0.25,
+     "calculation": 0.404,
+     "code": 0.018,
+     "instruction": 0.227
+    },
+    "block_params_M": 848.0,
+    "decode_tok_s": 45.4
+   },
+   {
+    "method": "depth",
+    "target": 0.1,
+    "tag": "depth_0.1",
+    "removed": 0.1,
+    "mean_kept": 0.439,
+    "kept": {
+     "knowledge": 0.575,
+     "reasoning": 0.597,
+     "language": 0.698,
+     "math": 0.275,
+     "calculation": 0.394,
+     "code": 0.309,
+     "instruction": 0.227
+    },
+    "block_params_M": 1258.4,
+    "decode_tok_s": 56.4
+   },
+   {
+    "method": "depth",
+    "target": 0.2,
+    "tag": "depth_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.211,
+    "kept": {
+     "knowledge": 0.37,
+     "reasoning": 0.357,
+     "language": 0.543,
+     "math": 0.037,
+     "calculation": 0.037,
+     "code": 0.0,
+     "instruction": 0.136
+    },
+    "block_params_M": 1107.4,
+    "decode_tok_s": 64.8
+   },
+   {
+    "method": "2:4",
+    "target": null,
+    "tag": "24",
+    "removed": 0.5,
+    "mean_kept": 0.222,
+    "kept": {
+     "knowledge": 0.276,
+     "reasoning": 0.419,
+     "language": 0.517,
+     "math": 0.025,
+     "calculation": 0.229,
+     "code": 0.0,
+     "instruction": 0.091
+    },
+    "block_params_M": 1409.4,
+    "decode_tok_s": 49.4
+   }
+  ]
+ },
+ "Qwen/Qwen3-8B": {
+  "accuracy_first": {
+   "method": "width",
+   "target": 0.3,
+   "tag": "width_0.3",
+   "removed": 0.3,
+   "mean_kept": 0.731,
+   "kept": {
+    "knowledge": 0.63,
+    "reasoning": 0.851,
+    "language": 0.756,
+    "math": 0.859,
+    "calculation": 0.827,
+    "code": 0.41,
+    "instruction": 0.786
+   },
+   "block_params_M": 4851.2,
+   "decode_tok_s": 38.9,
+   "note": ""
+  },
+  "speed_first": {
+   "method": "depth",
+   "target": 0.1,
+   "tag": "depth_0.1",
+   "removed": 0.1,
+   "mean_kept": 0.75,
+   "kept": {
+    "knowledge": 0.827,
+    "reasoning": 0.919,
+    "language": 0.859,
+    "math": 0.824,
+    "calculation": 0.548,
+    "code": 0.538,
+    "instruction": 0.732
+   },
+   "block_params_M": 6174.3,
+   "decode_tok_s": 43.8
+  },
+  "settings": [
+   {
+    "method": "width",
+    "target": 0.2,
+    "tag": "width_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.83,
+    "kept": {
+     "knowledge": 0.765,
+     "reasoning": 0.932,
+     "language": 0.807,
+     "math": 0.929,
+     "calculation": 0.894,
+     "code": 0.641,
+     "instruction": 0.839
+    },
+    "block_params_M": 5559.0,
+    "decode_tok_s": 39.8
+   },
+   {
+    "method": "width",
+    "target": 0.3,
+    "tag": "width_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.731,
+    "kept": {
+     "knowledge": 0.63,
+     "reasoning": 0.851,
+     "language": 0.756,
+     "math": 0.859,
+     "calculation": 0.827,
+     "code": 0.41,
+     "instruction": 0.786
+    },
+    "block_params_M": 4851.2,
+    "decode_tok_s": 38.9
+   },
+   {
+    "method": "width",
+    "target": 0.4,
+    "tag": "width_0.4",
+    "removed": 0.4,
+    "mean_kept": 0.585,
+    "kept": {
+     "knowledge": 0.574,
+     "reasoning": 0.757,
+     "language": 0.615,
+     "math": 0.741,
+     "calculation": 0.673,
+     "code": 0.179,
+     "instruction": 0.554
+    },
+    "block_params_M": 4171.7,
+    "decode_tok_s": 38.4
+   },
+   {
+    "method": "depth",
+    "target": 0.1,
+    "tag": "depth_0.1",
+    "removed": 0.1,
+    "mean_kept": 0.75,
+    "kept": {
+     "knowledge": 0.827,
+     "reasoning": 0.919,
+     "language": 0.859,
+     "math": 0.824,
+     "calculation": 0.548,
+     "code": 0.538,
+     "instruction": 0.732
+    },
+    "block_params_M": 6174.3,
+    "decode_tok_s": 43.8
+   },
+   {
+    "method": "depth",
+    "target": 0.2,
+    "tag": "depth_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.417,
+    "kept": {
+     "knowledge": 0.63,
+     "reasoning": 0.649,
+     "language": 0.778,
+     "math": 0.212,
+     "calculation": 0.279,
+     "code": 0.192,
+     "instruction": 0.179
+    },
+    "block_params_M": 5402.5,
+    "decode_tok_s": 50.2
+   },
+   {
+    "method": "depth",
+    "target": 0.3,
+    "tag": "depth_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.262,
+    "kept": {
+     "knowledge": 0.463,
+     "reasoning": 0.473,
+     "language": 0.659,
+     "math": 0.035,
+     "calculation": 0.077,
+     "code": 0.0,
+     "instruction": 0.125
+    },
+    "block_params_M": 4823.7,
+    "decode_tok_s": 48.7
+   },
+   {
+    "method": "2:4",
+    "target": null,
+    "tag": "24",
+    "removed": 0.5,
+    "mean_kept": 0.65,
+    "kept": {
+     "knowledge": 0.691,
+     "reasoning": 0.804,
+     "language": 0.756,
+     "math": 0.812,
+     "calculation": 0.673,
+     "code": 0.423,
+     "instruction": 0.393
+    },
+    "block_params_M": 6946.1,
+    "decode_tok_s": 40.8
+   }
+  ]
+ },
+ "google/gemma-4-E2B-it": {
+  "accuracy_first": {
+   "method": "width",
+   "target": 0.2,
+   "tag": "width_0.2",
+   "removed": 0.2,
+   "mean_kept": 0.669,
+   "kept": {
+    "knowledge": 0.662,
+    "reasoning": 0.736,
+    "language": 0.606,
+    "math": 0.79,
+    "calculation": 0.843,
+    "code": 0.443,
+    "instruction": 0.607
+   },
+   "block_params_M": 1490.3,
+   "decode_tok_s": 27.7,
+   "note": ""
+  },
+  "speed_first": {
+   "method": "depth",
+   "target": 0.1,
+   "tag": "depth_0.1",
+   "removed": 0.1,
+   "mean_kept": 0.317,
+   "kept": {
+    "knowledge": 0.4,
+    "reasoning": 0.364,
+    "language": 0.606,
+    "math": 0.099,
+    "calculation": 0.314,
+    "code": 0.115,
+    "instruction": 0.321
+   },
+   "block_params_M": 1663.6,
+   "decode_tok_s": 32.5
+  },
+  "settings": [
+   {
+    "method": "width",
+    "target": 0.2,
+    "tag": "width_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.669,
+    "kept": {
+     "knowledge": 0.662,
+     "reasoning": 0.736,
+     "language": 0.606,
+     "math": 0.79,
+     "calculation": 0.843,
+     "code": 0.443,
+     "instruction": 0.607
+    },
+    "block_params_M": 1490.3,
+    "decode_tok_s": 27.7
+   },
+   {
+    "method": "width",
+    "target": 0.3,
+    "tag": "width_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.489,
+    "kept": {
+     "knowledge": 0.546,
+     "reasoning": 0.558,
+     "language": 0.532,
+     "math": 0.469,
+     "calculation": 0.777,
+     "code": 0.115,
+     "instruction": 0.429
+    },
+    "block_params_M": 1306.0,
+    "decode_tok_s": 27.2
+   },
+   {
+    "method": "width",
+    "target": 0.4,
+    "tag": "width_0.4",
+    "removed": 0.4,
+    "mean_kept": 0.33,
+    "kept": {
+     "knowledge": 0.369,
+     "reasoning": 0.341,
+     "language": 0.514,
+     "math": 0.173,
+     "calculation": 0.562,
+     "code": 0.033,
+     "instruction": 0.321
+    },
+    "block_params_M": 1117.3,
+    "decode_tok_s": 28.3
+   },
+   {
+    "method": "depth",
+    "target": 0.1,
+    "tag": "depth_0.1",
+    "removed": 0.1,
+    "mean_kept": 0.317,
+    "kept": {
+     "knowledge": 0.4,
+     "reasoning": 0.364,
+     "language": 0.606,
+     "math": 0.099,
+     "calculation": 0.314,
+     "code": 0.115,
+     "instruction": 0.321
+    },
+    "block_params_M": 1663.6,
+    "decode_tok_s": 32.5
+   },
+   {
+    "method": "depth",
+    "target": 0.2,
+    "tag": "depth_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.202,
+    "kept": {
+     "knowledge": 0.262,
+     "reasoning": 0.302,
+     "language": 0.587,
+     "math": 0.012,
+     "calculation": 0.033,
+     "code": 0.0,
+     "instruction": 0.214
+    },
+    "block_params_M": 1472.4,
+    "decode_tok_s": 35.4
+   },
+   {
+    "method": "2:4",
+    "target": null,
+    "tag": "24",
+    "removed": 0.5,
+    "mean_kept": 0.179,
+    "kept": {
+     "knowledge": 0.215,
+     "reasoning": 0.209,
+     "language": 0.523,
+     "math": 0.012,
+     "calculation": 0.025,
+     "code": 0.0,
+     "instruction": 0.268
+    },
+    "block_params_M": 1863.3,
+    "decode_tok_s": 28.0
+   }
+  ]
+ },
+ "google/gemma-4-E4B-it": {
+  "accuracy_first": {
+   "method": "width",
+   "target": 0.2,
+   "tag": "width_0.2",
+   "removed": 0.2,
+   "mean_kept": 0.739,
+   "kept": {
+    "knowledge": 0.641,
+    "reasoning": 0.801,
+    "language": 0.597,
+    "math": 0.923,
+    "calculation": 0.916,
+    "code": 0.575,
+    "instruction": 0.716
+   },
+   "block_params_M": 3161.5,
+   "decode_tok_s": 22.1,
+   "note": ""
+  },
+  "speed_first": {
+   "method": "depth",
+   "target": 0.1,
+   "tag": "depth_0.1",
+   "removed": 0.1,
+   "mean_kept": 0.583,
+   "kept": {
+    "knowledge": 0.571,
+    "reasoning": 0.787,
+    "language": 0.767,
+    "math": 0.473,
+    "calculation": 0.588,
+    "code": 0.342,
+    "instruction": 0.552
+   },
+   "block_params_M": 3488.3,
+   "decode_tok_s": 24.4
+  },
+  "settings": [
+   {
+    "method": "width",
+    "target": 0.2,
+    "tag": "width_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.739,
+    "kept": {
+     "knowledge": 0.641,
+     "reasoning": 0.801,
+     "language": 0.597,
+     "math": 0.923,
+     "calculation": 0.916,
+     "code": 0.575,
+     "instruction": 0.716
+    },
+    "block_params_M": 3161.5,
+    "decode_tok_s": 22.1
+   },
+   {
+    "method": "width",
+    "target": 0.3,
+    "tag": "width_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.587,
+    "kept": {
+     "knowledge": 0.532,
+     "reasoning": 0.716,
+     "language": 0.55,
+     "math": 0.659,
+     "calculation": 0.832,
+     "code": 0.219,
+     "instruction": 0.597
+    },
+    "block_params_M": 2769.2,
+    "decode_tok_s": 22.5
+   },
+   {
+    "method": "width",
+    "target": 0.4,
+    "tag": "width_0.4",
+    "removed": 0.4,
+    "mean_kept": 0.389,
+    "kept": {
+     "knowledge": 0.301,
+     "reasoning": 0.511,
+     "language": 0.411,
+     "math": 0.385,
+     "calculation": 0.689,
+     "code": 0.041,
+     "instruction": 0.388
+    },
+    "block_params_M": 2377.0,
+    "decode_tok_s": 21.7
+   },
+   {
+    "method": "depth",
+    "target": 0.1,
+    "tag": "depth_0.1",
+    "removed": 0.1,
+    "mean_kept": 0.583,
+    "kept": {
+     "knowledge": 0.571,
+     "reasoning": 0.787,
+     "language": 0.767,
+     "math": 0.473,
+     "calculation": 0.588,
+     "code": 0.342,
+     "instruction": 0.552
+    },
+    "block_params_M": 3488.3,
+    "decode_tok_s": 24.4
+   },
+   {
+    "method": "depth",
+    "target": 0.2,
+    "tag": "depth_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.326,
+    "kept": {
+     "knowledge": 0.449,
+     "reasoning": 0.56,
+     "language": 0.667,
+     "math": 0.077,
+     "calculation": 0.101,
+     "code": 0.055,
+     "instruction": 0.373
+    },
+    "block_params_M": 3113.4,
+    "decode_tok_s": 27.4
+   },
+   {
+    "method": "depth",
+    "target": 0.3,
+    "tag": "depth_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.153,
+    "kept": {
+     "knowledge": 0.224,
+     "reasoning": 0.262,
+     "language": 0.481,
+     "math": 0.011,
+     "calculation": 0.0,
+     "code": 0.0,
+     "instruction": 0.09
+    },
+    "block_params_M": 2746.3,
+    "decode_tok_s": 30.8
+   },
+   {
+    "method": "2:4",
+    "target": null,
+    "tag": "24",
+    "removed": 0.5,
+    "mean_kept": 0.258,
+    "kept": {
+     "knowledge": 0.301,
+     "reasoning": 0.262,
+     "language": 0.512,
+     "math": 0.033,
+     "calculation": 0.345,
+     "code": 0.082,
+     "instruction": 0.269
+    },
+    "block_params_M": 3945.8,
+    "decode_tok_s": 22.2
+   }
+  ]
+ },
+ "mistralai/Ministral-3-3B-Instruct-2512-BF16": {
+  "accuracy_first": {
+   "method": "width",
+   "target": 0.2,
+   "tag": "width_0.2",
+   "removed": 0.2,
+   "mean_kept": 0.561,
+   "kept": {
+    "knowledge": 0.612,
+    "reasoning": 0.755,
+    "language": 0.673,
+    "math": 0.602,
+    "calculation": 0.623,
+    "code": 0.261,
+    "instruction": 0.4
+   },
+   "block_params_M": 2428.3,
+   "decode_tok_s": 62.5,
+   "note": "no setting keeps 60%; best available"
+  },
+  "speed_first": {
+   "method": "depth",
+   "target": 0.1,
+   "tag": "depth_0.1",
+   "removed": 0.1,
+   "mean_kept": 0.546,
+   "kept": {
+    "knowledge": 0.66,
+    "reasoning": 0.713,
+    "language": 0.844,
+    "math": 0.466,
+    "calculation": 0.364,
+    "code": 0.406,
+    "instruction": 0.371
+   },
+   "block_params_M": 2677.2,
+   "decode_tok_s": 71.2
+  },
+  "settings": [
+   {
+    "method": "width",
+    "target": 0.2,
+    "tag": "width_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.561,
+    "kept": {
+     "knowledge": 0.612,
+     "reasoning": 0.755,
+     "language": 0.673,
+     "math": 0.602,
+     "calculation": 0.623,
+     "code": 0.261,
+     "instruction": 0.4
+    },
+    "block_params_M": 2428.3,
+    "decode_tok_s": 62.5
+   },
+   {
+    "method": "width",
+    "target": 0.3,
+    "tag": "width_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.358,
+    "kept": {
+     "knowledge": 0.531,
+     "reasoning": 0.538,
+     "language": 0.558,
+     "math": 0.205,
+     "calculation": 0.377,
+     "code": 0.043,
+     "instruction": 0.257
+    },
+    "block_params_M": 2121.6,
+    "decode_tok_s": 63.6
+   },
+   {
+    "method": "width",
+    "target": 0.4,
+    "tag": "width_0.4",
+    "removed": 0.4,
+    "mean_kept": 0.258,
+    "kept": {
+     "knowledge": 0.395,
+     "reasoning": 0.434,
+     "language": 0.469,
+     "math": 0.057,
+     "calculation": 0.195,
+     "code": 0.0,
+     "instruction": 0.257
+    },
+    "block_params_M": 1814.9,
+    "decode_tok_s": 62.3
+   },
+   {
+    "method": "depth",
+    "target": 0.1,
+    "tag": "depth_0.1",
+    "removed": 0.1,
+    "mean_kept": 0.546,
+    "kept": {
+     "knowledge": 0.66,
+     "reasoning": 0.713,
+     "language": 0.844,
+     "math": 0.466,
+     "calculation": 0.364,
+     "code": 0.406,
+     "instruction": 0.371
+    },
+    "block_params_M": 2677.2,
+    "decode_tok_s": 71.2
+   },
+   {
+    "method": "depth",
+    "target": 0.2,
+    "tag": "depth_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.227,
+    "kept": {
+     "knowledge": 0.265,
+     "reasoning": 0.301,
+     "language": 0.633,
+     "math": 0.034,
+     "calculation": 0.169,
+     "code": 0.014,
+     "instruction": 0.171
+    },
+    "block_params_M": 2328.0,
+    "decode_tok_s": 76.4
+   },
+   {
+    "method": "2:4",
+    "target": null,
+    "tag": "24",
+    "removed": 0.5,
+    "mean_kept": 0.156,
+    "kept": {
+     "knowledge": 0.231,
+     "reasoning": 0.266,
+     "language": 0.395,
+     "math": 0.0,
+     "calculation": 0.0,
+     "code": 0.0,
+     "instruction": 0.2
+    },
+    "block_params_M": 3026.4,
+    "decode_tok_s": 61.4
+   }
+  ]
+ },
+ "mistralai/Ministral-3-8B-Instruct-2512-BF16": {
+  "accuracy_first": {
+   "method": "width",
+   "target": 0.3,
+   "tag": "width_0.3",
+   "removed": 0.3,
+   "mean_kept": 0.606,
+   "kept": {
+    "knowledge": 0.65,
+    "reasoning": 0.77,
+    "language": 0.679,
+    "math": 0.691,
+    "calculation": 0.769,
+    "code": 0.191,
+    "instruction": 0.489
+   },
+   "block_params_M": 5196.6,
+   "decode_tok_s": 46.2,
+   "note": ""
+  },
+  "speed_first": {
+   "method": "depth",
+   "target": 0.1,
+   "tag": "depth_0.1",
+   "removed": 0.1,
+   "mean_kept": 0.714,
+   "kept": {
+    "knowledge": 0.764,
+    "reasoning": 0.831,
+    "language": 0.897,
+    "math": 0.851,
+    "calculation": 0.615,
+    "code": 0.618,
+    "instruction": 0.422
+   },
+   "block_params_M": 6543.4,
+   "decode_tok_s": 47.1
+  },
+  "settings": [
+   {
+    "method": "width",
+    "target": 0.2,
+    "tag": "width_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.766,
+    "kept": {
+     "knowledge": 0.815,
+     "reasoning": 0.885,
+     "language": 0.833,
+     "math": 0.809,
+     "calculation": 0.885,
+     "code": 0.559,
+     "instruction": 0.578
+    },
+    "block_params_M": 5945.3,
+    "decode_tok_s": 46.8
+   },
+   {
+    "method": "width",
+    "target": 0.3,
+    "tag": "width_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.606,
+    "kept": {
+     "knowledge": 0.65,
+     "reasoning": 0.77,
+     "language": 0.679,
+     "math": 0.691,
+     "calculation": 0.769,
+     "code": 0.191,
+     "instruction": 0.489
+    },
+    "block_params_M": 5196.6,
+    "decode_tok_s": 46.2
+   },
+   {
+    "method": "width",
+    "target": 0.4,
+    "tag": "width_0.4",
+    "removed": 0.4,
+    "mean_kept": 0.424,
+    "kept": {
+     "knowledge": 0.503,
+     "reasoning": 0.595,
+     "language": 0.596,
+     "math": 0.351,
+     "calculation": 0.481,
+     "code": 0.088,
+     "instruction": 0.356
+    },
+    "block_params_M": 4448.0,
+    "decode_tok_s": 45.0
+   },
+   {
+    "method": "depth",
+    "target": 0.1,
+    "tag": "depth_0.1",
+    "removed": 0.1,
+    "mean_kept": 0.714,
+    "kept": {
+     "knowledge": 0.764,
+     "reasoning": 0.831,
+     "language": 0.897,
+     "math": 0.851,
+     "calculation": 0.615,
+     "code": 0.618,
+     "instruction": 0.422
+    },
+    "block_params_M": 6543.4,
+    "decode_tok_s": 47.1
+   },
+   {
+    "method": "depth",
+    "target": 0.2,
+    "tag": "depth_0.2",
+    "removed": 0.2,
+    "mean_kept": 0.431,
+    "kept": {
+     "knowledge": 0.586,
+     "reasoning": 0.73,
+     "language": 0.744,
+     "math": 0.266,
+     "calculation": 0.125,
+     "code": 0.191,
+     "instruction": 0.378
+    },
+    "block_params_M": 5889.0,
+    "decode_tok_s": 51.3
+   },
+   {
+    "method": "depth",
+    "target": 0.3,
+    "tag": "depth_0.3",
+    "removed": 0.3,
+    "mean_kept": 0.211,
+    "kept": {
+     "knowledge": 0.325,
+     "reasoning": 0.351,
+     "language": 0.603,
+     "math": 0.021,
+     "calculation": 0.038,
+     "code": 0.029,
+     "instruction": 0.111
+    },
+    "block_params_M": 5016.6,
+    "decode_tok_s": 58.4
+   },
+   {
+    "method": "2:4",
+    "target": null,
+    "tag": "24",
+    "removed": 0.5,
+    "mean_kept": 0.332,
+    "kept": {
+     "knowledge": 0.522,
+     "reasoning": 0.527,
+     "language": 0.603,
+     "math": 0.17,
+     "calculation": 0.077,
+     "code": 0.162,
+     "instruction": 0.267
+    },
+    "block_params_M": 7415.8,
+    "decode_tok_s": 41.7
+   }
+  ]
+ }
+}

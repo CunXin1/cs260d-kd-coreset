@@ -1,0 +1,37 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "calib": "chat",
+ "n_calib": 64,
+ "method": "depth",
+ "criterion": "loss",
+ "target": 0.1,
+ "removed_layers": [
+  2,
+  17,
+  27,
+  28
+ ],
+ "removal_order": [
+  28,
+  27,
+  2,
+  17
+ ],
+ "loss_trace": [
+  1.8115,
+  1.7886,
+  1.807,
+  1.8316,
+  1.8503
+ ],
+ "total_params_M": 7418.9,
+ "lm_params_M": 6796.6,
+ "block_params_M": 6174.3,
+ "block_nonzero_M": 6174.3,
+ "live_layers": 32,
+ "ppl_wikitext": 10.635,
+ "prefill_s": 0.034,
+ "decode_tok_s": 43.8,
+ "peak_mem_GB": 14.93,
+ "minutes": 2.4
+}
