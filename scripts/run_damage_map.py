@@ -24,6 +24,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--models", nargs="+", default=PRUNED_MODELS)
 p.add_argument("--out_dir", default="results/eval")
 p.add_argument("--collapse", type=float, default=0.3, help="mean kept below which higher levels are skipped")
+p.add_argument("--no_skip", action="store_true", help="evaluate every level, even after a collapse")
 args = p.parse_args()
 
 suite = load_suite()
@@ -66,7 +67,7 @@ for name in args.models:
             print("\n".join(tail[-9:]) if r.returncode == 0 else r.stderr[-2000:], flush=True)
         if method in ("width", "depth") and method not in collapsed and out.exists():
             k = mean_kept(model_dir / "dense.json", out)
-            if k < args.collapse:
+            if k < args.collapse and not args.no_skip:
                 collapsed[method] = f"{int(target * 100)}% (mean kept {k:.2f})"
     if skipped:
         (model_dir / "skipped.json").write_text(json.dumps(skipped, indent=1), encoding="utf-8")
