@@ -1,0 +1,49 @@
+{
+ "model": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+ "calib": "c4",
+ "n_calib": 64,
+ "method": "depth",
+ "criterion": "loss",
+ "target": 0.3,
+ "removed_layers": [
+  5,
+  8,
+  9,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "removal_order": [
+  13,
+  12,
+  14,
+  8,
+  15,
+  9,
+  16,
+  5
+ ],
+ "loss_trace": [
+  2.8486,
+  2.8955,
+  2.9491,
+  3.034,
+  3.1556,
+  3.3108,
+  3.5211,
+  3.6874,
+  3.9379
+ ],
+ "total_params_M": 2917.9,
+ "lm_params_M": 2497.8,
+ "block_params_M": 2095.2,
+ "block_nonzero_M": 2095.2,
+ "live_layers": 18,
+ "ppl_wikitext": 28.617,
+ "prefill_s": 0.0139,
+ "decode_tok_s": 85.8,
+ "peak_mem_GB": 5.91,
+ "minutes": 1.3
+}
