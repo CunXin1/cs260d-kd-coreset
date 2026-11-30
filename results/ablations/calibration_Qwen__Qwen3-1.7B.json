@@ -1,0 +1,145 @@
+{
+ "dense | -": {
+  "ppl": 14.61,
+  "removed_layers": null,
+  "minutes": 2.1,
+  "accuracy": {
+   "knowledge": 0.605,
+   "reasoning": 0.806,
+   "language": 0.58,
+   "math": 0.77,
+   "calculation": 0.727,
+   "code": 0.54,
+   "instruction": 0.55,
+   "knowledge_cloze": 0.381,
+   "reasoning_cloze": 0.556
+  },
+  "kept": {
+   "knowledge": 1.0,
+   "reasoning": 1.0,
+   "language": 1.0,
+   "math": 1.0,
+   "calculation": 1.0,
+   "code": 1.0,
+   "instruction": 1.0,
+   "knowledge_cloze": 1.0,
+   "reasoning_cloze": 1.0
+  }
+ },
+ "width:0.2 | c4": {
+  "ppl": 23.56,
+  "removed_layers": null,
+  "minutes": 2.3,
+  "accuracy": {
+   "knowledge": 0.219,
+   "reasoning": 0.269,
+   "language": 0.555,
+   "math": 0.03,
+   "calculation": 0.02,
+   "code": 0.0,
+   "instruction": 0.113,
+   "knowledge_cloze": 0.319,
+   "reasoning_cloze": 0.419
+  },
+  "kept": {
+   "knowledge": 0.236,
+   "reasoning": 0.264,
+   "language": 0.784,
+   "math": 0.039,
+   "calculation": 0.028,
+   "code": 0.0,
+   "instruction": 0.136,
+   "knowledge_cloze": 0.562,
+   "reasoning_cloze": 0.652
+  }
+ },
+ "width:0.2 | chat": {
+  "ppl": 25.27,
+  "removed_layers": null,
+  "minutes": 2.5,
+  "accuracy": {
+   "knowledge": 0.524,
+   "reasoning": 0.688,
+   "language": 0.53,
+   "math": 0.55,
+   "calculation": 0.4,
+   "code": 0.14,
+   "instruction": 0.45,
+   "knowledge_cloze": 0.329,
+   "reasoning_cloze": 0.512
+  },
+  "kept": {
+   "knowledge": 0.717,
+   "reasoning": 0.775,
+   "language": 0.741,
+   "math": 0.662,
+   "calculation": 0.459,
+   "code": 0.204,
+   "instruction": 0.591,
+   "knowledge_cloze": 0.625,
+   "reasoning_cloze": 0.775
+  }
+ },
+ "depth:0.1 | c4": {
+  "ppl": 15.87,
+  "removed_layers": [
+   12,
+   13,
+   14
+  ],
+  "minutes": 2.3,
+  "accuracy": {
+   "knowledge": 0.31,
+   "reasoning": 0.45,
+   "language": 0.52,
+   "math": 0.1,
+   "calculation": 0.567,
+   "code": 0.12,
+   "instruction": 0.263,
+   "knowledge_cloze": 0.367,
+   "reasoning_cloze": 0.487
+  },
+  "kept": {
+   "knowledge": 0.362,
+   "reasoning": 0.512,
+   "language": 0.776,
+   "math": 0.117,
+   "calculation": 0.706,
+   "code": 0.204,
+   "instruction": 0.364,
+   "knowledge_cloze": 0.787,
+   "reasoning_cloze": 0.764
+  }
+ },
+ "depth:0.1 | chat": {
+  "ppl": 18.85,
+  "removed_layers": [
+   14,
+   15,
+   26
+  ],
+  "minutes": 2.9,
+  "accuracy": {
+   "knowledge": 0.438,
+   "reasoning": 0.525,
+   "language": 0.495,
+   "math": 0.23,
+   "calculation": 0.273,
+   "code": 0.22,
+   "instruction": 0.212,
+   "knowledge_cloze": 0.376,
+   "reasoning_cloze": 0.456
+  },
+  "kept": {
+   "knowledge": 0.575,
+   "reasoning": 0.597,
+   "language": 0.698,
+   "math": 0.286,
+   "calculation": 0.376,
+   "code": 0.333,
+   "instruction": 0.25,
+   "knowledge_cloze": 0.75,
+   "reasoning_cloze": 0.719
+  }
+ }
+}

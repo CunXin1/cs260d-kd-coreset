@@ -40,7 +40,7 @@ Three families with different architectures and training recipes, a small and a 
   - Width removes 20 / 30 / 40% of block parameters (it degrades slowly), depth 10 / 20 / 30% (it collapses early). They meet at 20% and 30%.
   - 2:4 has a fixed level of 50%. Other N:M patterns (e.g. 3:4, 25%) have no hardware support, so they would not run faster or use less memory.
 - **Not included.** Attention heads are not pruned: in GQA models, attention holds a small share of the parameters.
-- **Calibration data.** Pruning scores use 64 C4 chunks. An ablation swaps in math (GSM8K) or code (MBPP) text, to test whether the calibration data decides which capabilities survive.
+- **Calibration data.** Pruning scores use 64 chunks of 512 tokens of chat-format data: recovery-pool prompts from all 7 capabilities (train splits), answered by the dense model itself in its chat template (`chat_calibration`, cached per model). The usual plain web text (C4) is an ablation, and so are math (GSM8K) and code (MBPP) text. The choice matters a great deal for instruct models (§4, finding 3).
 - **Capabilities.** A fixed 1,000-question suite in 7 capabilities, each with easy / medium / hard items: knowledge (MMLU), reasoning (ARC-Easy / Challenge), language (HellaSwag, Winogrande), math (GSM8K), calculation (arithmetic, up to 4×3-digit multiplication), code (HumanEval, MBPP, executed against unit tests), instruction following (IFEval). Plus WikiText-2 perplexity. Multiple choice is scored by log-likelihood; the rest by greedy generation with the model's chat template. The 7 capabilities are the same as those of the recovery prompt pool, so damage per capability maps directly to an allocation of recovery data. We report a 7-axis radar chart per model.
   - Sizes: knowledge 210, reasoning 160, language 200, math 100, calculation 150, code 100, instruction following 80. Multiple choice (570 items) is cheap, so those axes are large; generation (430 items) dominates evaluation time.
   - Every axis keeps room to fall: the hard calculation tier uses 3×2- and 3×3-digit products and a·b + c, solved about half the time by the dense models. (4×3-digit products and (a + b)·c − d, used in the first suite, were solved 5% and 0% of the time.)
@@ -122,10 +122,23 @@ What we learned:
 3. **Gains depend on the evaluation domain.** Damage-based selection helps a lot on WikiText but not on C4. A single perplexity number cannot tell us what was repaired. This is the main reason for the per-capability damage map.
 4. **Classic coreset weighting fails here.** CRAIG's cluster-size weights (up to 186× the mean) let a few sequences dominate Adam updates, and the result is the worst of all methods.
 
-**First v2 findings** (first, 680-question suite; first pruning version: one-shot Block Influence for depth, no bias compensation for width):
+**First v2 findings.** Findings 1, 2 and 4 come from the first 680-question suite and the first pruning version (one-shot Block Influence for depth, no bias compensation for width); finding 3 from the current suite and methods.
 1. **Small models have no slack to prune.** Qwen3-0.6B (dense 0.535 overall) falls to 0.16 after removing only 15% of block parameters by width. MMLU and ARC drop to chance, and code and arithmetic to 0; the model also stops obeying the non-thinking mode. WikiText-2 perplexity only rises from 17.8 to 36.5, so it hides the collapse. Removing 25–45% stays at the same floor (0.13–0.14). We therefore study Qwen3 at 1.7B and 8B.
 2. **Depth hurts more than width, even after industrial recovery.** Relative to Llama-3.1-8B, Minitron-4B-Width keeps 87% of GSM8K accuracy (0.48 vs. 0.55) and Minitron-4B-Depth 47% (0.26).
-3. **One-shot layer selection is fragile.** With Block Influence, depth pruning at 35% removal pushes WikiText-2 perplexity above 1,000 for 7 of the 8 models we pruned, and both Gemma 4 models collapse at 25%. This led us to the greedy loss-based criterion of §2.2.
+3. **Calibrate an instruct model on chat data, not web text** (Qwen3-1.7B, 1,000-question suite; fraction of the items the dense model answers correctly that the pruned model still answers correctly):
+
+   | Setting / calibration | WikiText-2 ppl | Knowledge | Reasoning | Language | Math | Calculation | Code | Instruction |
+   |---|---|---|---|---|---|---|---|---|
+   | Width 20% / C4 | 23.6 | 0.24 | 0.26 | 0.78 | 0.04 | 0.03 | 0.00 | 0.14 |
+   | Width 20% / chat | 25.3 | **0.72** | **0.78** | 0.74 | **0.66** | **0.46** | **0.20** | **0.59** |
+   | Depth 10% / C4 | 15.9 | 0.36 | 0.51 | 0.78 | 0.12 | 0.71 | 0.20 | 0.36 |
+   | Depth 10% / chat | 18.9 | **0.57** | **0.60** | 0.70 | **0.29** | 0.38 | **0.33** | 0.25 |
+
+   - At the same size, chat-format calibration turns a width-pruned model that has lost almost every generative skill into one that keeps most of them. Perplexity points the wrong way.
+   - Web-text calibration mainly removes what instruction tuning added. Scored on the option texts instead of the letters (cloze), the C4-pruned model still keeps 56% of MMLU (letters: 24%); it ignores the non-thinking mode and drifts off topic. Plain text never exercises chat turns or answer formats, so the channels that carry them look unimportant.
+   - Depth pruning gains less consistently: knowledge, reasoning, math and code improve, arithmetic and instruction following drop. Whole layers are chosen, so a different calibration set removes different layers.
+   - All main runs therefore use chat calibration; the C4 runs are kept as the ablation (`results/pruning_c4/`, `results/eval_c4/`, `results/ablations/`).
+4. **One-shot layer selection is fragile.** With Block Influence, depth pruning at 35% removal pushes WikiText-2 perplexity above 1,000 for 7 of the 8 models we pruned, and both Gemma 4 models collapse at 25%. This led us to the greedy loss-based criterion of §2.2.
 
 ## 5. Plan until Dec 11
 | Dates | Work |

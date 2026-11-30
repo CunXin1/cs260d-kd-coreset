@@ -24,7 +24,15 @@ Levels are the fraction of decoder-block parameters removed (embeddings, LM head
 | 2:4 | 50% | 2 of every 4 consecutive weights | Wanda score abs(W)·‖X‖; runs on sparse tensor cores |
 
 Width and depth meet at 20% and 30%. Width goes further because it degrades slowly; depth starts lower because
-it collapses early. Calibration: 64 chunks of 512 tokens from C4. Depth never removes the first or last layer, or
+it collapses early.
+
+**Calibration: chat format.** 64 chunks of 512 tokens built from recovery-pool prompts (train splits, all 7
+capabilities) answered by the dense model in its own chat template (`get_calibration(model, tok, "chat")`, cached in
+`checkpoints/calib/`). With plain C4 text, the channels that carry chat turns and answer formats look unimportant
+and are removed first: on Qwen3-1.7B at 20% width, C4 calibration keeps 4% of the GSM8K problems the dense model
+solves and chat calibration 66% (full table in `proposal.md` §4). C4-calibrated runs are the ablation:
+`results/pruning_c4/`, `results/eval_c4/`, `checkpoints/pruned_c4/`, and `results/ablations/`.
+`scripts/calib_ablation.py` reruns the comparison for any model. Depth never removes the first or last layer, or
 Gemma 4's KV "store" layers.
 
 Why these choices: one-shot Block Influence (the first version) ignores how removed layers interact. On

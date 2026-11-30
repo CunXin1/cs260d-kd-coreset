@@ -14,7 +14,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.eval.runner import evaluate_suite, summarize  # noqa: E402
 from kdcore.eval.suite import load_suite  # noqa: E402
-from kdcore.pruning import load_calibration, load_model, prune, summary  # noqa: E402
+from kdcore.pruning import load_model, prune, summary  # noqa: E402
+from kdcore.pruning.calibration import get_calibration  # noqa: E402
 from kdcore.models import QUANTIZED_4BIT  # noqa: E402
 from kdcore.pruning.recipe import apply_recipe, recipe_path, tag  # noqa: E402
 import torch  # noqa: E402
@@ -23,7 +24,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--model", required=True)
 p.add_argument("--method", default="dense", choices=["dense", "width", "depth", "2:4"])
 p.add_argument("--target", type=float, default=None, help="fraction of block params removed (width / depth)")
-p.add_argument("--calib", default="c4")
+p.add_argument("--calib", default="chat")
 p.add_argument("--n_calib", type=int, default=64)
 p.add_argument("--categories", nargs="*", default=None)
 p.add_argument("--batch_size", type=int, default=None, help="generation batch; default: fit free GPU memory")
@@ -40,7 +41,7 @@ if args.method != "dense":
         info = torch.load(path, weights_only=False)
         apply_recipe(model, info)
     else:
-        calib = load_calibration(tok, args.calib, n=args.n_calib)
+        calib = get_calibration(model, tok, args.calib, n=args.n_calib)
         kw = {"target": args.target} if args.method in ("width", "depth") else {}
         info = prune(model, args.method, calib, **kw)
     info = {k: v for k, v in info.items() if k in ("keep_ratio", "target", "removed_layers")}

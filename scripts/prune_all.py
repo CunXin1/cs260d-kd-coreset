@@ -20,14 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.data import wikitext_test  # noqa: E402
 from kdcore.evaluate import perplexity  # noqa: E402
 from kdcore.models import PRUNED_MODELS  # noqa: E402
-from kdcore.pruning import bos_first, latency, live_layers, load_calibration, load_model, prune, summary  # noqa: E402
+from kdcore.pruning import bos_first, latency, live_layers, load_model, prune, summary  # noqa: E402
+from kdcore.pruning.calibration import get_calibration  # noqa: E402
 from kdcore.pruning.arch import mlp_projections  # noqa: E402
 from kdcore.pruning.recipe import GRID, recipe_path, tag, to_json  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--models", nargs="+", default=PRUNED_MODELS)
 p.add_argument("--methods", nargs="+", default=["width", "depth", "2:4"], help="subset of the methods in GRID")
-p.add_argument("--calib", default="c4")
+p.add_argument("--calib", default="chat", help="chat (default, cached per model), c4, gsm8k, code, wikitext")
 p.add_argument("--n_calib", type=int, default=64)
 p.add_argument("--wiki_segments", type=int, default=8)
 p.add_argument("--out_dir", default="results/pruning")
@@ -62,7 +63,7 @@ for name in args.models:
         t0 = time.time()
         model, tok = load_model(name)
         if calib is None:
-            calib = load_calibration(tok, args.calib, n=args.n_calib)
+            calib = get_calibration(model, tok, args.calib, n=args.n_calib)  # model is still dense here
         mlp_width = {i: mlp_projections(l)[2].in_features for i, l in live_layers(model)}
         try:
             kw = {"target": target} if method != "2:4" else {"return_masks": True}

@@ -18,7 +18,7 @@ The goal is practical rules: how far a model can be pruned, how much recovery da
   - width: remove MLP channels by Wanda-sp score, with FLAP's bias compensation for the removed channels;
   - 2:4 semi-structured sparsity: Wanda score, run on sparse tensor cores.
 
-  Width and depth are compared at matched removal of block parameters. Width uses 20 / 30 / 40% (it degrades slowly), depth 10 / 20 / 30% (it collapses early), and 2:4 is fixed at 50%: 7 settings per model.
+  Width and depth are compared at matched removal of block parameters. Width uses 20 / 30 / 40% (it degrades slowly), depth 10 / 20 / 30% (it collapses early), and 2:4 is fixed at 50%: 7 settings per model. Pruning scores are computed on chat-format calibration data: training prompts answered by the dense model in its own chat template. Plain web text (C4) is kept as an ablation (see findings).
 - **Damage map.** For each model and pruning setting we measure each capability on a fixed 1,000-question suite in the same 7 capabilities as the recovery data (knowledge, reasoning, language, math, calculation, code, instruction following), each with easy / medium / hard items, plus perplexity, latency and memory. Damage is measured on the questions the dense model answers correctly: the fraction the pruned model still gets right. We report it as 7-axis radar charts.
 - **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned model is then trained with bf16 LoRA on these answers. Teacher and student never share the GPU, so every model fits on one RTX 4090.
 - **Damage-aware data allocation.** Under a fixed budget, we compare four rules:
@@ -57,8 +57,9 @@ What we learned:
 - **One perplexity number cannot tell us what was repaired.** The gain shows up on WikiText but not on C4. This motivates the per-capability damage map.
 - **CRAIG's cluster-size weights fail under Adam.** They let a few sequences dominate the updates.
 
-**First v2 findings (first, 680-question suite).**
-- **Small models have no slack to prune.** Qwen3-0.6B (dense 0.535 overall) falls to 0.16 after removing only 15% of block parameters by width. MMLU and ARC drop to chance, and code and arithmetic to 0. Perplexity only rises from 17.8 to 36.5, so it hides the collapse. Deeper cuts (25–45%) stay at the same floor. We therefore study Qwen3 at 1.7B and 8B.
+**First v2 findings.**
+- **Calibrate an instruct model on chat data, not web text.** Pruning Qwen3-1.7B by 20% width with the usual C4 calibration keeps only 4% of the GSM8K problems the dense model solves, 0% of the code and 14% of the instructions, and MMLU/ARC fall to chance. Calibrating on chat-format data instead keeps 66%, 20% and 59%, and 72–78% on MMLU/ARC, at the same size. Perplexity points the wrong way (23.6 vs. 25.3). Scored on the option texts rather than letters, C4-pruned MMLU still keeps 56%: web-text calibration removes what instruction tuning added (answer formats, chat behavior) more than the knowledge itself. Depth pruning gains less consistently (knowledge, math, code up; arithmetic, instructions down).
+- **Small models have no slack to prune** (first, 680-question suite). Qwen3-0.6B (dense 0.535 overall) falls to 0.16 after removing only 15% of block parameters by width. MMLU and ARC drop to chance, and code and arithmetic to 0. Perplexity only rises from 17.8 to 36.5, so it hides the collapse. Deeper cuts (25–45%) stay at the same floor. We therefore study Qwen3 at 1.7B and 8B.
 - **Depth hurts more than width, even after industrial recovery.** Relative to Llama-3.1-8B, Minitron-4B-Width keeps 87% of GSM8K accuracy and Minitron-4B-Depth 47%. Without recovery, our depth pruning at 35% removal pushes WikiText-2 perplexity above 1,000 for 7 of the 8 models we pruned (Llama-3.2-3B: 9.7 → 316). Both Gemma 4 models already collapse at 25%, because their tail layers share KV caches.
 
 **Plan (by Dec 11).**

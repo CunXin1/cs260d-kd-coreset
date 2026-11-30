@@ -27,12 +27,17 @@ ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINTS = ROOT / "checkpoints" / "pruned"
 
 
-def tag(method, target=None, calib="c4"):
+# Calibration of the main runs. Chat-format calibration keeps far more of an instruct model than plain C4 text
+# (Qwen3-1.7B, width 20%: GSM8K kept 0.66 vs. 0.04); C4 runs are the ablation (results/*_c4/).
+DEFAULT_CALIB = "chat"
+
+
+def tag(method, target=None, calib=DEFAULT_CALIB):
     t = method.replace(":", "") + (f"_{target}" if target is not None else "")
-    return t + (f"_calib-{calib}" if calib != "c4" else "")
+    return t + (f"_calib-{calib}" if calib != DEFAULT_CALIB else "")
 
 
-def recipe_path(name, method, target=None, calib="c4"):
+def recipe_path(name, method, target=None, calib=DEFAULT_CALIB):
     return CHECKPOINTS / name.replace("/", "__") / f"{tag(method, target, calib)}.pt"
 
 

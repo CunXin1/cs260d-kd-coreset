@@ -71,6 +71,22 @@ def chat_calibration(model, tok, n=64, seq_len=512, seed=0, max_new_tokens=256):
     return bos_first(torch.tensor(ids[:n * seq_len]).view(n, seq_len), tok)
 
 
+def get_calibration(model, tok, source="chat", n=64, seq_len=512):
+    """Calibration chunks from any source. "chat" needs the dense model (call before pruning) and is cached in
+    checkpoints/calib/, so every setting of a model is pruned with the same chunks."""
+    if source != "chat":
+        return load_calibration(tok, source, n=n, seq_len=seq_len)
+    from pathlib import Path
+    name = model.config._name_or_path.replace("/", "__")
+    path = Path(__file__).resolve().parents[2] / "checkpoints" / "calib" / f"{name}_chat_{n}x{seq_len}.pt"
+    if path.exists():
+        return torch.load(path)
+    calib = chat_calibration(model, tok, n=n, seq_len=seq_len)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(calib, path)
+    return calib
+
+
 @torch.no_grad()
 def run_calibration(model, calib):
     """Forward every calibration chunk; forward hooks registered by the caller collect statistics."""
