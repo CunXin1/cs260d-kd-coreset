@@ -1,4 +1,4 @@
-"""Download the v2 model set (proposal2.md) into the HuggingFace cache.
+"""Download the v2 model set (proposal.md) into the HuggingFace cache.
 
 Llama repos are gated: accept the license on huggingface.co and run `huggingface-cli login` first.
 """

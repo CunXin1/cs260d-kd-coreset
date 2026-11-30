@@ -3,8 +3,8 @@
 CS 260D (UCLA, Fall 2026) course project on pruning LLMs and recovering them with data.
 
 ## Project
-- **v1 (done, pilot).** Results in `results/`, summarized in §4 of `proposal2.md` (the v1 proposal and summary were removed; they are in git history). OPT-125M with 50% of MLP channels pruned, online KD recovery, and a comparison of data-selection methods (random, highest-KL, CRAIG-KD, damage-weighted coverage). Keep `results/` unchanged; it is the record of the pilot.
-- **v2 (current direction).** `proposal2.md`, `summary2.md`. *What does pruning break, and what brings it back?*
+- **v1 (done, pilot).** Results in `results/`, summarized in §4 of `proposal.md` (the v1 proposal and summary were removed; they are in git history). OPT-125M with 50% of MLP channels pruned, online KD recovery, and a comparison of data-selection methods (random, highest-KL, CRAIG-KD, damage-weighted coverage). Keep `results/` unchanged; it is the record of the pilot.
+- **v2 (current direction).** `proposal.md`, `summary.md`. *What does pruning break, and what brings it back?*
   - **Pruning methods.** Three methods in `kdcore/pruning/`:
     - **depth:** remove whole layers by Block Influence;
     - **width:** remove MLP channels by Wanda-sp score;
@@ -75,7 +75,7 @@ Pruning implementation notes:
 - [x] `kdcore/pruning/` with depth / width / 2:4, smoke-tested on Qwen3-0.6B, Llama-3.2-3B, Gemma-4-E2B and Ministral-3-3B
   - Width hurts least at matched removal; depth decodes fastest.
   - Block Influence collapses Gemma-4-E2B, because it removes the KV-sharing tail layers.
-- [ ] Submit the one-page summary (Nov 30): fill in team names, verify citations (Self-Data Distillation, LLM-KICK); submitting v2 (`summary2.md`)
+- [ ] Submit the one-page summary (Nov 30): fill in team names, verify citations (Self-Data Distillation, LLM-KICK); submitting v2 (`summary.md`)
 - [ ] Verify the 2:4 sparse tensor-core speed-up (`accelerate=True`)
 - [ ] lm-eval harness and the damage map (four small models first, then the four 8B-class models and the references)
 - [ ] Offline teacher generation (answers + top-20 probabilities) and the bf16 LoRA recovery grid
