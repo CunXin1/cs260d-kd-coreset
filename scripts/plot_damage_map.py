@@ -4,6 +4,7 @@
 Reads results/eval/<model>/*.json and writes to results/damage_map/:
     <model>.png      three radars (width / depth / 2:4), dense vs. every pruning level; dotted = chance
     overview.png     all pruned models, dense vs. width 20% / depth 20% / 2:4
+    skipped.md       every setting not evaluated because a lower level of its method had collapsed (one table)
     scores.md        accuracy per axis, and `kept`: of the items the dense model answers correctly, the fraction the
                      pruned model still answers correctly. Items the dense model already fails cannot show damage,
                      so `kept` measures what pruning broke, free of floor and ceiling effects.
@@ -151,4 +152,14 @@ axs.flat[0].legend(loc="upper right", bbox_to_anchor=(1.4, 1.15), fontsize=8)
 fig.tight_layout()
 fig.savefig(OUT / "overview.png", dpi=110)
 (OUT / "scores.md").write_text("\n".join(lines), encoding="utf-8")
+
+# all skipped settings in one place
+rows = [(SHORT[name], t, why) for name in PRUNED_MODELS
+        for f in [EVAL / name.replace("/", "__") / "skipped.json"] if f.exists()
+        for t, why in json.loads(f.read_text(encoding="utf-8")).items()]
+(OUT / "skipped.md").write_text("\n".join(
+    ["# Settings not evaluated", "", "A lower level of the same method had collapsed (mean kept over the 7 "
+     "capabilities < 0.3), so higher levels were skipped (`scripts/run_damage_map.py`).", "",
+     "| model | setting | reason |", "|---|---|---|"] + [f"| {m} | {t} | {why} |" for m, t, why in rows]) + "\n",
+    encoding="utf-8")
 print(f"wrote {OUT}/")

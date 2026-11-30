@@ -49,7 +49,7 @@ for name in args.models:
     collapsed, skipped = {}, {}
     for method, target in configs:
         out = model_dir / f"{tag(method, target)}.json"
-        if method in collapsed:
+        if method in collapsed and not out.exists():
             skipped[tag(method, target)] = f"{method} collapsed at {collapsed[method]}"
             print(f"[skip] {name} {method} {target}: collapsed at {collapsed[method]}", flush=True)
             continue
