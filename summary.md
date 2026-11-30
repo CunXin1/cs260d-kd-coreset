@@ -1,5 +1,5 @@
 **What Does Pruning Break, and What Brings It Back? Damage Maps and Recovery Laws for Pruned LLMs**
-CS 260D (v2) · Team: _[names]_
+CS 260D (v2) · Team: Ruibo Sun, Yidian Chen, Jingyu Huang
 
 **Problem.** Structured pruning really makes LLMs smaller and faster, but quality drops sharply. Papers usually summarize the damage with a single perplexity or average score. We ask two questions:
 1. **What exactly breaks?** Do math, code, knowledge and instruction following degrade at the same rate, and how does this depend on model size and model family?

@@ -1,6 +1,6 @@
 # What Does Pruning Break, and What Brings It Back? Damage Maps and Recovery Laws for Pruned LLMs
 
-CS 260D project proposal (v2) · Team: _[names]_ · Code: `github.com/martinjingyu/cs260d-kd-coreset`
+CS 260D project proposal (v2) · Team: Ruibo Sun, Yidian Chen, Jingyu Huang · Code: `github.com/martinjingyu/cs260d-kd-coreset`
 
 ## 1. Problem and motivation
 Structured pruning removes whole channels, heads or layers. Unlike unstructured sparsity, the model really gets smaller and faster, but quality drops sharply. Pruning papers usually report one number (perplexity, or an average over zero-shot tasks) and then recover with whatever data is at hand. This hides two questions that matter for anyone who wants to use a pruned model:
