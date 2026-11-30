@@ -17,3 +17,4 @@ scikit-learn>=1.9.1
 numpy>=2.5.5
 sentencepiece
 protobuf
+python-docx        # scripts/md_to_docx.py (summary.docx)
