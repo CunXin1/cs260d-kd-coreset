@@ -17,12 +17,12 @@ from pathlib import Path
 import torch
 from transformers import LogitsProcessor, LogitsProcessorList
 
-from ..eval.runner import NUMBER, _with_bos, build_prompt
+from ..eval.runner import NUMBER, _with_bos, auto_batch, build_prompt
 
 ROOT = Path(__file__).resolve().parents[2]
 TEACHER_DIR = ROOT / "checkpoints" / "teacher"
 SHARD = 512
-LETTER = re.compile(r"Answer:\s*\(?([A-E])\b")
+LETTER = re.compile(r"Answer:\**\s*\(?\**([A-E])\b")  # also matches "**Answer:** B"
 
 
 def teacher_dir(name):
@@ -87,8 +87,9 @@ def answer_batch(model, tok, records, max_new_tokens, k=20):
     return out
 
 
-def generate(model, tok, name, records, batch_size=16, k=20, log=print):
-    """Answer `records` (pool records), skipping ids already stored; returns the number of new answers."""
+def generate(model, tok, name, records, batch_size=None, k=20, log=print):
+    """Answer `records` (pool records), skipping ids already stored; returns the number of new answers.
+    `batch_size=None` fills the free GPU memory (assuming prompts of up to 1,024 tokens)."""
     out_dir = teacher_dir(name)
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.json"
@@ -99,7 +100,7 @@ def generate(model, tok, name, records, batch_size=16, k=20, log=print):
     for cap in dict.fromkeys(r["capability"] for r in todo):
         group = sorted((r for r in todo if r["capability"] == cap), key=lambda r: len(r["prompt"]), reverse=True)
         max_new = group[0]["max_new_tokens"]
-        bs = max(1, batch_size * 256 // max(max_new, 256))
+        bs = batch_size or auto_batch(model, 1024 + max_new)
         for start in range(0, len(group), SHARD):
             chunk, answers = group[start:start + SHARD], []
             for b in range(0, len(chunk), bs):

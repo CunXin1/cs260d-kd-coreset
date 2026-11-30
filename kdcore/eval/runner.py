@@ -10,6 +10,7 @@ import re
 
 import torch
 import torch.nn.functional as F
+from transformers import StoppingCriteria, StoppingCriteriaList
 
 from .codeexec import run_programs
 from .fewshot import STOP, fewshot_prompt, load_fewshot
@@ -68,20 +69,63 @@ def cut_plain(out):
     return out if out.lstrip().startswith("```") else out.split("\n\n")[0]
 
 
+class RepetitionStop(StoppingCriteria):
+    """Stops a sequence once its last `window` tokens repeat with a period of at most `max_period`, i.e. a block
+    of <= 48 tokens recurs verbatim at least three times in a row. Heavily pruned models often fall into such
+    loops and would otherwise run to the token limit; a looping answer is wrong either way, so this saves time
+    without changing scores (checked every `every` steps to keep the overhead small)."""
+
+    def __init__(self, prompt_len, window=96, max_period=48, every=16):
+        self.prompt_len, self.window, self.max_period, self.every = prompt_len, window, max_period, every
+
+    def __call__(self, input_ids, scores, **kwargs):
+        n = input_ids.shape[1] - self.prompt_len
+        done = torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
+        W, P = self.window, self.max_period
+        if n < W + P or n % self.every:
+            return done
+        tail = input_ids[:, -(W + P):]
+        last = tail[:, P:]
+        for p in range(1, P + 1):
+            done |= (last == tail[:, P - p:P - p + W]).all(1)
+        return done
+
+
+def _kv_bytes_per_token(model):
+    """K and V bytes per token over all layers (bf16), from the text config. An upper bound for models with
+    KV sharing (Gemma 4) or skipped layers."""
+    cfg = getattr(model.config, "text_config", model.config)
+    head_dim = max(getattr(cfg, "head_dim", 0) or 0, getattr(cfg, "global_head_dim", 0) or 0)         or cfg.hidden_size // cfg.num_attention_heads
+    kv_heads = getattr(cfg, "num_key_value_heads", None) or cfg.num_attention_heads
+    return 2 * cfg.num_hidden_layers * kv_heads * head_dim * 2
+
+
+def auto_batch(model, seq_len, cap=64, reserve_gb=2.0, overhead=1.5):
+    """Largest generation batch whose KV cache fits in the free GPU memory, at most `cap`."""
+    free, _ = torch.cuda.mem_get_info()
+    per_seq = _kv_bytes_per_token(model) * seq_len * overhead
+    return int(max(1, min(cap, (free - reserve_gb * 1e9) // per_seq)))
+
+
 @torch.no_grad()
-def generate(model, tok, prompts, max_new_tokens, batch_size, stop=None):
+def generate(model, tok, prompts, max_new_tokens, batch_size=None, stop=None):
+    """Greedy answers. `batch_size=None` sizes batches from free GPU memory (auto_batch)."""
     tok.padding_side = "left"
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     encoded = [_with_bos(tok, tok(p, add_special_tokens=False).input_ids) for p in prompts]
     order = sorted(range(len(prompts)), key=lambda i: -len(encoded[i]))
     outs = [None] * len(prompts)
-    for b in range(0, len(order), batch_size):
-        idx = order[b:b + batch_size]
+    b = 0
+    while b < len(order):
+        bs = batch_size or auto_batch(model, len(encoded[order[b]]) + max_new_tokens)
+        idx = order[b:b + bs]
+        b += bs
         L = max(len(encoded[i]) for i in idx)
         x = torch.tensor([[pad] * (L - len(encoded[i])) + encoded[i] for i in idx], device=_device(model))
         mask = torch.tensor([[0] * (L - len(encoded[i])) + [1] * len(encoded[i]) for i in idx], device=x.device)
         y = model.generate(input_ids=x, attention_mask=mask, max_new_tokens=max_new_tokens, do_sample=False,
                            pad_token_id=pad, top_p=None, top_k=None, temperature=None,
+                           stopping_criteria=StoppingCriteriaList([RepetitionStop(L)]),
                            **({"stop_strings": stop, "tokenizer": tok} if stop else {}))
         for k, i in enumerate(idx):
             outs[i] = tok.decode(y[k, L:], skip_special_tokens=True)
@@ -130,7 +174,8 @@ def score_ifeval(item, out):
 
 # ---------------------------------------------------------------- driver
 
-def evaluate_suite(model, tok, items, batch_size=16, log=print):
+def evaluate_suite(model, tok, items, batch_size=None, log=print):
+    """`batch_size=None` sizes generation batches from free GPU memory."""
     model.eval()
     chat = bool(tok.chat_template)
     fewshot = None if chat else load_fewshot()
@@ -145,8 +190,7 @@ def evaluate_suite(model, tok, items, batch_size=16, log=print):
     for it in gen:
         groups[it["max_new_tokens"]].append(it)
     for max_new, group in sorted(groups.items()):
-        bs = max(1, batch_size * 256 // max(max_new, 256))
-        outs = generate(model, tok, [build_prompt(tok, it, fewshot) for it in group], max_new, bs,
+        outs = generate(model, tok, [build_prompt(tok, it, fewshot) for it in group], max_new, batch_size,
                         stop=None if chat else [STOP])
         if not chat:
             outs = [cut_plain(o) for o in outs]
@@ -163,7 +207,7 @@ def evaluate_suite(model, tok, items, batch_size=16, log=print):
             passed = run_programs([code_program(it, out) for it, out in code_items])
             for (it, _), ok in zip(code_items, passed):
                 results[it["id"]]["correct"] = ok
-        log(f"  generation (max {max_new} tokens, batch {bs}): {len(group)} items")
+        log(f"  generation (max {max_new} tokens): {len(group)} items")
     return results
 
 

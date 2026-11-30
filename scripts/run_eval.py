@@ -26,7 +26,7 @@ p.add_argument("--target", type=float, default=None, help="fraction of block par
 p.add_argument("--calib", default="c4")
 p.add_argument("--n_calib", type=int, default=64)
 p.add_argument("--categories", nargs="*", default=None)
-p.add_argument("--batch_size", type=int, default=16)
+p.add_argument("--batch_size", type=int, default=None, help="generation batch; default: fit free GPU memory")
 p.add_argument("--out_dir", default="results/eval")
 args = p.parse_args()
 

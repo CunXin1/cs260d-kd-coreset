@@ -30,6 +30,7 @@ CS 260D (UCLA, Fall 2026) course project on pruning LLMs and recovering them wit
 - **Deadlines.** One-page summary to Bruinlearn on Nov 30, 2026. Final report on Dec 11, 2026.
 
 ## Code layout
+Design docs: `docs/damage_map.md` (pruning + evaluation), `docs/recovery.md` (teacher, LoRA, allocation).
 ```
 kdcore/   models.py (PRUNED / REFERENCE / DROPPED_MODELS), data.py (C4 pool / WikiText-2), evaluate.py (perplexity),
           select.py (selection methods)

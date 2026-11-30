@@ -6,7 +6,7 @@ Structured pruning really makes a language model smaller and faster, but quality
 1. **What exactly breaks?** Do knowledge, math, code and instruction following degrade at the same rate, and how does this depend on model size and family?
 2. **What brings it back?** How does recovery depend on model size, pruning ratio, amount of recovery data, and which data is used?
 
-See [proposal.md](proposal.md) for the full design, related work and plan, and [summary.md](summary.md) for the one-page version (Bruinlearn, Nov 30).
+See [proposal.md](proposal.md) for the full design, related work and plan, and [summary.md](summary.md) for the one-page version (Bruinlearn, Nov 30). How the code works: [docs/damage_map.md](docs/damage_map.md) (pruning and evaluation) and [docs/recovery.md](docs/recovery.md) (offline teacher, LoRA distillation, data allocation).
 
 ## Approach
 

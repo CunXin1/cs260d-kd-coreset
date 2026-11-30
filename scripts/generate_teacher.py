@@ -23,7 +23,7 @@ p.add_argument("--model", required=True, choices=PRUNED_MODELS)
 p.add_argument("--capabilities", nargs="+", default=CAPABILITIES)
 p.add_argument("--n_per_capability", type=int, default=3000,
                help="the same random prompts for every model (seeded), so teachers answer the same pool")
-p.add_argument("--batch_size", type=int, default=16)
+p.add_argument("--batch_size", type=int, default=None, help="default: fit free GPU memory")
 p.add_argument("--top_k", type=int, default=20)
 p.add_argument("--seed", type=int, default=0)
 args = p.parse_args()
