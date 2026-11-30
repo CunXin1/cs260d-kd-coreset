@@ -1,0 +1,13 @@
+{
+ "model": "google/gemma-4-E4B-it",
+ "method": "dense",
+ "total_params_M": 7941.1,
+ "lm_params_M": 7463.0,
+ "block_params_M": 3945.8,
+ "block_nonzero_M": 3945.8,
+ "live_layers": 42,
+ "ppl_wikitext": 49.294,
+ "prefill_s": 0.0465,
+ "decode_tok_s": 22.9,
+ "peak_mem_GB": 16.15
+}

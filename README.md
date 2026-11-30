@@ -79,7 +79,8 @@ kdcore/
   pruning/       v2 pruning for Qwen3 / Gemma 4 / Ministral 3; prune(model, method, calib, target=...)
   eval/          suite.py (build/load the 1,000-question suite), runner.py (scoring), codeexec.py (run code tests),
                  fewshot.py (worked examples for base models)
-  recovery/      pool.py (recovery prompt pool from train splits)
+  recovery/      pool.py (recovery prompt pool from train splits), teacher.py (offline teacher answers + top-20
+                 log-probs), train.py (bf16 LoRA, CE + top-k KL), allocate.py (damage-aware data allocation)
     arch.py        load models; locate the language model, decoder layers and MLP projections
     calibration.py calibration data (C4, GSM8K, MBPP, WikiText) for pruning scores
     width.py       remove MLP channels (Wanda-sp score, FLAP bias compensation), physically shrinking the model
@@ -104,6 +105,8 @@ scripts/
   run_damage_map.py      evaluate every saved recipe
   plot_damage_map.py     7-axis radars and score tables -> results/damage_map/
   build_recovery_pool.py rebuild data/recovery_pool.jsonl
+  generate_teacher.py    dense model answers recovery prompts offline -> checkpoints/teacher/<model>/
+  recover.py             LoRA recovery of one pruned setting, then evaluation -> results/recovery/
   run_prelim.py          pilot experiment: prune -> select -> distill -> evaluate
   oneshot_calibration.py pilot: one-shot unstructured pruning baselines
 results/                 pilot results (prelim.json, damage_fl.json, logs); eval/, pruning/ (pruning_v1/: first

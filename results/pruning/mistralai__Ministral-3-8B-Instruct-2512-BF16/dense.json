@@ -1,0 +1,13 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "method": "dense",
+ "total_params_M": 8918.0,
+ "lm_params_M": 7952.7,
+ "block_params_M": 7415.8,
+ "block_nonzero_M": 7415.8,
+ "live_layers": 34,
+ "ppl_wikitext": 6.107,
+ "prefill_s": 0.0357,
+ "decode_tok_s": 41.8,
+ "peak_mem_GB": 17.91
+}

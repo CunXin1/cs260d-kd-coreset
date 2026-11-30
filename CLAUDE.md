@@ -40,12 +40,17 @@ kdcore/pruning/  v2 pruning: arch.py (load model, optional 4-bit; find language 
 kdcore/eval/  suite.py (1,000-question suite, 7 categories x easy/medium/hard -> data/eval_suite.jsonl), runner.py
           (log-likelihood MC, greedy generation, number / code / IFEval scoring), codeexec.py (subprocess + timeout),
           fewshot.py (worked examples for models without a chat template -> data/fewshot.json)
-kdcore/recovery/  pool.py (recovery prompt pool -> data/recovery_pool.jsonl)
+kdcore/recovery/  pool.py (recovery prompt pool -> data/recovery_pool.jsonl), teacher.py (dense model answers offline:
+          answer ids + top-20 log-probs -> checkpoints/teacher/<model>/, resumable), train.py (LoRA on the live decoder
+          linears, CE + optional top-k KL, finalize = merge and re-mask N:M; score_prompts = NLL gap + embedding),
+          allocate.py (capability damage from the damage map; uniform / proportional / highest_damage / coverage)
 kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
 scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_difficulty.py (language difficulty by
           dense-model agreement), run_eval.py, prune_all.py (6 models x GRID = 42 recipes), run_damage_map.py
           (eval every recipe), plot_damage_map.py (7-axis radars + scores.md -> results/damage_map/),
-          build_recovery_pool.py, run_prelim.py + oneshot_calibration.py (pilot)
+          build_recovery_pool.py, generate_teacher.py (3000 prompts per capability by default), recover.py (one
+          recovery run: select data, LoRA, merge, evaluate -> results/recovery/<model>/<tag>/<rule>_<budget>.json),
+          run_prelim.py + oneshot_calibration.py (pilot)
 results/  pilot files; eval/<model>/<tag>.json (eval_v1/: the 680-question suite); pruning/<model>/<tag>.json; pruning_v1/ (first pruning version for the
           6 models: Block Influence depth, no width compensation, 15-45% grid); damage_map/
 ```
