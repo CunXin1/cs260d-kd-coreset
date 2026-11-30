@@ -92,15 +92,18 @@ class RepetitionStop(StoppingCriteria):
 
 
 def _kv_bytes_per_token(model):
-    """K and V bytes per token over all layers (bf16), from the text config. An upper bound for models with
-    KV sharing (Gemma 4) or skipped layers."""
-    cfg = getattr(model.config, "text_config", model.config)
-    head_dim = max(getattr(cfg, "head_dim", 0) or 0, getattr(cfg, "global_head_dim", 0) or 0)         or cfg.hidden_size // cfg.num_attention_heads
-    kv_heads = getattr(cfg, "num_key_value_heads", None) or cfg.num_attention_heads
-    return 2 * cfg.num_hidden_layers * kv_heads * head_dim * 2
+    """K and V bytes per token (bf16), summed over the live decoder layers from their actual k_proj / v_proj
+    sizes. Works for per-layer head sizes (Gemma 4) and skipped layers; an upper bound with KV sharing."""
+    from ..pruning.arch import live_layers  # avoid a circular import at module load
+    total = 0
+    for _, layer in live_layers(model):
+        k = getattr(layer.self_attn, "k_proj", None)  # None: the layer reuses an earlier layer's cache
+        v = getattr(layer.self_attn, "v_proj", None) or k  # keys reused as values are still cached twice
+        total += sum(p.out_features for p in (k, v) if p is not None)
+    return total * 2
 
 
-def auto_batch(model, seq_len, cap=64, reserve_gb=2.0, overhead=1.5):
+def auto_batch(model, seq_len, cap=64, reserve_gb=3.0, overhead=1.5):
     """Largest generation batch whose KV cache fits in the free GPU memory, at most `cap`."""
     free, _ = torch.cuda.mem_get_info()
     per_seq = _kv_bytes_per_token(model) * seq_len * overhead
