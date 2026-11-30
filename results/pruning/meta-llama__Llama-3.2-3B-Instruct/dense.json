@@ -1,0 +1,13 @@
+{
+ "model": "meta-llama/Llama-3.2-3B-Instruct",
+ "method": "dense",
+ "total_params_M": 3212.7,
+ "lm_params_M": 3212.7,
+ "block_params_M": 2818.7,
+ "block_nonzero_M": 2818.7,
+ "live_layers": 28,
+ "ppl_wikitext": 9.73,
+ "prefill_s": 0.0181,
+ "decode_tok_s": 66.1,
+ "peak_mem_GB": 6.5
+}

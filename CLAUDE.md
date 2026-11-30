@@ -34,17 +34,21 @@ CS 260D (UCLA, Fall 2026) course project on pruning LLMs and recovering them wit
 kdcore/   models.py (PRUNED_MODELS / REFERENCE_MODELS), data.py (C4 pool / WikiText-2), evaluate.py (perplexity),
           select.py (selection methods)
 kdcore/pruning/  v2 pruning: arch.py (load model, find language model / layers / MLP), calibration.py (C4 / GSM8K / MBPP /
-          WikiText calibration, bos_first), width.py, depth.py, semistructured.py (2:4), stats.py (params, latency)
-          Entry point: prune(model, "width" | "depth" | "2:4", calib, target=...)
+          WikiText calibration, bos_first), width.py, depth.py, semistructured.py (2:4), stats.py (params, latency),
+          recipe.py (save / re-apply pruning decisions). Entry point: prune(model, "width" | "depth" | "2:4", calib, target=...)
 kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
 kdcore/eval/  suite.py (680-question suite, 7 categories x easy/medium/hard -> data/eval_suite.jsonl), runner.py
           (log-likelihood MC, greedy generation, number / code / IFEval scoring), codeexec.py (subprocess + timeout)
 scripts/  download_models.py, prune_smoke.py (dense vs. 3 methods per model), build_eval_suite.py, run_eval.py,
-          run_prelim.py + oneshot_calibration.py (pilot)
+          prune_all.py (72 recipes: 8 models x width/depth 15-45% + 2:4), run_damage_map.py (eval every recipe),
+          plot_damage_map.py (10-axis radars + scores.md -> results/damage_map/), run_prelim.py + oneshot_calibration.py (pilot)
 ```
 Pruning implementation notes:
 - **Removed layers.** Depth pruning replaces a layer with a pass-through `SkippedLayer` rather than deleting it, so layer indices stay valid. Gemma 4 indexes its per-layer embeddings, `layer_types` and KV sharing by layer position. Depth pruning never removes the first layer, the last layer, or Gemma's KV "store" layers.
-- **Pruned models are not saved.** They cannot be reloaded with `from_pretrained`. Re-apply the pruning from the returned recipe (kept channels / removed layers) instead.
+- **Pruned models are saved as recipes, not weights.** They cannot be reloaded with `from_pretrained`. `prune_all.py` saves
+  `checkpoints/pruned/<model>/<tag>.pt` (kept channels / removed layers / bit-packed 2:4 masks; gitignored, ~1 GB for a 2:4
+  8B model) and a JSON copy plus size, perplexity and latency in `results/pruning/` (committed). Load the dense model and
+  call `apply_recipe(model, torch.load(path, weights_only=False))`; this reproduces the pruned model exactly.
 - **BOS token.** Gemma needs a leading BOS. `load_calibration` already does this; apply `bos_first()` to any token chunks you evaluate.
 - **2:4 acceleration.** `semistructured.prune(..., accelerate=True)` converts the weights to sparse tensor-core format. This has not been verified on Windows yet.
 
@@ -78,11 +82,13 @@ Pruning implementation notes:
 - [x] `kdcore/pruning/` with depth / width / 2:4, smoke-tested on Qwen3-0.6B, Llama-3.2-3B, Gemma-4-E2B and Ministral-3-3B
   - Width hurts least at matched removal; depth decodes fastest.
   - Block Influence collapses Gemma-4-E2B, because it removes the KV-sharing tail layers.
-- [ ] Submit the one-page summary (Nov 30): fill in team names, verify citations (Self-Data Distillation, LLM-KICK); submitting v2 (`summary.md`)
+- [ ] Submit the one-page summary (Nov 30). Team: Ruibo Sun, Yidian Chen, Jingyu Huang. Still to verify citations (Self-Data Distillation, LLM-KICK); submitting v2 (`summary.md`)
 - [ ] Verify the 2:4 sparse tensor-core speed-up (`accelerate=True`)
 - [x] Eval suite: 680 questions (knowledge / reasoning / language / math / calculation / code / instruction), each
       with easy-medium-hard tiers, own runner (code runs on Windows). Qwen3-0.6B dense: 5.5 min, overall 0.535
-- [ ] Dense baselines for all 8 + 3 references (running), then the damage map (4 small models first)
+- [x] Dense baselines for all 8 + 3 references. Reference base models score near 0 on generation tasks with the plain
+      prompt (they answer first, then explain); needs few-shot prompts and a better number parser
+- [ ] Prune all 8 models (72 recipes, `prune_all.py`), then the damage map (`run_damage_map.py`, `plot_damage_map.py`)
 - [ ] Offline teacher generation (answers + top-20 probabilities) and the bf16 LoRA recovery grid
 - [ ] Vision extension (Yidian Chen)
 - [ ] Recovery curves, analysis, final report (Dec 11)

@@ -2,6 +2,7 @@
 
     python scripts/run_eval.py --model Qwen/Qwen3-0.6B
     python scripts/run_eval.py --model Qwen/Qwen3-8B --method width --target 0.25
+Pruned models re-apply the saved recipe (scripts/prune_all.py) if there is one, otherwise they are pruned here.
 Writes results/eval/<model>/<method>[_<target>].json with per-item results and a summary.
 """
 import argparse
@@ -14,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kdcore.eval.runner import evaluate_suite, summarize  # noqa: E402
 from kdcore.eval.suite import load_suite  # noqa: E402
 from kdcore.pruning import load_calibration, load_model, prune, summary  # noqa: E402
+from kdcore.pruning.recipe import apply_recipe, recipe_path, tag  # noqa: E402
+import torch  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", required=True)
@@ -30,19 +33,21 @@ t0 = time.time()
 model, tok = load_model(args.model)
 info = {}
 if args.method != "dense":
-    calib = load_calibration(tok, args.calib, n=args.n_calib)
-    kw = {"target": args.target} if args.method in ("width", "depth") else {}
-    info = prune(model, args.method, calib, **kw)
+    path = recipe_path(args.model, args.method, args.target, args.calib)
+    if path.exists():
+        info = torch.load(path, weights_only=False)
+        apply_recipe(model, info)
+    else:
+        calib = load_calibration(tok, args.calib, n=args.n_calib)
+        kw = {"target": args.target} if args.method in ("width", "depth") else {}
+        info = prune(model, args.method, calib, **kw)
     info = {k: v for k, v in info.items() if k in ("keep_ratio", "target", "removed_layers")}
 items = load_suite(categories=args.categories)
 print(f"{args.model} | {args.method} {args.target or ''} | {len(items)} items", flush=True)
 results = evaluate_suite(model, tok, items, batch_size=args.batch_size, log=lambda m: print(m, flush=True))
 summ = summarize(items, results)
 
-tag = args.method.replace(":", "") + (f"_{args.target}" if args.target is not None else "")
-if args.calib != "c4":
-    tag += f"_calib-{args.calib}"
-out = Path(args.out_dir) / args.model.replace("/", "__") / f"{tag}.json"
+out = Path(args.out_dir) / args.model.replace("/", "__") / f"{tag(args.method, args.target, args.calib)}.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({"model": args.model, "method": args.method, "target": args.target, "calib": args.calib,
                            "pruning": info, "size": summary(model), "minutes": round((time.time() - t0) / 60, 1),

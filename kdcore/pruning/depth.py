@@ -66,6 +66,14 @@ def _n_params(module):
     return sum(p.numel() for p in module.parameters())
 
 
+def apply(model, removed):
+    """Replace layers `removed` by pass-throughs. Used by prune() and to re-apply a saved recipe."""
+    layers = decoder_layers(model)
+    for i in removed:
+        layers[i] = SkippedLayer(i, getattr(layers[i], "attention_type", None))
+    torch.cuda.empty_cache()
+
+
 @torch.no_grad()
 def prune(model, calib, n_layers=None, target=None):
     """Give either `n_layers` (number of layers to remove) or `target` (fraction of block params removed)."""
@@ -85,8 +93,6 @@ def prune(model, calib, n_layers=None, target=None):
         chosen = order[:n_layers]
     if not chosen or (n_layers is not None and len(chosen) < n_layers):
         raise ValueError(f"only {len(order)} removable layers")
-    for i in chosen:
-        layers[i] = SkippedLayer(i, getattr(layers[i], "attention_type", None))
-    torch.cuda.empty_cache()
+    apply(model, chosen)
     return {"method": "depth", "target": target, "removed_layers": sorted(chosen),
             "block_influence": {i: round(s, 5) for i, s in scores.items()}}

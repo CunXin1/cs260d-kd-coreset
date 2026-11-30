@@ -57,6 +57,19 @@ def _sliced(lin, keep, dim):
 
 
 @torch.no_grad()
+def apply(model, kept):
+    """Keep channels `kept[i]` (sorted index tensor) of layer i's MLP. Used by prune() and to re-apply a saved recipe."""
+    for i, layer in live_layers(model):
+        keep = kept[i].to(layer.mlp.down_proj.weight.device)
+        gate, up, down = mlp_projections(layer)
+        layer.mlp.gate_proj, layer.mlp.up_proj = _sliced(gate, keep, 0), _sliced(up, keep, 0)
+        layer.mlp.down_proj = _sliced(down, keep, 1)
+        if hasattr(layer.mlp, "intermediate_size"):
+            layer.mlp.intermediate_size = keep.numel()
+    torch.cuda.empty_cache()
+
+
+@torch.no_grad()
 def prune(model, calib, keep_ratio=None, target=None, round_to=64):
     """Give either `keep_ratio` (fraction of channels kept per layer) or `target` (fraction of block params removed)."""
     if (keep_ratio is None) == (target is None):
@@ -65,15 +78,9 @@ def prune(model, calib, keep_ratio=None, target=None, round_to=64):
         keep_ratio = keep_ratio_for_target(model, target)
     scores = channel_scores(model, calib)
     kept = {}
-    for i, layer in live_layers(model):
+    for i, _ in live_layers(model):
         s = scores[i]
         n_keep = max(round_to, int(round(keep_ratio * s.numel() / round_to)) * round_to)
-        keep = s.topk(min(n_keep, s.numel())).indices.sort().values
-        gate, up, down = mlp_projections(layer)
-        layer.mlp.gate_proj, layer.mlp.up_proj = _sliced(gate, keep, 0), _sliced(up, keep, 0)
-        layer.mlp.down_proj = _sliced(down, keep, 1)
-        if hasattr(layer.mlp, "intermediate_size"):
-            layer.mlp.intermediate_size = keep.numel()
-        kept[i] = keep.cpu()
-    torch.cuda.empty_cache()
+        kept[i] = s.topk(min(n_keep, s.numel())).indices.sort().values.cpu()
+    apply(model, kept)
     return {"method": "width", "keep_ratio": keep_ratio, "target": target, "kept_channels": kept}
