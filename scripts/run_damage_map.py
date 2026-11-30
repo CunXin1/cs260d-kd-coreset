@@ -64,7 +64,7 @@ for name in args.models:
             r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
             tail = [l for l in r.stdout.splitlines() if l.startswith(("done", "  "))]
             print("\n".join(tail[-9:]) if r.returncode == 0 else r.stderr[-2000:], flush=True)
-        if method in ("width", "depth") and out.exists():
+        if method in ("width", "depth") and method not in collapsed and out.exists():
             k = mean_kept(model_dir / "dense.json", out)
             if k < args.collapse:
                 collapsed[method] = f"{int(target * 100)}% (mean kept {k:.2f})"
