@@ -47,6 +47,31 @@ def load_calibration(tok, source="c4", n=64, seq_len=512, seed=0):
 
 
 @torch.no_grad()
+def chat_calibration(model, tok, n=64, seq_len=512, seed=0, max_new_tokens=256):
+    """Chat-format calibration: recovery-pool prompts (train splits, all 7 capabilities) in the model's own chat
+    template, answered by the dense model itself, packed into (n, seq_len) chunks. Pruning scores then reflect
+    how an instruct model is used (chat turns, answer formats), not only plain web text. Call it on the dense
+    model before pruning."""
+    import random
+
+    from ..eval.runner import _with_bos, build_prompt, generate
+    from ..recovery.pool import load_pool
+    pool, rng = load_pool(), random.Random(seed)
+    caps = list(dict.fromkeys(r["capability"] for r in pool))
+    per_cap = -(-n * seq_len // 250 // len(caps))  # answers average roughly 250 tokens with their prompt
+    records = [r for c in caps for r in rng.sample([r for r in pool if r["capability"] == c], per_cap)]
+    rng.shuffle(records)
+    prompts = [build_prompt(tok, r) for r in records]
+    answers = generate(model, tok, prompts, max_new_tokens)
+    eot = [tok.eos_token_id] if tok.eos_token_id is not None else []
+    ids = [t for p, a in zip(prompts, answers)
+           for t in _with_bos(tok, tok(p + a, add_special_tokens=False).input_ids) + eot]
+    m = len(ids) // seq_len
+    assert m >= n, f"chat calibration: only {m} chunks of {seq_len} tokens, need {n}"
+    return bos_first(torch.tensor(ids[:n * seq_len]).view(n, seq_len), tok)
+
+
+@torch.no_grad()
 def run_calibration(model, calib):
     """Forward every calibration chunk; forward hooks registered by the caller collect statistics."""
     device = model_device(model)
