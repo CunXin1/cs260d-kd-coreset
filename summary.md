@@ -1,30 +1,30 @@
-**What Does Pruning Break, and What Brings It Back? Damage Maps and Recovery Laws for Pruned LLMs**
+**What Does Pruning Break, and What Brings It Back?**
 
-CS 260D project summary · Team: Ruibo Sun, Yidian Chen, Jingyu Huang · Code: github.com/martinjingyu/cs260d-kd-coreset
+CS 260D project summary · Ruibo Sun, Yidian Chen, Jingyu Huang · github.com/martinjingyu/cs260d-kd-coreset
 
-**Problem.** Structured pruning makes LLMs smaller and faster, but quality drops, and papers usually report the damage as one perplexity or average score. We ask: (1) **what exactly breaks**, which capabilities, and how this depends on model size and family; (2) **what brings it back**, how recovery depends on size, pruning method and level, and the amount and choice of recovery data. The goal is practical rules: how far to prune, how much recovery data to use, and how to allocate it.
+**Why this project**
 
-**Approach.**
-- **Models.** Three open instruct families, a small and a large model each: Qwen3 1.7B / 8B, Gemma 4 E2B / E4B, Ministral 3 3B / 8B (for the multimodal checkpoints only the language model is pruned). Evaluated only, as industrial references: NVIDIA's Minitron-4B Width / Depth with their parent Llama-3.1-8B, and Mistral Small 3.1 (24B), the parent of Ministral 3.
-- **Pruning.** Depth (remove whole layers, greedily by calibration loss), width (MLP channels by Wanda-sp score, with FLAP bias compensation), and 2:4 sparsity (Wanda score, sparse tensor cores). Width removes 20 / 30 / 40% of block parameters, depth 10 / 20 / 30%, 2:4 50%. Scores use chat-format calibration data.
-- **Damage map.** A fixed 1,000-question suite in 7 capabilities (knowledge, reasoning, language, math, calculation, code, instruction following), each with easy / medium / hard items. Damage = the share of the dense model's correct answers that the pruned model loses; we also record latency and memory.
-- **Recovery without an online teacher.** The dense model answers about 21k train-split prompts offline; we store the answers and top-20 token probabilities. The pruned model is trained on them with bf16 LoRA (cross-entropy plus KL). Teacher and student never share the GPU, so 8B models fit on one RTX 4090.
-- **Data allocation and recovery laws.** Under budgets of 1k / 4k / 16k prompts we compare uniform, damage-proportional, highest-damage and damage-weighted coverage (facility location F(S) = Σ_i d_i · max_{j∈S} s_ij). Two settings per model are recovered (accuracy-first and speed-first), and we fit the recovered fraction against size, method, level and budget.
-- **Vision extension (Yidian Chen).** Does pruning the language model hurt vision more than text, and does text-only recovery bring vision back?
+Pruning is how companies shrink their language models. Meta cut Llama 3.2 3B out of Llama 3.1 8B, NVIDIA built its Minitron models the same way, and Mistral produced its whole Ministral line by pruning a 24B model. Yet papers usually report the damage as a single number, perplexity or an average benchmark score. That hides the interesting part: a pruned model can still write fluent English and fail every math problem. We want to know what breaks first, and what it takes to bring it back.
 
-**Related work.** LLM-Pruner, Sheared-LLaMA, Minitron and FLAP prune and recover on fixed data; Self-Data Distillation regenerates recovery data with the original model; LLM-KICK shows that perplexity hides knowledge loss; PASER favors degraded capabilities for recovery. We add per-capability damage maps across sizes and families, tied to data allocation and recovery curves.
+**What we do**
 
-**First results.**
-- **Pilot (OPT-125M, 50% of MLP channels removed).** At equal compute, recovering on the 6.4% of the data the pruned model gets most wrong comes within 2.7 perplexity points of using the whole pool; random subsets of the same size are about 10 points worse.
-- **Calibrate instruct models on chat data, not web text.** Qwen3-1.7B with 20% of block parameters removed by width; numbers are the share of the dense model's correct answers kept:
+We take six open chat models, Qwen3 (1.7B and 8B), Gemma 4 (E2B and E4B) and Ministral 3 (3B and 8B), and prune each one three ways: removing whole layers, thinning every layer, and the 2:4 sparsity pattern that GPUs can run faster. Every pruned version then takes the same 1,000-question exam, from easy to hard, covering knowledge, reasoning, language, math, arithmetic, coding and following instructions. The result is a damage map: for each model and each amount of pruning, which skills survive and which collapse.
 
-  | Calibration | Knowledge | Math | Code | Instructions | Perplexity |
-  |---|---|---|---|---|---|
-  | Web text (C4) | 0.24 | 0.04 | 0.00 | 0.14 | 23.6 |
-  | Chat format | 0.72 | 0.66 | 0.20 | 0.59 | 25.3 |
+Then we try to repair them. The original model answers about 20,000 training questions once, and we keep its answers. The pruned model studies those answers with LoRA, a lightweight form of fine-tuning, so a single RTX 4090 is enough even for the 8B models. The data question is where the course comes in. With a budget of 1,000 to 16,000 examples, should we spread them evenly across skills, or spend them where the damage map says the model is most broken? We compare four ways of choosing, including a coverage-based selection method from class, and track how each skill recovers as the budget grows. NVIDIA's and Mistral's own pruned models serve as industrial reference points. In parallel, Yidian Chen asks the same questions for vision: does pruning the language model hurt seeing more than reading?
 
-  Perplexity points the wrong way. Scored on option texts instead of letters, the C4-pruned model still keeps 56% of its knowledge answers: web-text calibration mainly removes what instruction tuning added.
-- **Small models have no slack.** Qwen3-0.6B collapses after 15% width pruning (MMLU at chance, code at 0) while its perplexity only rises from 17.8 to 36.5.
-- **Depth hurts more than width, even after industrial recovery.** Relative to their parent, Minitron-4B-Width keeps 87% of GSM8K accuracy and Minitron-4B-Depth 47%.
+**What we have learned so far**
 
-**Plan.** Done (Nov 29): pruning, evaluation suite, dense baselines, recovery pool and code. Nov 30 – Dec 2: damage map for all models and references. Dec 3 – 9: teacher answers and LoRA recovery (8B runs on the school cluster if granted); vision extension in parallel. Dec 10 – 11: recovery curves and report. If LoRA cannot recover heavy pruning, that limit is itself a result; if time is short, recovery for depth and 2:4 is cut first.
+The biggest surprise came from the sample text that pruning methods use to decide what to cut. The standard choice is generic web text, and for chat models it is a poor one. When we removed 20% of Qwen3-1.7B this way, it lost almost everything its chat training had taught it. Deciding on chat conversations instead, at exactly the same size, kept most of it:
+
+| Share of answers kept | Knowledge | Math | Coding | Following instructions |
+|---|---|---|---|---|
+| Pruned using web text | 24% | 4% | 0% | 14% |
+| Pruned using chat conversations | 72% | 66% | 20% | 59% |
+
+The knowledge itself was mostly still there: graded on the wording of the answers rather than the letter choice, the web-text version keeps more than half of it. What got cut was the ability to answer in the expected format. Perplexity, the usual yardstick, rated the broken model as slightly better.
+
+Three more early lessons. Small models have almost nothing to spare: Qwen3-0.6B fell apart after losing 15% of its weights, while its perplexity barely moved. Removing layers hurts more than thinning them, even after NVIDIA's large-scale retraining: their layer-pruned 4B model keeps 47% of its parent's math score, the thinned one 87%. And in a pilot on a small model, repairing with the right 6% of the data came close to using all of it.
+
+**What is next**
+
+The damage map for all six models finishes this week. From December 3 to 9 we generate the teacher answers and run the repair experiments, two pruned versions per model at three data budgets, with the 8B runs on the school cluster. December 10 and 11 go to the recovery curves and the final report. If LoRA cannot repair heavy pruning, that limit is a finding in its own right.

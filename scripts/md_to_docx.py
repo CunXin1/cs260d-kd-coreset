@@ -97,6 +97,11 @@ while i < len(lines):
         add_runs(par, stripped, size=args.font_size - 1)
         par.alignment = WD_ALIGN_PARAGRAPH.CENTER
         compact(par, after=6)
+    elif re.fullmatch(r"\*\*[^*]+\*\*", stripped):  # a line that is all bold: section heading
+        par = doc.add_paragraph()
+        add_runs(par, stripped.strip("*"), size=args.font_size + 1.5, bold=True)
+        par.paragraph_format.keep_with_next = True
+        compact(par, before=8, after=2)
     elif stripped.startswith("- "):
         par = doc.add_paragraph(style="List Bullet")
         add_runs(par, stripped[2:])
