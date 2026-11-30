@@ -1,6 +1,17 @@
-# Tested with torch 2.11.0, transformers 5.24.1, datasets 5.2.0 (Python 3.12, Apple M3, macOS 14.6).
+# Tested on Windows 11 + RTX 4090 (driver CUDA 13.3), Python 3.12, 2026-11-29.
+# Install torch with CUDA first, then the rest:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
+#   pip install -r requirements.txt
 # On macOS 14, torch >= 2.15 crashes on MPS matmul; use torch 2.11 there (or upgrade to macOS 15).
-torch>=2.3
-transformers>=4.45
-datasets>=2.20
-huggingface_hub
+torch>=2.15.0
+transformers>=5.24.1        # Gemma 4 and Ministral 3 need a recent transformers
+datasets>=5.2.0
+huggingface_hub>=2.5.0
+accelerate>=1.16.0
+peft>=0.22.0                # LoRA / QLoRA recovery
+bitsandbytes>=0.50.2        # 4-bit / 8-bit loading for QLoRA and 8B inference
+lm_eval>=0.4.13             # capability evaluation for the damage map
+scikit-learn>=1.9.1
+numpy>=2.5.5
+sentencepiece
+protobuf

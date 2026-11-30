@@ -41,7 +41,8 @@ results/
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu132   # CUDA machines
 pip install -r requirements.txt
 ```
 

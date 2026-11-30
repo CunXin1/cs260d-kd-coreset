@@ -13,7 +13,7 @@ def c4_tokens(tok, first_doc, last_doc):
     """Tokenize C4 documents [first_doc, last_doc) and concatenate them (each starts with </s>)."""
     path = hf_hub_download("allenai/c4", C4_FILE, repo_type="dataset")
     texts = []
-    with gzip.open(path, "rt") as f:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
         for i, line in enumerate(f):
             if i >= last_doc:
                 break
