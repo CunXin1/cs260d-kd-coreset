@@ -1,0 +1,46 @@
+W1201 01:02:51.199000 85711 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 55945.64it/s]
+01:04:03 dense          {'prefill_s': 1.1936, 'decode_tok_s': 16.1, 'block_M': 1409.4}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/311 [00:00<00:03, 91.06it/s]Loading weights:   6%|▋         | 20/311 [00:00<00:04, 70.88it/s]Loading weights:   9%|▉         | 28/311 [00:00<00:04, 63.16it/s]Loading weights:  11%|█▏        | 35/311 [00:00<00:06, 40.36it/s]Loading weights:  15%|█▌        | 47/311 [00:00<00:04, 53.42it/s]Loading weights:  17%|█▋        | 54/311 [00:01<00:10, 23.99it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 186.41it/s]
+01:05:27 width20        {'prefill_s': 1.8668, 'decode_tok_s': 15.8, 'block_M': 1123.2}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   4%|▍         | 13/311 [00:00<00:02, 126.13it/s]Loading weights:   8%|▊         | 26/311 [00:00<00:04, 62.01it/s] Loading weights:  11%|█▏        | 35/311 [00:00<00:04, 66.36it/s]Loading weights:  14%|█▍        | 43/311 [00:00<00:03, 69.27it/s]Loading weights:  16%|█▋        | 51/311 [00:00<00:03, 68.59it/s]Loading weights:  19%|█▉        | 59/311 [00:01<00:05, 42.39it/s]Loading weights:  21%|██        | 65/311 [00:01<00:09, 25.51it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 190.24it/s]
+01:06:46 hybrid2        {'prefill_s': 1.6603, 'decode_tok_s': 16.7, 'block_M': 1122.9}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/311 [00:00<00:04, 74.26it/s]Loading weights:   6%|▌         | 19/311 [00:00<00:03, 78.69it/s]Loading weights:  11%|█         | 34/311 [00:00<00:02, 106.26it/s]Loading weights:  14%|█▍        | 45/311 [00:00<00:03, 71.66it/s] Loading weights:  17%|█▋        | 54/311 [00:00<00:03, 74.29it/s]Loading weights:  20%|██        | 63/311 [00:01<00:08, 27.88it/s]Loading weights:  22%|██▏       | 69/311 [00:01<00:08, 30.10it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 190.79it/s]
+01:08:03 hybrid3        {'prefill_s': 1.6904, 'decode_tok_s': 16.8, 'block_M': 1129.2}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:10, 29.34it/s]Loading weights:   4%|▎         | 11/311 [00:00<00:05, 50.62it/s]Loading weights:  10%|▉         | 30/311 [00:00<00:02, 103.64it/s]Loading weights:  13%|█▎        | 41/311 [00:00<00:03, 69.70it/s] Loading weights:  16%|█▌        | 50/311 [00:00<00:03, 69.23it/s]Loading weights:  19%|█▊        | 58/311 [00:01<00:05, 46.16it/s]Loading weights:  21%|██        | 64/311 [00:01<00:07, 31.63it/s]Loading weights:  23%|██▎       | 70/311 [00:01<00:07, 32.94it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 191.71it/s]
+01:09:10 depth20_lin    {'prefill_s': 1.4234, 'decode_tok_s': 20.6, 'block_M': 1124.2}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:22, 13.86it/s]Loading weights:   4%|▍         | 13/311 [00:00<00:05, 59.02it/s]Loading weights:   8%|▊         | 25/311 [00:00<00:03, 77.70it/s]Loading weights:  11%|█         | 34/311 [00:00<00:04, 61.98it/s]Loading weights:  13%|█▎        | 41/311 [00:01<00:10, 26.24it/s]Loading weights:  18%|█▊        | 55/311 [00:01<00:06, 41.33it/s]Loading weights:  20%|██        | 63/311 [00:01<00:05, 46.34it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 209.46it/s]
+01:10:12 depth20_skip   {'prefill_s': 1.2083, 'decode_tok_s': 22.4, 'block_M': 1107.4}
+W1201 01:10:17.324000 86847 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:10, 28.71it/s]Loading weights:   2%|▏         | 6/311 [00:00<00:10, 27.75it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1413.01it/s]
+01:13:23 training set: 323 sequences {'knowledge': 47, 'reasoning': 50, 'language': 50, 'math': 50, 'calculation': 59, 'code': 37, 'instruction': 30}
+01:17:49   step 10/41  kd loss 0.7244  lr 1.80e-04  (3.0 min)
+01:21:03   step 20/41  kd loss 0.5485  lr 1.12e-04  (6.3 min)
+01:24:29   step 30/41  kd loss 0.5929  lr 3.68e-05  (9.7 min)
+01:27:34   step 40/41  kd loss 0.5706  lr 3.24e-07  (12.8 min)
+01:27:41   step 41/41  kd loss 0.6203  lr 0.00e+00  (12.9 min)
+01:27:42 [w20_team_bias+lora_e1_n323] LoRA trained in 12.9 min
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+01:34:11 [w20_team_bias+lora_e1_n323] MC mean kept 0.701 (knowledge 0.66, reasoning 0.73, language 0.71) | fidelity KL 0.362 agree 0.857 (6.5 min)
+01:52:37 [w20_team_bias+lora_e1_n323] generation mean kept 0.617 (calculation 0.76, math 0.81, code 0.28) (18.4 min)
+W1201 01:53:05.159000 92331 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 62628.60it/s]
+02:03:49   step 10/41  kd loss 0.5564  lr 1.80e-04  (2.8 min)
+02:06:56   step 20/41  kd loss 0.4565  lr 1.12e-04  (5.9 min)
+02:10:15   step 30/41  kd loss 0.5268  lr 3.68e-05  (9.2 min)
+02:13:36   step 40/41  kd loss 0.4709  lr 3.24e-07  (12.5 min)
+02:13:43   step 41/41  kd loss 0.5205  lr 0.00e+00  (12.7 min)
+02:13:44 [w20_obs_lsg+lora_e1_n323] LoRA trained in 12.7 min
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+02:19:59 [w20_obs_lsg+lora_e1_n323] MC mean kept 0.744 (knowledge 0.73, reasoning 0.78, language 0.73) | fidelity KL 0.316 agree 0.873 (6.3 min)
+02:36:17 [w20_obs_lsg+lora_e1_n323] generation mean kept 0.706 (calculation 0.83, math 0.89, code 0.40) (16.3 min)
+W1201 02:36:47.735000 98026 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   5%|▍         | 15/311 [00:00<00:02, 129.48it/s]Loading weights:   9%|▉         | 28/311 [00:00<00:02, 95.86it/s] Loading weights:  12%|█▏        | 38/311 [00:00<00:04, 59.22it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 557.18it/s]
+02:44:35   step 10/41  kd loss 0.6492  lr 1.80e-04  (2.6 min)
+02:47:30   step 20/41  kd loss 0.5190  lr 1.12e-04  (5.5 min)
+02:50:39   step 30/41  kd loss 0.6065  lr 3.68e-05  (8.6 min)
+02:53:43   step 40/41  kd loss 0.5310  lr 3.24e-07  (11.7 min)
+02:53:50   step 41/41  kd loss 0.5791  lr 0.00e+00  (11.8 min)
+02:53:51 [h3_lin_lsg+lora_e1_n323] LoRA trained in 11.9 min
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+./queue_d.sh: line 11: 98026 Terminated: 15          $PY -u recover.py --tag h3_lin_lsg --method hybrid --n_layers 3 --replace linear --epochs 1

@@ -1,0 +1,5 @@
+W1130 21:10:26.432000 54984 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:41,  3.07it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:28, 10.85it/s]Loading weights:   3%|▎         | 10/311 [00:00<00:17, 17.47it/s]Loading weights:   5%|▌         | 17/311 [00:01<00:15, 18.79it/s]Loading weights:   6%|▋         | 20/311 [00:01<00:15, 18.80it/s]Loading weights:   7%|▋         | 22/311 [00:01<00:16, 17.07it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 225.54it/s]
+21:21:17 [w20_obs_lsg] pruned in 10.8 min: block params 1123.2M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+21:27:16 [w20_obs_lsg] MC mean kept 0.743 (knowledge 0.72, reasoning 0.79, language 0.72) | fidelity KL 0.575 agree 0.869 (6.0 min)
