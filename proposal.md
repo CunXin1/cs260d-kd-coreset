@@ -71,7 +71,7 @@ Pruning one setting takes minutes, recovering it takes hours, so we do not recov
 - **accuracy-first:** the most compressed setting that keeps about 90% of the dense score (likely a width setting);
 - **speed-first:** depth or 2:4, which lose more but run faster. Depth-pruned models look worse right after pruning and can recover a lot (Minitron), so judging them before recovery would be misleading.
 
-We recover both candidates of every model at N ∈ {1k, 4k, 16k} prompts (36 runs), compare the four allocation rules on two models at one budget (8 runs), and report each model's best setting after recovery. For each capability we measure the **recovered fraction**, (score_rec − score_pruned) / (score_dense − score_pruned). We want to know:
+We recover both candidates of every model at N ∈ {1k, 2k, 4k} prompts (36 runs), compare the four allocation rules on two models at one budget (8 runs), and report each model's best setting after recovery. For each capability we measure the **recovered fraction**, (score_rec − score_pruned) / (score_dense − score_pruned). We want to know:
 - Do larger models lose less to pruning, and do they recover faster per example? Is this the same across families?
 - Which capabilities come back first, and which never fully come back?
 - Where is the limit: at which pruning level does LoRA recovery stop working? Does this limit move with size, and does it differ between depth, width and 2:4?

@@ -1,0 +1,56 @@
+{
+ "dense": {
+  "prefill_s": 0.0558,
+  "decode_tok_s": 22.2,
+  "peak_mem_GB": 16.42,
+  "block_params_M": 3945.8
+ },
+ "width_0.2": {
+  "prefill_s": 0.0516,
+  "decode_tok_s": 22.3,
+  "peak_mem_GB": 14.85,
+  "block_params_M": 3161.5
+ },
+ "width_0.3": {
+  "prefill_s": 0.0546,
+  "decode_tok_s": 21.7,
+  "peak_mem_GB": 14.07,
+  "block_params_M": 2769.2
+ },
+ "width_0.4": {
+  "prefill_s": 0.0571,
+  "decode_tok_s": 21.8,
+  "peak_mem_GB": 13.28,
+  "block_params_M": 2377.0
+ },
+ "depth_0.1": {
+  "prefill_s": 0.0524,
+  "decode_tok_s": 24.4,
+  "peak_mem_GB": 15.51,
+  "block_params_M": 3488.3
+ },
+ "depth_0.2": {
+  "prefill_s": 0.0464,
+  "decode_tok_s": 26.8,
+  "peak_mem_GB": 14.76,
+  "block_params_M": 3113.4
+ },
+ "depth_0.3": {
+  "prefill_s": 0.0432,
+  "decode_tok_s": 30.3,
+  "peak_mem_GB": 14.02,
+  "block_params_M": 2746.3
+ },
+ "24": {
+  "prefill_s": 0.0582,
+  "decode_tok_s": 21.9,
+  "peak_mem_GB": 16.42,
+  "block_params_M": 3945.8
+ },
+ "24_accelerated": {
+  "prefill_s": 0.059,
+  "decode_tok_s": 21.9,
+  "peak_mem_GB": 16.42,
+  "block_params_M": 3945.8
+ }
+}

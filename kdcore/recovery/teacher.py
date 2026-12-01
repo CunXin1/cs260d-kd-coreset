@@ -11,6 +11,7 @@ an index of finished ids, so generation can be stopped and resumed. Each record:
 """
 import collections
 import json
+import random
 import re
 from pathlib import Path
 
@@ -25,8 +26,23 @@ SHARD = 512
 LETTER = re.compile(r"Answer:\**\s*\(?\**([A-E])\b")  # also matches "**Answer:** B"
 
 
+SAMPLE_PER_CAPABILITY = 3000
+
+
 def teacher_dir(name):
     return TEACHER_DIR / name.replace("/", "__")
+
+
+def sample_prompts(pool, capabilities, n_per_capability, seed=0):
+    """The teacher prompts: per capability, the first `n_per_capability` of one seeded draw of
+    SAMPLE_PER_CAPABILITY prompts. Smaller sets are prefixes of larger ones, so every model answers the same prompts
+    and a set can be extended later without discarding answers."""
+    rng = random.Random(seed)
+    out = []
+    for cap in capabilities:
+        group = [r for r in pool if r["capability"] == cap]
+        out += rng.sample(group, min(SAMPLE_PER_CAPABILITY, len(group)))[:n_per_capability]
+    return out
 
 
 class TopKRecorder(LogitsProcessor):

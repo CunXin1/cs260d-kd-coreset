@@ -39,7 +39,7 @@ See [proposal.md](proposal.md) for the full design, related work and plan, and [
 
 - **Recovery without an online teacher.** The dense model answers a prompt pool offline; we store the answers and the top-20 token probabilities. The pruned student is then trained with bf16 LoRA on these answers (cross-entropy, optionally plus KL to the stored top-20). Teacher and student never share the GPU, so every model fits on one RTX 4090.
 - **Damage-aware data allocation.** Under a fixed budget of N prompts: uniform, damage-proportional, highest-damage, and damage-weighted coverage, F(S) = Σ_i d_i · max_{j∈S} s_ij.
-- **Recovery laws.** Recovered fraction (score_rec − score_pruned) / (score_dense − score_pruned). The damage map picks two candidates per model (accuracy-first and speed-first); each is recovered at budgets of 1k / 4k / 16k prompts, and the allocation rules are compared on two models.
+- **Recovery laws.** Recovered fraction (score_rec − score_pruned) / (score_dense − score_pruned). The damage map picks two candidates per model (accuracy-first and speed-first); each is recovered at budgets of 1k / 2k / 4k prompts, and the allocation rules are compared on two models.
 - **Vision extension** (Yidian Chen). What pruning does to vision in Gemma 4 / Ministral 3 (POPE, TextVQA, ChartQA, DocVQA, MMBench, MMMU via lmms-eval): language model vs. vision encoder vs. visual-token pruning, and whether text-only recovery brings vision back.
 
 ## Pilot (done)

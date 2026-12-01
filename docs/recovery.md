@@ -9,7 +9,7 @@ How a pruned model is brought back, what the code does, and why it is built this
 Step 1, once per model (generate_teacher.py)          Step 2, once per experiment (recover.py)
 -------------------------------------------          ------------------------------------------------
 recovery pool: 55k train-split prompts                load the dense model, apply the pruning recipe
-  -> 3,000 per capability (seeded)                       -> pick N prompts from the stored answers
+  -> 1,000 per capability (seeded)                       -> pick N prompts from the stored answers
 the dense model answers each prompt                       (allocation rule, uses the damage map)
   -> store: answer tokens + top-20 log-probs          add LoRA, train on the teacher answers
      at every position, right/wrong vs. gold             -> merge LoRA (re-mask for 2:4)
@@ -38,7 +38,10 @@ by every recovery run of that model, so the teacher cost is paid once.
   - `truncated`: the answer hit the token limit.
 - **Storage.** Shards of 512 records per capability in `checkpoints/teacher/<model>/` (gitignored), plus
   `index.json` (finished ids) and `stats.json`. Generation can be stopped and resumed.
-- **Cost.** Roughly 1–2 hours per 8B model for 21,000 prompts on a 4090; minutes for a small test.
+- **Cost.** Measured on the 4090 for 21,000 prompts (3,000 per capability): Qwen3-1.7B 1 h 45 min, Qwen3-8B about 3 h;
+  long answers (instruction, code, math) take most of it. We therefore use 1,000 per capability (7,000 prompts). The
+  1,000 are the first 1,000 of the seeded 3,000 draw (`sample_prompts`), so a set can be extended later and every
+  model answers the same prompts.
 
 ## Step 2: LoRA recovery (`train.py`, `recover.py`)
 
@@ -92,7 +95,8 @@ Pruning a setting takes minutes, recovering it hours. So the damage map picks tw
 - **speed-first:** depth or 2:4, which lose more but run faster. Depth-pruned models look worse right after
   pruning and can recover a lot (Minitron), so they are not judged before recovery.
 
-Both are recovered at N = 1k / 4k / 16k prompts (36 runs over 6 models); the four rules are compared on two
+Both are recovered at N = 1k / 2k / 4k prompts (36 runs over 6 models; width first, depth with the remaining
+time; Gemma E4B uses width 30% like the other larger models); the four rules are compared on two
 models at one budget (8 runs). The final answer per model is its best setting after recovery.
 
 ## Running the whole grid
@@ -111,7 +115,7 @@ doubling of the recovery data.
 ## Commands
 
 ```bash
-python scripts/generate_teacher.py --model Qwen/Qwen3-1.7B                      # 3,000 prompts per capability
+python scripts/generate_teacher.py --model Qwen/Qwen3-1.7B                      # 1,000 prompts per capability
 python scripts/recover.py --model Qwen/Qwen3-1.7B --method width --target 0.3 --budget 4000 --rule proportional
 python scripts/recover.py --model Qwen/Qwen3-1.7B --method 2:4 --budget 1000 --rule coverage --kd_weight 0.5
 ```

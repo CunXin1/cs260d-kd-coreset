@@ -18,21 +18,29 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from kdcore.recovery.allocate import RULES  # noqa: E402
-from kdcore.recovery.teacher import teacher_dir  # noqa: E402
+from kdcore.recovery.allocate import CAPABILITIES, RULES  # noqa: E402
+from kdcore.recovery.pool import load_pool  # noqa: E402
+from kdcore.recovery.teacher import sample_prompts, teacher_dir  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--candidates", default="results/damage_map/candidates.json")
 p.add_argument("--models", nargs="*", default=None, help="default: every model in the candidates file")
-p.add_argument("--budgets", nargs="+", type=int, default=[1000, 4000, 16000])
+p.add_argument("--budgets", nargs="+", type=int, default=[4000, 1000, 2000], help="run in this order")
+p.add_argument("--n_per_capability", type=int, default=1000, help="teacher prompts per capability")
 p.add_argument("--rule", default="proportional", choices=RULES, help="rule for the budget sweep")
 p.add_argument("--compare_models", nargs="*", default=[], help="models on which all four rules are compared")
 p.add_argument("--compare_budget", type=int, default=4000)
 p.add_argument("--kd_weight", type=float, default=0.5)
+p.add_argument("--keys", nargs="+", default=["accuracy_first", "speed_first"], help="which candidates to recover")
+p.add_argument("--override", nargs="*", default=[], metavar="MODEL=KEY=TAG",
+               help="replace a candidate by another damage-map setting, e.g. google/gemma-4-E4B-it=accuracy_first=width_0.3")
 p.add_argument("--dry_run", action="store_true")
 args = p.parse_args()
 
 cands = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+for o in args.override:
+    name, key, t = o.split("=")
+    cands[name][key] = next(s for s in cands[name]["settings"] if s["tag"] == t)
 models = args.models or list(cands)
 env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 out_root = Path("results/recovery")
@@ -50,21 +58,25 @@ def run(cmd, what):
     return r.returncode == 0
 
 
-jobs = []  # (model, candidate, budget, rule)
-for name in models:
-    for key in ("accuracy_first", "speed_first"):
+jobs = []  # (model, candidate, budget, rule); one budget across all models before the next budget
+for key in args.keys:
+    for name in models:
         c = cands.get(name, {}).get(key)
         if not c or "method" not in c:
             skipped.append((name, key, "-", "-", (c or {}).get("note", "no candidate")))
-            continue
-        jobs += [(name, c, b, args.rule) for b in args.budgets]
+    for b in args.budgets:
+        jobs += [(name, cands[name][key], b, args.rule) for name in models
+                 if "method" in cands.get(name, {}).get(key, {})]
 for name in args.compare_models:
     c = cands[name]["accuracy_first"]
     jobs += [(name, c, args.compare_budget, rule) for rule in RULES if rule != args.rule]
 
-for name in dict.fromkeys(j[0] for j in jobs):  # teacher answers first
-    if not (teacher_dir(name) / "index.json").exists():
-        if not run(["scripts/generate_teacher.py", "--model", name], f"teacher answers: {name}"):
+wanted = {r["id"] for r in sample_prompts(load_pool(), CAPABILITIES, args.n_per_capability)}
+for name in dict.fromkeys(j[0] for j in jobs):  # teacher answers first; generation resumes where it stopped
+    index = teacher_dir(name) / "index.json"
+    if not index.exists() or wanted - set(json.loads(index.read_text())):
+        if not run(["scripts/generate_teacher.py", "--model", name, "--n_per_capability", str(args.n_per_capability)],
+                   f"teacher answers: {name}"):
             skipped += [(name, "all", "-", "-", "teacher generation failed")]
             jobs = [j for j in jobs if j[0] != name]
 
@@ -74,15 +86,17 @@ for name, c, budget, rule in jobs:
     if out.exists():
         continue
     cmd = ["scripts/recover.py", "--model", name, "--method", c["method"], "--budget", str(budget),
-           "--rule", rule, "--kd_weight", str(args.kd_weight)]
+           "--rule", rule, "--kd_weight", str(args.kd_weight), "--n_per_capability", str(args.n_per_capability)]
     if c["target"] is not None:
         cmd += ["--target", str(c["target"])]
     if not run(cmd, f"{name} | {c['tag']} | {rule} | {budget}"):
         skipped.append((name, c["tag"], rule, budget, "recover.py failed (see log)"))
 
-if skipped and not args.dry_run:
+if skipped and not args.dry_run:  # added to the rows of earlier invocations
     out_root.mkdir(parents=True, exist_ok=True)
-    lines = ["# Recovery runs not done", "", "| model | setting | rule | budget | reason |", "|---|---|---|---|---|"]
-    lines += [f"| {m} | {s} | {r} | {b} | {why} |" for m, s, r, b, why in skipped]
-    (out_root / "skipped.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path = out_root / "skipped.md"
+    header = ["# Recovery runs not done", "", "| model | setting | rule | budget | reason |", "|---|---|---|---|---|"]
+    old = path.read_text(encoding="utf-8").splitlines()[len(header):] if path.exists() else []
+    rows = list(dict.fromkeys(old + [f"| {m} | {s} | {r} | {b} | {why} |" for m, s, r, b, why in skipped]))
+    path.write_text("\n".join(header + rows) + "\n", encoding="utf-8")
 print(f"{len(jobs)} recovery runs planned, {len(skipped)} skipped")

@@ -17,7 +17,7 @@ CS 260D (UCLA, Fall 2026) course project on pruning LLMs and recovering them wit
     - Do not use perplexity as a damage measure for Gemma 4. The dense it-checkpoint already scores about 220 on WikiText-2, and pruning can lower it.
     - Perplexity hides capability collapse: Qwen3-0.6B at 15% width went from 17.8 to 36.5 perplexity while its suite score fell from 0.535 to 0.16.
   - **Recovery without an online teacher.** The dense model answers prompts offline; we store the answers plus the top-20 token probabilities. The pruned student is then trained with bf16 LoRA (no QLoRA: 4-bit quantization would add its own damage). Teacher and student never share the GPU. Prompts: `data/recovery_pool.jsonl` (55k, train splits, same 7 capabilities as the suite, 13-gram decontaminated).
-  - **Recovery candidates.** Pruning takes minutes, recovery hours, so only two settings per model are recovered: accuracy-first (most compressed setting keeping ~90% of the dense score) and speed-first (depth or 2:4). Budgets 1k / 4k / 16k; allocation rules compared on two models.
+  - **Recovery candidates.** Pruning takes minutes, recovery hours, so only two settings per model are recovered: accuracy-first (most compressed setting keeping ~90% of the dense score) and speed-first (depth or 2:4). Budgets 1k / 2k / 4k from 1,000 teacher prompts per capability (3,000 took ~20 GPU-hours for 6 models); allocation rules compared on two models.
   - **Damage-aware data allocation.** Compare uniform, damage-proportional, highest-damage and damage-weighted coverage.
   - **Vision extension (§2.6, owned by Yidian Chen).** Pruning effects on the vision of Gemma 4 / Ministral 3: language model vs. vision encoder vs. visual-token pruning, and whether text-only recovery brings vision back.
 - **Models.** The single source of truth is `kdcore/models.py`.
@@ -51,7 +51,7 @@ kdcore/   pilot only (OPT): prune.py, sparsegpt.py, features.py, distill.py
 scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_difficulty.py (language difficulty by
           dense-model agreement), run_eval.py, prune_all.py (6 models x GRID = 42 recipes), run_damage_map.py
           (eval every recipe), plot_damage_map.py (7-axis radars + scores.md -> results/damage_map/),
-          build_recovery_pool.py, generate_teacher.py (3000 prompts per capability by default), recover.py (one
+          build_recovery_pool.py, generate_teacher.py (1000 prompts per capability by default), recover.py (one
           recovery run: select data, LoRA, merge, evaluate -> results/recovery/<model>/<tag>/<rule>_<budget>.json),
           pick_candidates.py (accuracy-first / speed-first per model -> results/damage_map/candidates.*),
           run_recovery_grid.py (candidates x budgets + rule comparison; skips in results/recovery/skipped.md),

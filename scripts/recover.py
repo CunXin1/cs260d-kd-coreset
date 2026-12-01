@@ -22,9 +22,9 @@ from kdcore.eval.suite import load_suite  # noqa: E402
 from kdcore.models import PRUNED_MODELS  # noqa: E402
 from kdcore.pruning import load_model, summary  # noqa: E402
 from kdcore.pruning.recipe import ROOT, apply_recipe, recipe_path, tag  # noqa: E402
-from kdcore.recovery.allocate import RULES, capability_damage, select  # noqa: E402
+from kdcore.recovery.allocate import CAPABILITIES, RULES, capability_damage, select  # noqa: E402
 from kdcore.recovery.pool import load_pool  # noqa: E402
-from kdcore.recovery.teacher import load_teacher  # noqa: E402
+from kdcore.recovery.teacher import load_teacher, sample_prompts  # noqa: E402
 from kdcore.recovery.train import add_lora, examples, finalize, score_prompts, train  # noqa: E402
 
 p = argparse.ArgumentParser()
@@ -33,6 +33,8 @@ p.add_argument("--method", required=True, choices=["width", "depth", "2:4"])
 p.add_argument("--target", type=float, default=None)
 p.add_argument("--budget", type=int, default=4000, help="number of training prompts")
 p.add_argument("--rule", default="proportional", choices=RULES)
+p.add_argument("--n_per_capability", type=int, default=1000,
+               help="candidate prompts per capability (the teacher prompt set, scripts/generate_teacher.py)")
 p.add_argument("--epochs", type=float, default=1.0)
 p.add_argument("--lr", type=float, default=2e-4)
 p.add_argument("--grad_accum", type=int, default=8)
@@ -54,7 +56,7 @@ recipe = torch.load(recipe_path(args.model, args.method, args.target), weights_o
 apply_recipe(model, recipe)
 
 teacher = load_teacher(args.model)
-pool = [r for r in load_pool() if r["id"] in teacher]
+pool = [r for r in sample_prompts(load_pool(), CAPABILITIES, args.n_per_capability) if r["id"] in teacher]
 data_all = examples(tok, pool, teacher, max_len=args.max_len)
 usable = {ex["id"] for ex in data_all}
 pool = [r for r in pool if r["id"] in usable]
