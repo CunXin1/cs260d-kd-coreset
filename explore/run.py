@@ -15,6 +15,8 @@ p = argparse.ArgumentParser()
 p.add_argument("--tag", required=True)
 add_prune_args(p)
 p.add_argument("--gen", action="store_true", help="also run the generation subset (about 20-30 min)")
+p.add_argument("--ref", default="local", choices=["local", "team"],
+               help="team: per-item MC scoring and kept against the damage map's dense results")
 args = p.parse_args()
 
 T0 = time.time()
@@ -32,6 +34,6 @@ log(f"[{args.tag}] pruned in {t_prune / 60:.1f} min: block params {n_block / 1e6
     f"({1 - n_block / n_dense:.1%} removed)")
 row = {"tag": args.tag, "args": vars(args), "removed_frac": round(1 - n_block / n_dense, 4),
        "block_M": round(n_block / 1e6, 1), "prune_min": round(t_prune / 60, 1), **info,
-       **evaluate(model, tok, ref, items, fdata, args.tag, gen=args.gen)}
+       **evaluate(model, tok, ref, items, fdata, args.tag, gen=args.gen, ref_team=args.ref == "team")}
 row["total_min"] = round((time.time() - T0) / 60, 1)
 record(row)

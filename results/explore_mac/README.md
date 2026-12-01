@@ -89,3 +89,17 @@ cd explore && export PYTHONPATH=.. PYTORCH_MPS_LOW_WATERMARK_RATIO=0.6
 ```
 
 Generation on the Mac must use batch 8 or less, with the MPS cache freed after every batch; otherwise memory grows past 12GB.
+
+### Aligned with the damage map (run on the 4090)
+
+The table above uses our own 280-record chat calibration sample. The damage map used `get_calibration("chat", n=64)`, a different chat sample, and with it the team baseline keeps 0.744 mean MC instead of 0.670. To compare on exactly the damage map's calibration and dense reference, run:
+
+```bash
+cd explore && export PYTHONPATH=..
+python run.py --tag team_w20_aligned --engine oneshot --recon bias --calib team --ref team   # should reproduce scores.md
+python run.py --tag ours_w20_aligned --select obs --damp 1.0 --recon lsg --calib team --ref team
+```
+
+- **`--calib team`** loads `checkpoints/calib/<model>_chat_64x512.pt`. On a Mac it is generated with the same seed and prompts, using batches of 8.
+- **`--ref team`** scores MC per item (= `runner.score_mc`) and computes kept against `results/eval/<model>/dense.json`.
+- **KL** uses the 84 frozen held-out answers in `fid84_Qwen__Qwen3-1.7B.pt`. It is force-added despite `*.pt` in `.gitignore`.

@@ -204,7 +204,11 @@ def eval_mc_flat(model, tok, items, token_budget=12288):
 
 
 def fid_data(n_per_cap=12):
-    """Held-out dense answers (with top-20 log-probs) for the fidelity proxy; the first n per capability by id."""
+    """Held-out dense answers (with top-20 log-probs) for the fidelity proxy; the first n per capability by id.
+    The 84 examples are frozen in results/explore_mac/fid84_<model>.pt so the proxy runs on any machine."""
+    frozen = OUT / f"fid84_{SLUG}.pt"
+    if frozen.exists() and n_per_cap == 12:
+        return torch.load(frozen, weights_only=False)
     data = torch.load(CK.parent / "teacher_mac" / f"{SLUG}_n240_s0_k20.pt", weights_only=False)["data"]
     by = collections.defaultdict(list)
     for ex in sorted(data, key=lambda e: e["id"]):

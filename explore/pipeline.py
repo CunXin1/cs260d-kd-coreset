@@ -5,8 +5,8 @@ import time
 from kdcore.pruning import depth as depth_mod
 from kdcore.pruning import width as width_mod
 from kdcore.pruning.calibration import load_calibration
-from lib import (OUT, calib_from_pool, chat_pool, eval_mc, fidelity, free_memory, gen_eval, gen_items, kept, load,
-                 log)
+from lib import (OUT, calib_from_pool, chat_pool, eval_mc, eval_mc_flat, fidelity, free_memory, gen_eval, gen_items,
+                 kept, load, log, model_device)
 from prune_lib import _runs, compress_sequential, depth_replace, hybrid_keep, param_count, width_sequential
 
 
@@ -19,7 +19,8 @@ def add_prune_args(p):
     p.add_argument("--lam", type=float, default=1.0, help="lsp/lsg: shrinkage toward the FLAP weights")
     p.add_argument("--damp", type=float, default=0.01, help="OBS / plain-LS damping")
     p.add_argument("--rdamp", type=float, default=1.0, help="ridge of the linear layer replacements")
-    p.add_argument("--calib", default="chat", choices=["chat", "c4"])
+    p.add_argument("--calib", default="chat", choices=["chat", "c4", "team"],
+                   help="chat: our 280-record pool; team: kdcore get_calibration('chat') = the damage map's data; c4")
     p.add_argument("--n_calib", type=int, default=64)
     p.add_argument("--calib_seed", type=int, default=0, help="order of chat-pool records before packing")
     p.add_argument("--calib_records", default=None, help="JSON list of chat-pool record ids to calibrate on")
@@ -32,9 +33,14 @@ def add_prune_args(p):
     p.add_argument("--sel_target", type=float, default=0.2, help="target of the cached greedy layer selection")
 
 
-def calibration(args, tok):
+def calibration(args, tok, model=None):
     if args.calib == "c4":
         return load_calibration(tok, "c4", n=args.n_calib)
+    if args.calib == "team":  # exactly the calibration of the damage map (cached in checkpoints/calib/)
+        from kdcore.pruning.calibration import get_calibration
+        if model_device(model).type == "mps":
+            _mps_generate_patch()
+        return get_calibration(model, tok, "chat", n=args.n_calib)
     pool = chat_pool()
     if args.calib_records:
         ids = json.loads(open(args.calib_records).read())
@@ -43,12 +49,30 @@ def calibration(args, tok):
     return calib_from_pool(pool, n=args.n_calib, seed=args.calib_seed)
 
 
+def _mps_generate_patch():
+    """kdcore's chat_calibration sizes generation batches from CUDA memory; on MPS use batches of 8 and release
+    the allocator cache after each, otherwise memory grows past 12GB. Same prompts, same greedy answers."""
+    import kdcore.eval.runner as runner
+    if getattr(runner, "_mps_patched", False):
+        return
+    orig = runner.generate
+
+    def generate(model, tok, prompts, max_new_tokens, batch_size=None, stop=None):
+        out = []
+        for b in range(0, len(prompts), 8):
+            out += orig(model, tok, prompts[b:b + 8], max_new_tokens, batch_size=8, stop=stop)
+            free_memory()
+        return out
+    runner.generate = generate
+    runner._mps_patched = True
+
+
 def prune_model(model, tok, args):
     """Prune in place (depth may reload the dense model after choosing layers). Returns (model, tok, info)."""
     info = {}
     if args.method == "none":
         return model, tok, info
-    calib = calibration(args, tok)
+    calib = calibration(args, tok, model)
     if args.method == "width":
         if args.engine == "oneshot":
             width_mod.prune(model, calib, target=args.target, compensate=(args.recon == "bias"))
@@ -86,10 +110,22 @@ def prune_model(model, tok, args):
     return model, tok, info
 
 
-def evaluate(model, tok, ref, items, fdata, tag, gen=False):
+def team_dense_mc(items):
+    """The damage map's dense per-item results (results/eval/<model>/dense.json), as the denominator of kept."""
+    from lib import ROOT, SLUG
+    d = json.loads((ROOT / "results" / "eval" / SLUG / "dense.json").read_text())["items"]
+    return {it["id"]: bool(d[it["id"]].get("correct")) for it in items}
+
+
+def evaluate(model, tok, ref, items, fdata, tag, gen=False, ref_team=False):
+    """ref_team: score MC one item at a time (= runner.score_mc, as the damage map does) and compute kept against
+    the damage map's dense results, so numbers line up with results/damage_map/scores.md."""
     t = time.time()
-    mc = eval_mc(model, tok, items)
-    row = {"mc": kept(mc, ref["mc"], items), "fid": fidelity(model, fdata)}
+    if ref_team:
+        row = {"mc": kept(eval_mc_flat(model, tok, items), team_dense_mc(items), items), "mc_ref": "damage map dense"}
+    else:
+        row = {"mc": kept(eval_mc(model, tok, items), ref["mc"], items)}
+    row["fid"] = fidelity(model, fdata)
     m, f = row["mc"], row["fid"]["mean"]
     log(f"[{tag}] MC mean kept {m['mean_kept']:.3f} (knowledge {m['knowledge']['kept']:.2f}, reasoning "
         f"{m['reasoning']['kept']:.2f}, language {m['language']['kept']:.2f}) | fidelity KL {f['kl']:.3f} "
