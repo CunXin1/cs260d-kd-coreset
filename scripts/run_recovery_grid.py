@@ -15,6 +15,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -47,15 +48,31 @@ out_root = Path("results/recovery")
 skipped = []
 
 
+LIVE = Path("checkpoints/recovery_live.log")  # every line of every run, timestamped (scripts/watch_recovery.py)
+
+
 def run(cmd, what):
     print(f"=== {what}", flush=True)
     if args.dry_run:
         return True
-    r = subprocess.run([sys.executable] + cmd, env=env, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace")
-    tail = [l for l in r.stdout.splitlines() if l.startswith(("done", "  ", "selected", "trained"))]
-    print("\n".join(tail[-12:]) if r.returncode == 0 else r.stderr[-1500:], flush=True)
-    return r.returncode == 0
+    LIVE.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    with LIVE.open("a", encoding="utf-8") as live:
+        live.write(f"{time.strftime('%H:%M:%S')} === {what}\n")
+        live.flush()
+        proc = subprocess.Popen([sys.executable] + cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8", errors="replace")
+        for line in proc.stdout:
+            line = line.rstrip()
+            if line and not any(s in line for s in ("Warning", "warnings.warn", "triton", "%|", "max_length")):
+                lines.append(line)
+                live.write(f"{time.strftime('%H:%M:%S')} {line}\n")
+                live.flush()
+        proc.wait()
+        live.write(f"{time.strftime('%H:%M:%S')} === exit {proc.returncode}\n")
+    tail = [l for l in lines if l.startswith(("done", "  ", "selected", "trained"))]
+    print("\n".join(tail[-12:] if proc.returncode == 0 else lines[-30:]), flush=True)
+    return proc.returncode == 0
 
 
 jobs = []  # (model, candidate, budget, rule); one budget across all models before the next budget

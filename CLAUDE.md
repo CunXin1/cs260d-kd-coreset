@@ -54,7 +54,8 @@ scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_diffi
           build_recovery_pool.py, generate_teacher.py (1000 prompts per capability by default), recover.py (one
           recovery run: select data, LoRA, merge, evaluate -> results/recovery/<model>/<tag>/<rule>_<budget>.json),
           pick_candidates.py (accuracy-first / speed-first per model -> results/damage_map/candidates.*),
-          run_recovery_grid.py (candidates x budgets + rule comparison; skips in results/recovery/skipped.md),
+          run_recovery_grid.py (candidates x budgets + rule comparison; skips in results/recovery/skipped.md; live
+          log checkpoints/recovery_live.log), watch_recovery.py (live progress view),
           analyze_recovery.py (recovered fraction, curves, log-budget laws), measure_speed.py (idle-GPU speed,
           2:4 sparse kernels), compare_references.py (industrial children vs. parents), calib_ablation.py,
           md_to_docx.py (summary.docx),
