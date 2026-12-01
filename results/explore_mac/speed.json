@@ -1,0 +1,32 @@
+{
+ "dense": {
+  "prefill_s": 1.1936,
+  "decode_tok_s": 16.1,
+  "block_M": 1409.4
+ },
+ "width20": {
+  "prefill_s": 1.8668,
+  "decode_tok_s": 15.8,
+  "block_M": 1123.2
+ },
+ "hybrid2": {
+  "prefill_s": 1.6603,
+  "decode_tok_s": 16.7,
+  "block_M": 1122.9
+ },
+ "hybrid3": {
+  "prefill_s": 1.6904,
+  "decode_tok_s": 16.8,
+  "block_M": 1129.2
+ },
+ "depth20_lin": {
+  "prefill_s": 1.4234,
+  "decode_tok_s": 20.6,
+  "block_M": 1124.2
+ },
+ "depth20_skip": {
+  "prefill_s": 1.2083,
+  "decode_tok_s": 22.4,
+  "block_M": 1107.4
+ }
+}

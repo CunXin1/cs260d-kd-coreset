@@ -1,0 +1,90 @@
+W1130 21:27:25.967000 57319 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:08, 35.09it/s]Loading weights:   8%|▊         | 24/311 [00:00<00:02, 125.43it/s]Loading weights:  12%|█▏        | 37/311 [00:00<00:02, 92.39it/s] Loading weights:  15%|█▌        | 48/311 [00:01<00:08, 32.48it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 259.31it/s]
+21:33:57 [w20_lsg_seed1] pruned in 6.5 min: block params 1123.2M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+21:39:33 [w20_lsg_seed1] MC mean kept 0.714 (knowledge 0.63, reasoning 0.78, language 0.73) | fidelity KL 0.556 agree 0.871 (5.6 min)
+W1130 21:39:40.344000 59364 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:20, 14.85it/s]Loading weights:   4%|▎         | 11/311 [00:00<00:10, 28.74it/s]Loading weights:   5%|▍         | 15/311 [00:00<00:13, 22.65it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 465.95it/s]
+21:46:25 [d20_lin_corr] pruned in 6.7 min: block params 1124.2M (20.2% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+21:51:46 [d20_lin_corr] MC mean kept 0.522 (knowledge 0.46, reasoning 0.47, language 0.63) | fidelity KL 1.189 agree 0.795 (5.3 min)
+W1130 21:51:53.300000 61181 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   7%|▋         | 23/311 [00:00<00:01, 224.48it/s]Loading weights:  15%|█▍        | 46/311 [00:00<00:02, 104.24it/s]Loading weights:  19%|█▉        | 60/311 [00:00<00:02, 106.16it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 580.19it/s]
+21:58:30 [h3_lin_lsg] pruned in 6.6 min: block params 1129.2M (19.9% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+22:05:42 [h3_lin_lsg] MC mean kept 0.689 (knowledge 0.62, reasoning 0.71, language 0.73) | fidelity KL 0.737 agree 0.843 (7.2 min)
+W1130 22:05:54.878000 63381 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:25, 11.85it/s]Loading weights:   3%|▎         | 9/311 [00:00<00:14, 20.24it/s]Loading weights:   4%|▍         | 12/311 [00:01<00:29, 10.09it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 281.98it/s]
+22:13:00 [h2_lin_lsg] pruned in 7.0 min: block params 1122.9M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+22:18:54 [h2_lin_lsg] MC mean kept 0.704 (knowledge 0.65, reasoning 0.75, language 0.72) | fidelity KL 0.646 agree 0.854 (5.9 min)
+W1130 22:19:04.373000 65137 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/311 [00:00<00:03, 84.09it/s]Loading weights:   6%|▌         | 19/311 [00:00<00:03, 83.17it/s]Loading weights:   9%|▉         | 28/311 [00:00<00:03, 85.04it/s]Loading weights:  12%|█▏        | 37/311 [00:01<00:12, 21.79it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 252.32it/s]
+22:25:18 [d20_skip_corr] pruned in 6.2 min: block params 1107.4M (21.4% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+22:31:00 [d20_skip_corr] MC mean kept 0.395 (knowledge 0.27, reasoning 0.31, language 0.60) | fidelity KL 1.329 agree 0.772 (5.7 min)
+W1130 22:31:08.570000 66600 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   7%|▋         | 22/311 [00:00<00:01, 215.76it/s]Loading weights:  14%|█▍        | 44/311 [00:00<00:01, 205.45it/s]Loading weights:  21%|██        | 65/311 [00:00<00:01, 150.61it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 774.66it/s]
+22:54:27 [w20_team_bias_gen] pruned in 1.8 min: block params 1123.2M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+23:02:55 [w20_team_bias_gen] MC mean kept 0.670 (knowledge 0.61, reasoning 0.68, language 0.72) | fidelity KL 0.790 agree 0.834 (8.5 min)
+23:16:48 [w20_team_bias_gen] generation mean kept 0.568 (calculation 0.65, math 0.81, code 0.24) (13.9 min)
+W1130 23:17:04.654000 72592 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/311 [00:00<00:01, 216.34it/s]Loading weights:  20%|██        | 63/311 [00:00<00:00, 295.86it/s]Loading weights:  30%|██▉       | 93/311 [00:00<00:00, 271.08it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 699.49it/s]
+23:24:13 [w20_lsg_gen] pruned in 7.1 min: block params 1123.2M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+23:31:34 [w20_lsg_gen] MC mean kept 0.725 (knowledge 0.70, reasoning 0.76, language 0.71) | fidelity KL 0.589 agree 0.869 (7.3 min)
+23:53:37 [w20_lsg_gen] generation mean kept 0.626 (calculation 0.65, math 0.86, code 0.36) (22.1 min)
+W1130 23:53:56.568000 77064 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:21, 14.09it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:51,  5.92it/s]Loading weights:   2%|▏         | 5/311 [00:00<01:00,  5.09it/s]Loading weights:   4%|▍         | 12/311 [00:01<00:20, 14.73it/s]Loading weights:   5%|▍         | 14/311 [00:01<00:27, 10.91it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 215.86it/s]
+23:57:19 layer 0: +0.0192
+23:57:57 layer 1: +0.0204
+23:58:38 layer 2: +0.0230
+23:59:08 layer 3: +0.0171
+23:59:38 layer 4: +0.0256
+00:00:19 layer 5: +0.0383
+00:00:54 layer 6: +0.0218
+00:01:27 layer 7: +0.0550
+00:01:52 layer 8: +0.0751
+00:02:17 layer 9: +-0.0041
+00:02:42 layer 10: +0.0458
+00:03:08 layer 11: +0.0283
+00:03:33 layer 12: +0.0496
+00:03:57 layer 13: +0.0299
+00:04:21 layer 14: +-0.0017
+00:04:47 layer 15: +-0.0076
+00:05:11 layer 16: +0.0209
+00:05:37 layer 17: +0.0020
+00:06:02 layer 18: +0.0123
+00:06:32 layer 19: +0.0000
+00:07:10 layer 20: +0.0249
+00:07:43 layer 21: +0.0147
+00:08:08 layer 22: +0.0142
+00:08:33 layer 23: +0.0016
+00:08:58 layer 24: +0.0156
+00:09:26 layer 25: +0.0178
+00:09:53 layer 26: +0.0370
+00:10:17 layer 27: +0.0892
+00:10:17 alpha 0.5: kept channels 2432-5632 (uniform 4480), removed 46592 vs 46592 -> alloc_t0.2_a0.5.json
+00:10:17 alpha 1.0: kept channels 2432-5888 (uniform 4480), removed 46592 vs 46592 -> alloc_t0.2_a1.0.json
+W1201 00:10:23.236000 79117 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/311 [00:00<00:02, 109.35it/s]Loading weights:   7%|▋         | 23/311 [00:00<00:11, 25.52it/s] Loading weights:   9%|▉         | 29/311 [00:00<00:10, 28.05it/s]Loading weights:  11%|█         | 34/311 [00:01<00:09, 30.25it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 284.27it/s]
+00:17:24 [w20_lsg_a0.5] pruned in 7.0 min: block params 1123.2M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+00:27:45 [w20_lsg_a0.5] MC mean kept 0.734 (knowledge 0.70, reasoning 0.82, language 0.68) | fidelity KL 0.705 agree 0.856 (10.4 min)
+W1201 00:28:06.366000 81364 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:17, 17.97it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:22, 13.56it/s]Loading weights:   2%|▏         | 6/311 [00:00<00:19, 15.54it/s]Loading weights:   5%|▌         | 16/311 [00:00<00:08, 36.32it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 556.01it/s]
+00:39:27 [w20_lsg_n128] pruned in 11.3 min: block params 1123.2M (20.3% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+00:44:45 [w20_lsg_n128] MC mean kept 0.737 (knowledge 0.68, reasoning 0.76, language 0.78) | fidelity KL 0.553 agree 0.872 (5.3 min)
+W1201 00:44:51.960000 83365 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/311 [00:00<00:05, 56.11it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1555.91it/s]
+00:46:28 [w30_team_bias] pruned in 1.6 min: block params 991.1M (29.7% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+00:51:32 [w30_team_bias] MC mean kept 0.561 (knowledge 0.52, reasoning 0.59, language 0.57) | fidelity KL 1.261 agree 0.775 (5.1 min)
+W1201 00:51:38.626000 84223 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:59,  5.16it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:54,  5.62it/s]Loading weights:   2%|▏         | 6/311 [00:00<00:38,  7.98it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 351.46it/s]
+00:56:39 [w30_lsg] pruned in 5.0 min: block params 991.1M (29.7% removed)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+01:00:58 [w30_lsg] MC mean kept 0.607 (knowledge 0.52, reasoning 0.66, language 0.63) | fidelity KL 1.066 agree 0.820 (4.3 min)
+queue_c done
