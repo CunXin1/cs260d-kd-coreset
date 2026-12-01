@@ -59,7 +59,7 @@ scripts/  download_models.py, prune_smoke.py, build_eval_suite.py, relabel_diffi
           log checkpoints/recovery_live.log), watch_recovery.py (live progress view),
           analyze_recovery.py (recovered fraction, curves, log-budget laws), measure_speed.py (idle-GPU speed,
           2:4 sparse kernels), compare_references.py (industrial children vs. parents), calib_ablation.py,
-          md_to_docx.py (summary.docx), run_recovery_mac.py (Mac recovery pilot -> results/recovery_mac/, see its README),
+          make_talk_figures.py (slide figures -> results/figures/), md_to_docx.py (summary.docx), run_recovery_mac.py (Mac recovery pilot -> results/recovery_mac/, see its README),
           run_prelim.py + oneshot_calibration.py (pilot)
 results/  pilot files; eval/<model>/<tag>.json (eval_v1/: the 680-question suite); pruning/<model>/<tag>.json; pruning_v1/ (first pruning version for the
           6 models: Block Influence depth, no width compensation, 15-45% grid); damage_map/
@@ -85,6 +85,9 @@ Pruning implementation notes:
   - Open text files with `encoding="utf-8"`; the default codec is GBK. Set `PYTHONIOENCODING=utf-8` for scripts that print model output.
   - Triton is unavailable; the "triton not found" warning is harmless.
   - vLLM does not run natively; use HF `generate` or WSL.
+  - Exceeding GPU memory does not fail on Windows: the driver spills into shared system memory and runs ~10x slower.
+    Teacher prompts over 4,000 characters are dropped for this reason (`MAX_PROMPT_CHARS` in `teacher.py`).
+  - `KD_GPU_GB=18` caps the GPU memory our scripts use (model loading + auto batch), e.g. to share the GPU.
 
 ## Commands
 ```bash
@@ -108,6 +111,9 @@ Pruning implementation notes:
 - [ ] Prune 6 models x GRID and run the damage map (running), then Mistral Small 3.1 (4-bit) and the radar plots
 - [ ] Submit the one-page summary (Nov 30). Still to verify citations (Self-Data Distillation, LLM-KICK)
 - [ ] Verify the 2:4 sparse tensor-core speed-up (`accelerate=True`)
-- [ ] Pick recovery candidates; offline teacher generation (answers + top-20 probabilities); bf16 LoRA recovery
+- [x] Damage map for 6 models, references, speed on an idle GPU (2:4 gives no speed-up on Windows)
+- [x] Teacher answers (1,000 per capability) for all 6 models; width recovery at 1k / 2k / 4k for all 6
+- [x] Qwen3-8B recipe experiments at 4k: width 20% (0.85), 3 epochs (0.78), LoRA r64 (0.77)
+- [ ] Depth 10% recovery (running, 2026-12-01); allocation-rule comparison on two models
 - [ ] Vision extension (Yidian Chen)
 - [ ] Recovery curves, analysis, final report (Dec 11)
