@@ -9,6 +9,7 @@ of the data buys.
 """
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -25,6 +26,8 @@ from kdcore.eval.damage import categories, kept, load_items, mean, recovered, ru
 ROOT = Path("results/recovery")
 runs = []
 for f in sorted(ROOT.glob("*/*/*.json")):
+    if re.search(r"_ep[\d.]+|_r\d+", f.stem):  # training-recipe variants (more epochs, LoRA rank) stay out of the laws
+        continue
     row = json.loads(f.read_text(encoding="utf-8"))
     if "items" not in row:
         continue

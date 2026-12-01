@@ -48,7 +48,8 @@ args = p.parse_args()
 t0 = time.time()
 setting = tag(args.method, args.target)
 run = f"{args.rule}_{args.budget}" + (f"_kd{args.kd_weight}" if args.kd_weight else "") + \
-      (f"_seed{args.seed}" if args.seed else "")
+      (f"_seed{args.seed}" if args.seed else "") + (f"_ep{args.epochs:g}" if args.epochs != 1 else "") + \
+      (f"_r{args.lora_r}" if args.lora_r != 16 else "")
 log = lambda m: print(m, flush=True)  # noqa: E731
 
 model, tok = load_model(args.model)

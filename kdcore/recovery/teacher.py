@@ -27,21 +27,25 @@ LETTER = re.compile(r"Answer:\**\s*\(?\**([A-E])\b")  # also matches "**Answer:*
 
 
 SAMPLE_PER_CAPABILITY = 3000
+MAX_PROMPT_CHARS = 4000  # ~1,000 tokens
 
 
 def teacher_dir(name):
     return TEACHER_DIR / name.replace("/", "__")
 
 
-def sample_prompts(pool, capabilities, n_per_capability, seed=0):
+def sample_prompts(pool, capabilities, n_per_capability, seed=0, max_chars=MAX_PROMPT_CHARS):
     """The teacher prompts: per capability, the first `n_per_capability` of one seeded draw of
     SAMPLE_PER_CAPABILITY prompts. Smaller sets are prefixes of larger ones, so every model answers the same prompts
-    and a set can be extended later without discarding answers."""
+    and a set can be extended later without discarding answers. Prompts longer than `max_chars` are dropped after
+    the draw (training cuts at 1,024 tokens anyway, and a few 5k-token instruction prompts overflowed GPU memory
+    into shared system memory, which on Windows slows generation by an order of magnitude instead of failing)."""
     rng = random.Random(seed)
     out = []
     for cap in capabilities:
         group = [r for r in pool if r["capability"] == cap]
-        out += rng.sample(group, min(SAMPLE_PER_CAPABILITY, len(group)))[:n_per_capability]
+        out += [r for r in rng.sample(group, min(SAMPLE_PER_CAPABILITY, len(group)))[:n_per_capability]
+                if len(r["prompt"]) <= max_chars]
     return out
 
 

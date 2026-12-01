@@ -6,6 +6,7 @@
   their output is cut at the next question.
 """
 import collections
+import os
 import re
 
 import torch
@@ -109,6 +110,9 @@ def auto_batch(model, seq_len, cap=32, reserve_gb=2.0, overhead=1.3):
     (an 8B model then needs 30+ minutes for the suite)."""
     torch.cuda.empty_cache()
     free, _ = torch.cuda.mem_get_info()
+    budget = os.environ.get("KD_GPU_GB")  # share the GPU (e.g. with a game): stay under this many GB
+    if budget:
+        free = min(free, float(budget) * 1e9 - torch.cuda.memory_reserved())
     per_seq = _kv_bytes_per_token(model) * seq_len * overhead
     return int(max(1, min(cap, (free - reserve_gb * 1e9) // per_seq)))
 

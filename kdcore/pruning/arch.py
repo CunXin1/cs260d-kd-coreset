@@ -4,6 +4,8 @@ Covers Qwen3, Llama-3, Gemma 4 and Ministral 3 (and OPT-style models have their 
 For multimodal checkpoints (Gemma 4, Ministral 3) only the language model is returned; the vision and
 audio towers are left untouched.
 """
+import os
+
 import torch
 import torch.nn as nn
 from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
@@ -14,6 +16,9 @@ def load_model(name, dtype=torch.bfloat16, device="cuda", load_4bit=False):
     # Ministral 3 ships a tokenizer regex that mis-tokenizes some text unless this flag is set
     tok_kw = {"fix_mistral_regex": True} if "mistral" in name.lower() else {}
     tok = AutoTokenizer.from_pretrained(name, **tok_kw)
+    budget = os.environ.get("KD_GPU_GB")  # share the GPU: PyTorch raises out-of-memory above this instead of
+    if budget and device == "cuda":       # spilling into shared system memory (Windows), which is 10x slower
+        torch.cuda.set_per_process_memory_fraction(min(1.0, float(budget) * 1e9 / torch.cuda.mem_get_info()[1]))
     kw = {"dtype": dtype, "device_map": device}
     if load_4bit:
         kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
