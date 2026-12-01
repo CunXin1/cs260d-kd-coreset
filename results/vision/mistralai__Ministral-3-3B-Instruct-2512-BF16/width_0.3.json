@@ -1,0 +1,7254 @@
+{
+ "model": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+ "config": "width_0.3",
+ "calib": "chat",
+ "recipe_source": "re-pruned",
+ "dtype": "float16",
+ "n_per_task": 300,
+ "max_image_size": 1024,
+ "total_params_M": 2944.4,
+ "lm_params_M": 2524.3,
+ "block_params_M": 2121.6,
+ "block_nonzero_M": 2121.6,
+ "live_layers": 26,
+ "ppl_wikitext": 29.782,
+ "scores": {
+  "pope": {
+   "acc": 0.7667,
+   "n": 300,
+   "format_ok": 0.91,
+   "s_per_item": 0.703,
+   "by_category": {
+    "adversarial": 0.73,
+    "popular": 0.82,
+    "random": 0.75
+   }
+  },
+  "mmbench": {
+   "acc": 0.6233,
+   "n": 300,
+   "format_ok": 0.4967,
+   "s_per_item": 0.555,
+   "by_category": {
+    "attribute_reasoning": 0.6964,
+    "coarse_perception": 0.6897,
+    "finegrained_perception (cross-instance)": 0.5,
+    "finegrained_perception (instance-level)": 0.6032,
+    "logic_reasoning": 0.4444,
+    "relation_reasoning": 0.6667
+   }
+  },
+  "textvqa": {
+   "acc": 0.3511,
+   "n": 300,
+   "format_ok": 1.0,
+   "s_per_item": 1.798,
+   "by_category": {
+    "all": 0.3511
+   }
+  }
+ },
+ "minutes": 15.9,
+ "items": [
+  {
+   "id": "pope/5",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/58",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/136",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/166",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/256",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/258",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/303",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/330",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/374",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/376",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/383",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/389",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/405",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/413",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/447",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/512",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/571",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/573",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/584",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/602",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/754",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/765",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/776",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/783",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/833",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/838",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/895",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/909",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/978",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/992",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1000",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1027",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1061",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1067",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1155",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1179",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1190",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1193",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1235",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1243",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1271",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1296",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1299",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1311",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1333",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1353",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1363",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1365",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1450",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1467",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1577",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1578",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1634",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1659",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1723",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1779",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1814",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1823",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1835",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1934",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1953",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1954",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1991",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2005",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2022",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2068",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2081",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2095",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2136",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2182",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2214",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2225",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2242",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2243",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2248",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2258",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2264",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2293",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2325",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2358",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2390",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2407",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2443",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2466",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2471",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2503",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2507",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2510",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2533",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2562",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2624",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2737",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2802",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2883",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2889",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2895",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2910",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2948",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2990",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2992",
+   "task": "pope",
+   "category": "adversarial",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/67",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/89",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/94",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/110",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/150",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/159",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/186",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/251",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/255",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/283",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/287",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/295",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/304",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/329",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/338",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/368",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/375",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/413",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/416",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/473",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/476",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/480",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/491",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/508",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/510",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/534",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/600",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/613",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/699",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/739",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/758",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/773",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/780",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/798",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/863",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/882",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/897",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/904",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/905",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/965",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/996",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1065",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1066",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1111",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1128",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1129",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1234",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1329",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1363",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1374",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1435",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1464",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1517",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1524",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1603",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1718",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1744",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1746",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1787",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1846",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1952",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1963",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1993",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2018",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2063",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2138",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2149",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2189",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2215",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2230",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2351",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2360",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2375",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2405",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2416",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2467",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2481",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2484",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2510",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2542",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2582",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2598",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2601",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2627",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2650",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2690",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2705",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2781",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2783",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2784",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2788",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2800",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2858",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2865",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2869",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2889",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2890",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2942",
+   "task": "pope",
+   "category": "popular",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2979",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2997",
+   "task": "pope",
+   "category": "popular",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/7",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/51",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/55",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/130",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/162",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/188",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/192",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/238",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/262",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/324",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/331",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/414",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/481",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/543",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/553",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/629",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/646",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/649",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/656",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/664",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/679",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/694",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/717",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/788",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/817",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/834",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/914",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/981",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/984",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1027",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1028",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1062",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1066",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1151",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1180",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/1271",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1276",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1370",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1376",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1403",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1443",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1463",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1469",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1472",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1551",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1590",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1592",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1603",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1648",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1679",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1698",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1714",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1812",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1825",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1829",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1836",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1876",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1914",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1927",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1932",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1974",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/1996",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2084",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2161",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2169",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2230",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2297",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2300",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2325",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2328",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2332",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2334",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2418",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2436",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2444",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2445",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2500",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2544",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2596",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2611",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2659",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2666",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2694",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2713",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2727",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2756",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2759",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2760",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2770",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2791",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2830",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "pope/2858",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2862",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2865",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2874",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2875",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2905",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2910",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2932",
+   "task": "pope",
+   "category": "random",
+   "pred": "no",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "pope/2997",
+   "task": "pope",
+   "category": "random",
+   "pred": "yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/241",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/252",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/355",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/399",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1242",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1255",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1267",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1269",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/406",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/414",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/421",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/841",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1105",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1107",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1121",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1545",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1553",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/7",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/18",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/27",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/58",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/75",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/100",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/102",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/108",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/112",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/145",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/149",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/162",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/170",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/190",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/199",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/200",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/209",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/221",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/228",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/349",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/494",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/511",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/536",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/632",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/693",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/710",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/723",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/736",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/758",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/785",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/792",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/799",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/885",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/887",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/892",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/962",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/971",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/994",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1041",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1044",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1067",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1072",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1076",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1139",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1169",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1306",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1339",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1344",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1395",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1397",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1409",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1413",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1424",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1442",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1484",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1485",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1492",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1535",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1594",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1628",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1651",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1653",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1660",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1663",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1695",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1726",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1727",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1760",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1800",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1802",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1831",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1847",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1871",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1879",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1946",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1976",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000403",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000426",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000488",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001086",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001234",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001256",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001258",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001259",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000294",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000319",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000374",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000389",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000841",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001120",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001121",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001208",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000109",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000115",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000139",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000184",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000193",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000461",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000494",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000512",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000536",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000587",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000635",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000637",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000642",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000688",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000690",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000750",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000759",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000778",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000788",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000904",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1000939",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000941",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000960",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000975",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000988",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1000999",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001061",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001174",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001182",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001316",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001385",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001393",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001588",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001612",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001623",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001642",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001647",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001677",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001693",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001707",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001805",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001827",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001870",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/1001918",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/1001938",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000366",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000433",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000434",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000438",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000828",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001104",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001107",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001113",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001133",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001224",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001549",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001567",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000001",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000007",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000008",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000054",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000092",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000159",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000212",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000303",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000356",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000515",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000526",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000550",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000560",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000585",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000629",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000656",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000686",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000693",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000702",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000717",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000757",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000761",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000767",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000773",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000804",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000885",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000914",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000933",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2000939",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2000950",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001001",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001003",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001065",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001148",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001157",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001174",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001181",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001328",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001343",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001346",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001361",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001396",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001398",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001409",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001453",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001484",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001497",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001538",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001582",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001586",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001592",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001602",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001623",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001639",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001656",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001691",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001714",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001727",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001751",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001765",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001816",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001835",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001870",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001901",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/2001938",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001981",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001986",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/2001987",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3000002",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000027",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3000045",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000047",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000048",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000078",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000108",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000122",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000126",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000182",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000190",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000196",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000352",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000353",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000526",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000665",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3000695",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3000722",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3000779",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000801",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000865",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000914",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000923",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000926",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3000947",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001013",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001026",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001033",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001076",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001084",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001175",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001294",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001320",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001330",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001356",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001361",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001370",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001420",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001442",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "A",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001453",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001472",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001495",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001516",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001526",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001530",
+   "task": "mmbench",
+   "category": "finegrained_perception (instance-level)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001539",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001585",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001591",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001598",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001608",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001609",
+   "task": "mmbench",
+   "category": "coarse_perception",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001663",
+   "task": "mmbench",
+   "category": "logic_reasoning",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001689",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001714",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001717",
+   "task": "mmbench",
+   "category": "attribute_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001842",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001859",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001870",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001882",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001898",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001902",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001922",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001931",
+   "task": "mmbench",
+   "category": "finegrained_perception (cross-instance)",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": false
+  },
+  {
+   "id": "mmbench/3001948",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001957",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "C",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "mmbench/3001988",
+   "task": "mmbench",
+   "category": "relation_reasoning",
+   "pred": "D",
+   "score": 1.0,
+   "format_ok": false
+  },
+  {
+   "id": "textvqa/34761",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Washington, DC",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36275",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cap 23",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36291",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Nintendo",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34664",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "1555",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34813",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Laptop",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36483",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Four",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38086",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Edgar",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36559",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "The Greek",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36387",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "SWR",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36333",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Panic",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38219",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Lexus",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38210",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Tickets",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36380",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Purr-ison",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38127",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "RIC",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38065",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "C",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38061",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38017",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Apple",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36270",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Welcome",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36451",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "M& Bank",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38116",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "France",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38281",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cuvve Valentin",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38306",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Sushi",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36482",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34836",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38188",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Lost in Iran",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36378",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "17-27 August",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37961",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "14",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36453",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Fanatical",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37972",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Categoraleseigles.com",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38187",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Team",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36452",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "3",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34646",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Hose",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36278",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Acer",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37944",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "16th Avenue",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34769",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Card card",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34666",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Black",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34796",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Canada",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34870",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "\"NOT IT\"",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38124",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2013",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34660",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "5���������������",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38167",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Laser Cutting",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38262",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Beans",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36567",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38020",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "KON pass Aldenhoven",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38243",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time is not visible.",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38230",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Hotel",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34723",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Shape seen",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38290",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Irish Time",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34608",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time is unknown.",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38005",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "EGG",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34753",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "39",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38309",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36314",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Help!",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36368",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Shift",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36391",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "11:51 AM",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34864",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Carneig",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36342",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "DeBentictis Band",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36522",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Scotland",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38256",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Speech recognition",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38070",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "HCT",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37938",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Blue",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34708",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Best Cellar",
+   "score": 0.6666666666666666,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34788",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38315",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "exile",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34602",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Dakota Digital",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38136",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34619",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "0%",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38222",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38107",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "L",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36446",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "SOME",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34809",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Same",
+   "score": 0.6666666666666666,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38201",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Adidas",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36339",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Marvel",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36403",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "One troy oz silver",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38010",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "China Airlines Cargo",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36281",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cooking",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38283",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Royal",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36343",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "De Benedictis Band",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36353",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Fonalect",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34628",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "WILLIS",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38161",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "French",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34747",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Box",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38177",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Pack",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37982",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Gold",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36512",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "15",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34691",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Koala",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38294",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "YK",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38314",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37948",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "James Wong Howe",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34722",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "MUU",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37989",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Train 16435",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36463",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Celebrations",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34800",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Court",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36289",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Apple phone",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36436",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "PePe",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36277",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Carona",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36424",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Lenio",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36388",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Fusion",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36338",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Stop",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36366",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "North Carolina",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38215",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "SAAB",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36361",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Train \"FEPASA\"",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38093",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "30",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38110",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time zone",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34718",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Holland",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36534",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Banca Transilvana",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38073",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Canada",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36539",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "KATS DRUGS",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36545",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No left turns",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36490",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bellevue",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34807",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "VW",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36399",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Pum",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36528",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "22",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38264",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Perscriptives",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34869",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Helio",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34749",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Study in the U.S.",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38317",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38248",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "4",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36374",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Football",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36448",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "27",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34888",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "\"Popper\"",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38162",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Shell",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38327",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2013",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36547",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Malaysia",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34701",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38062",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "8 days",
+   "score": 0.6666666666666666,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34786",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Malbec",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34887",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "SBC",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34696",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "648",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34774",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "RedHoo",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36427",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "1 year",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34752",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Blum",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38101",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Scrape",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34779",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "PePePePePePePePePePePePePePePePe",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36498",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Word translation",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34773",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Virginia",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34607",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "22",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37964",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cebu Ferry 3",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34895",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "English",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38304",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Blackbaud",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38171",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "11870",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34649",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "1 Penny",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34643",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36365",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38261",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "El Regalo de los Reyes Magos",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38330",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "27312",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36408",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "New York New New New New New New New New New New New New New New",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38266",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "American Apparel",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38004",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "West South",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34825",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Green",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36459",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Virginia",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36531",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "16-18 July 2015",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37985",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Adidas",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34731",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Feurmaster",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34782",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "390",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34688",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Fox",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38308",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Google",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38066",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38094",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "30",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38034",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Adidas",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38125",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38117",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2023",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36449",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Mistral",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36551",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Philips",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34816",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Soda",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38282",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Rose",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34766",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Rose",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34705",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2011",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38147",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Building unit number 23",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34783",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Sil sil de metil",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38209",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Major League",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36435",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "F fictional animals",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34822",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "9:09",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36402",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2010",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36371",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cartoon",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38099",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "49",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38239",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Japanese",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38050",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "5",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38025",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Lighter",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38006",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "New York",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38030",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "B118",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36548",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "700",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34714",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Page",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37949",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "James Wong Howe",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38237",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cheese",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37962",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Neatix",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37967",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bag",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37955",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bra",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38258",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2006.06.13",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34655",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "9",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38170",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "B",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34614",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bud Light",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38212",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "10",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34837",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Vra-JA-VENE",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38076",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Blobob",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34662",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Varonita Extra",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36481",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Digestive",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38122",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Command",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34871",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Espresso",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36313",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "AUTEL",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37990",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Intel NUC",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36413",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Abs Abs",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34623",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "2012",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38082",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "amazon",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38080",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "School Bus Emergency Exit",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38035",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Black",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37992",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Number 40",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36307",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Staining",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34703",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Arabic",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38049",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "89",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37959",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cigarette ends",
+   "score": 0.6666666666666666,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36532",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time zone",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38326",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Chate Belig",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34638",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "30 yards",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36398",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Door",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38092",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Dr. Laffer",
+   "score": 0.6666666666666666,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34683",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Safeway",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38183",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Android",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38134",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34850",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "New York",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36472",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "McLane",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34675",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Beranang",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38267",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "CBS",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38320",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "detour",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38208",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "License plate number",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34626",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Handles",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34741",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Underwood",
+   "score": 0.3333333333333333,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36521",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "A box of chat",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38165",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "HOB",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38263",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Flawless",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36303",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "22",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36322",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Edwards",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38289",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Ireland",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38089",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34776",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Lancame",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38328",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "San Luis Water",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36377",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Manchester Prize Rules",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34725",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "CE",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34697",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "YAMA",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34644",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "5 cm",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38241",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Hampshire",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34613",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Hercés",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34652",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "19:00",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34605",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bowmore",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38164",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Hofbra",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34738",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "design",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37941",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Auditorium",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38029",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "B118",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36407",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Sunliners",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36425",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Alt-G",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34640",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "The Cloisters Wetland",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38013",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Cats",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38059",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bin",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36350",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Bass",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38145",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Android phone",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37981",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Rolex",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38325",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No parking",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38276",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "John Updike",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34849",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "55",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36292",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "11",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38300",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Micro micro",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38120",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Scale",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36502",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "7",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38176",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "66666",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38112",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "B",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36496",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Crock-Pot",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34873",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Deling in Desire",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34863",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Yes",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38233",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "No",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36540",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Western Union",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36537",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Rolandus",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38090",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Alki Recreation",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34846",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "1",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34900",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time is unknown",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38054",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Refresh",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34700",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "1878",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36381",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "35%",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34872",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Kimberly Kay Hoang",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38246",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Awam",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34824",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Adidas",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36486",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Time",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38095",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "WYEBARACHER",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34781",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "GEICO",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34748",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Core Values",
+   "score": 0.6666666666666666,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34724",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "MC",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/37999",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "3",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36290",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Wii",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36285",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Root",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36557",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Mac",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38296",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Karen",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34770",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Samsung",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38131",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Fulf",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38292",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Lard",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/38323",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Hello",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34642",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "57859",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34667",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Marvel",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36360",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Chocolate",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34702",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "018",
+   "score": 0.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/36330",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "9",
+   "score": 1.0,
+   "format_ok": true
+  },
+  {
+   "id": "textvqa/34734",
+   "task": "textvqa",
+   "category": "all",
+   "pred": "Blogs History",
+   "score": 0.0,
+   "format_ok": true
+  }
+ ]
+}
