@@ -553,3 +553,236 @@ for a, b in [(2.7, 8.0), (8.0, 13.3)]:
 ax.text(8.0, 0.25, "minutes per run on one RTX 4090  ·  teacher and student never share the GPU", ha="center",
         fontsize=13, color="#888888", style="italic")
 save(fig, "9c_recovery_simple")
+
+
+# 10-14 recovery results across all six models (width candidates, proportional allocation)
+REC = {}  # model -> (setting, kept pruned, {budget: kept})
+for (m, s_), by_b in runs.items():
+    if not s_.startswith("width") or len(by_b) < 2:
+        continue  # Qwen3-8B width 20% is a recipe experiment (4k only); the candidate is 30%
+    dense = load_items(run_path(m, "dense"))
+    REC[m] = (s_, kept(dense, load_items(run_path(m, s_))), {b: kept(dense, by_b[b]) for b in sorted(by_b)})
+order = [m for m in PRUNED_MODELS if m in REC]
+
+
+def frac(k0, k1):
+    return (k1 - k0) / (1 - k0) if k0 < 1 else float("nan")
+
+
+def short_setting(s_):
+    return LABEL[s_].replace("width ", "width −")
+
+
+if order:
+    # 10 recovery curves
+    fig, ax = plt.subplots(figsize=(11, 6))
+    for m in order:
+        s_, k0, kb = REC[m]
+        xs = list(range(len(kb) + 1))
+        ys = [mean(k0)] + [mean(kb[b]) for b in sorted(kb)]
+        ax.plot(xs, ys, "o-", color=COLOR[m], lw=3, ms=9, label=f"{SHORT[m]} ({short_setting(s_)})")
+    ends = sorted(((mean(REC[m][2][max(REC[m][2])]), m) for m in order), reverse=True)
+    y_lab = []
+    for v, m in ends:  # spread the end labels so equal values do not overlap
+        y_lab.append(min(v, y_lab[-1] - 0.011) if y_lab else v)
+        ax.annotate(f"{v:.2f}", (len(REC[m][2]), v), xytext=(len(REC[m][2]) + 0.08, y_lab[-1]), va="center",
+                    fontsize=12, color=COLOR[m], fontweight="bold")
+    ax.set_yticks(np.arange(0.55, 0.81, 0.05))
+    budgets = sorted(REC[order[0]][2])
+    ax.set_xticks(range(len(budgets) + 1), ["pruned"] + [f"{b // 1000}k" for b in budgets], fontsize=14)
+    ax.set_xlim(-0.2, len(budgets) + 0.45)
+    ax.set_xlabel("teacher answers used for recovery", fontsize=14)
+    ax.set_ylabel("ability kept (mean of 7)", fontsize=14)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.grid(axis="y", color="#eeeeee")
+    ax.set_title("The first 1k examples buy the most; returns shrink after that", fontsize=20, fontweight="bold")
+    ax.legend(fontsize=11, loc="lower right", frameon=False)
+    save(fig, "10_recovery_curves")
+
+    # 11 before vs after (dumbbell)
+    fig, ax = plt.subplots(figsize=(11, 5.8))
+    for i, m in enumerate(order):
+        s_, k0, kb = REC[m]
+        a, b = mean(k0), mean(kb[max(kb)])
+        ax.plot([a, b], [i, i], color="#cccccc", lw=6, solid_capstyle="round", zorder=1)
+        ax.scatter(a, i, s=260, color="white", edgecolor=COLOR[m], lw=3, zorder=3)
+        ax.scatter(b, i, s=260, color=COLOR[m], zorder=3)
+        ax.text(a - 0.012, i, f"{a:.2f}", ha="right", va="center", fontsize=12, color="#666666")
+        ax.text(b + 0.012, i, f"{b:.2f}  (+{frac(a, b):.0%} of the loss)", ha="left", va="center", fontsize=12,
+                color=COLOR[m], fontweight="bold")
+    ax.set_yticks(range(len(order)), [f"{SHORT[m]}\n{short_setting(REC[m][0])}" for m in order], fontsize=12)
+    ax.invert_yaxis()
+    ax.set_xlim(0.45, 1.0)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("ability kept (mean of 7):   ○ pruned    ● after recovery on 4,000 teacher answers",
+                  fontsize=13)
+    ax.grid(axis="x", color="#eeeeee")
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_title("Recovery lifts every model", fontsize=22, fontweight="bold")
+    save(fig, "11_before_after")
+
+    # 12 what comes back: share of the lost ability won back, per capability, at 4k
+    G = np.array([[frac(REC[m][1][c], REC[m][2][max(REC[m][2])][c]) for c in CATS] for m in order])
+    fig, ax = plt.subplots(figsize=(12, 5.4))
+    im = ax.imshow(G, cmap="RdYlGn", vmin=-0.6, vmax=0.6, aspect="auto")
+    for i in range(G.shape[0]):
+        for j in range(G.shape[1]):
+            ax.text(j, i, f"{G[i, j]:+.0%}", ha="center", va="center", fontsize=12, fontweight="bold")
+    avg = np.nanmean(G, axis=0)
+    ax.set_xticks(range(len(CATS)), [f"{c}\navg {a:+.0%}" for c, a in zip(CATS, avg)], fontsize=12)
+    ax.set_yticks(range(len(order)), [SHORT[m] for m in order], fontsize=13)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    fig.colorbar(im, ax=ax, fraction=0.03, format=matplotlib.ticker.PercentFormatter(1.0, decimals=0),
+                 label="share of the lost ability won back")
+    best, worst = CATS[int(np.nanargmax(avg))], CATS[int(np.nanargmin(avg))]
+    ax.set_title(f"What comes back: {best} most, {worst} least (4k teacher answers)", fontsize=19,
+                 fontweight="bold")
+    save(fig, "12_what_comes_back")
+
+    # 13 the harder a skill was hit, the more comes back: one dot per model x capability
+    fig, ax = plt.subplots(figsize=(10, 6))
+    xs, ys = [], []
+    for m in order:
+        s_, k0, kb = REC[m]
+        k1 = kb[max(kb)]
+        for c in CATS:
+            xs.append(1 - k0[c])
+            ys.append(k1[c] - k0[c])
+            ax.scatter(xs[-1], ys[-1], s=90, color=COLOR[m], alpha=0.85, edgecolor="white", zorder=3)
+    fit = np.polyfit(xs, ys, 1)
+    gx = np.linspace(0, max(xs) * 1.05, 50)
+    ax.plot(gx, np.polyval(fit, gx), "--", color="#555555", lw=2,
+            label=f"fit: gain = {fit[0]:.2f} × damage {fit[1]:+.2f}   (r = {np.corrcoef(xs, ys)[0, 1]:.2f})")
+    ax.axhline(0, color="#999999", lw=1)
+    for m in order:
+        ax.scatter([], [], s=90, color=COLOR[m], label=SHORT[m])
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("damage from pruning (1 − kept)", fontsize=13)
+    ax.set_ylabel("gain from recovery (4k)", fontsize=13)
+    ax.grid(color="#f0f0f0")
+    ax.set_title("The harder a skill was hit, the more comes back", fontsize=20, fontweight="bold")
+    ax.legend(fontsize=10, loc="upper left", frameon=False)
+    save(fig, "13_damage_vs_gain")
+
+# 14 recipe experiments on Qwen3-8B (4k teacher answers)
+q = "Qwen/Qwen3-8B"
+qd = load_items(run_path(q, "dense"))
+rec_dir = Path("results/recovery") / q.replace("/", "__")
+bars = [("width −30%\npruned only", mean(kept(qd, load_items(run_path(q, "width_0.3")))), "#bdbdbd")]
+for f, lab, col in [("width_0.3/proportional_4000_kd0.5", "width −30%\n1 epoch", "#9ecae1"),
+                    ("width_0.3/proportional_4000_kd0.5_r64", "width −30%\nLoRA r64", "#6baed6"),
+                    ("width_0.3/proportional_4000_kd0.5_ep3", "width −30%\n3 epochs", "#2171b5"),
+                    ("width_0.2/proportional_4000_kd0.5", "width −20%\n1 epoch", "#31a354")]:
+    path = rec_dir / f"{f}.json"
+    if path.exists():
+        bars.append((lab, mean(kept(qd, json.loads(path.read_text(encoding="utf-8"))["items"])), col))
+if len(bars) > 1:
+    fig, ax = plt.subplots(figsize=(11, 5.6))
+    b = ax.bar(range(len(bars)), [v for _, v, _ in bars], color=[c for _, _, c in bars], width=0.62)
+    ax.bar_label(b, labels=[f"{v:.2f}" for _, v, _ in bars], fontsize=15, fontweight="bold", padding=4)
+    if bars[-1][0].startswith("width −20%"):  # a lighter cut starts higher: show where it started
+        k20 = mean(kept(qd, load_items(run_path(q, "width_0.2"))))
+        ax.plot([len(bars) - 1.31, len(bars) - 0.69], [k20, k20], color="white", lw=2.5, ls="--")
+        ax.text(len(bars) - 1, k20 - 0.012, f"pruned only\n{k20:.2f}", ha="center", va="top", fontsize=11,
+                color="white", fontweight="bold")
+    ax.set_xticks(range(len(bars)), [lab for lab, _, _ in bars], fontsize=13)
+    ax.set_ylim(0.6, 0.9)
+    ax.axhline(0.85, color="#31a354", ls="--", lw=1.5)
+    ax.text(-0.4, 0.853, "goal 85%", color="#31a354", fontsize=12, ha="left", va="bottom", fontweight="bold")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("ability kept (mean of 7)", fontsize=13)
+    ax.grid(axis="y", color="#eeeeee")
+    ax.set_title("Qwen3-8B, 4,000 teacher answers: prune less > train longer > bigger LoRA", fontsize=18,
+                 fontweight="bold")
+    save(fig, "14_recipe_experiments")
+
+
+# 15 2:4 sparsity: capability kept per model (left panel of the team's 2:4 figure, without the memory panel)
+FAM = {"Qwen": "#2a7de1", "gemma": "#f07033", "Ministral": "#00b386"}
+rng = np.random.default_rng(0)
+from kdcore.eval.damage import suite  # noqa: E402
+cat_of = {it["id"]: it["category"] for it in suite()}
+vals, lows, highs, cols, labs = [], [], [], [], []
+for m in PRUNED_MODELS:
+    dense, sparse = load_items(run_path(m, "dense")), load_items(run_path(m, "24"))
+    if dense is None or sparse is None:
+        continue
+    ids = {c: [i for i, it in dense.items() if it["correct"] and cat_of.get(i) == c] for c in CATS}
+    point = np.mean([np.mean([sparse[i]["correct"] for i in ids[c]]) for c in CATS if ids[c]])
+    boots = []
+    for _ in range(1000):  # resample the dense-correct items within each capability
+        boots.append(np.mean([np.mean([sparse[i]["correct"] for i in rng.choice(ids[c], len(ids[c]))])
+                              for c in CATS if ids[c]]))
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    vals.append(point)
+    lows.append(point - lo)
+    highs.append(hi - point)
+    cols.append(next(v for k, v in FAM.items() if k in m))
+    labs.append(SHORT[m].replace("-", " ").replace("Qwen3 ", "Qwen3\n").replace("Gemma 4 ", "Gemma 4\n")
+                .replace("Ministral 3 ", "Ministral 3\n"))
+if vals:
+    fig, ax = plt.subplots(figsize=(9, 6.2))
+    x = np.arange(len(vals))
+    ax.bar(x, vals, color=cols, width=0.62, yerr=[lows, highs], capsize=5, error_kw=dict(ecolor="#555555", lw=1.5))
+    for xi, v, h in zip(x, vals, highs):
+        ax.text(xi, v + h + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=15, fontweight="bold")
+    ax.axhline(1.0, color="black", ls="--", lw=1.5)
+    ax.text(len(vals) - 0.6, 1.01, "unpruned = 1.0", ha="right", va="bottom", fontsize=12, color="#555555")
+    ax.set_xticks(x, labs, fontsize=13, color="#555555")
+    ax.set_ylim(0, 1.08)
+    ax.set_ylabel("capability kept (mean of 7)", fontsize=14)
+    ax.grid(axis="y", color="#e5e5e5")
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+    n_low = sum(v <= 1 / 3 + 0.005 for v in vals)
+    ax.set_title(f"2:4 sparsity: {n_low} of {len(vals)} models keep a third or less", fontsize=20, fontweight="bold",
+                 pad=14)
+    fig.text(0.5, -0.04, "2:4 is semi-structured: in every group of 4 weights, 2 are zero.  "
+             "Error bars = 95% bootstrap CI over the questions.", ha="center", fontsize=10.5, color="#666666")
+    save(fig, "15_2-4_capability_kept")
+
+
+# 16 width vs depth: pruned and recovered (4k), per model, with the depth speed-up
+pairs = []
+for m in PRUNED_MODELS:
+    w = REC.get(m)
+    by_d = runs.get((m, "depth_0.1"))
+    if not w or not by_d or 4000 not in by_d:
+        continue
+    dense = load_items(run_path(m, "dense"))
+    d0, d1 = mean(kept(dense, load_items(run_path(m, "depth_0.1")))), mean(kept(dense, by_d[4000]))
+    w0, w1 = mean(w[1]), mean(w[2][max(w[2])])
+    f = Path("results/speed") / f"{m.replace('/', '__')}.json"
+    up = None
+    if f.exists():
+        spd = json.loads(f.read_text(encoding="utf-8"))
+        up = spd["depth_0.1"]["decode_tok_s"] / spd["dense"]["decode_tok_s"] - 1
+    pairs.append((m, w[0], w0, w1, d0, d1, up))
+if pairs:
+    fig, ax = plt.subplots(figsize=(14, 6.6))
+    x = np.arange(len(pairs))
+    bw = 0.36
+    for k, (off, col, lab) in enumerate([(-bw / 2, "#3182bd", "width"), (bw / 2, "#e6550d", "depth 10%")]):
+        before = [p[2] if k == 0 else p[4] for p in pairs]
+        after = [p[3] if k == 0 else p[5] for p in pairs]
+        ax.bar(x + off, before, bw * 0.92, color=col, alpha=0.28, edgecolor=col, lw=1.5)
+        ax.bar(x + off, [a - b for a, b in zip(after, before)], bw * 0.92, bottom=before, color=col,
+               label=f"{lab}: pruned (light) → + recovery on 4k (solid)")
+        for xi, b, a in zip(x + off, before, after):
+            ax.text(xi, a + 0.01, f"{a:.2f}", ha="center", va="bottom", fontsize=11.5, fontweight="bold", color=col)
+            ax.text(xi, b - 0.012, f"{b:.2f}", ha="center", va="top", fontsize=9.5, color=col)
+    ax.set_xticks(x, [f"{SHORT[p[0]]}\nW {short_setting(p[1]).split()[-1]} / D −10%"
+                      + (f"\ndepth: {p[6]:+.0%} speed" if p[6] is not None else "") for p in pairs], fontsize=11)
+    ax.set_ylim(0.2, 1.0)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("ability kept (mean of 7)", fontsize=13)
+    ax.grid(axis="y", color="#eeeeee")
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=11, loc="upper left", frameon=False)
+    ax.set_title("Depth looks worse right after pruning, but recovers more, and it is the only one that runs faster",
+                 fontsize=16, fontweight="bold")
+    save(fig, "16_width_vs_depth_recovery")

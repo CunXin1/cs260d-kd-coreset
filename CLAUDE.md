@@ -114,6 +114,7 @@ Pruning implementation notes:
 - [x] Damage map for 6 models, references, speed on an idle GPU (2:4 gives no speed-up on Windows)
 - [x] Teacher answers (1,000 per capability) for all 6 models; width recovery at 1k / 2k / 4k for all 6
 - [x] Qwen3-8B recipe experiments at 4k: width 20% (0.85), 3 epochs (0.78), LoRA r64 (0.77)
-- [ ] Depth 10% recovery (running, 2026-12-01); allocation-rule comparison on two models
+- [x] Depth 10% recovery at 1k / 2k / 4k for all 6 (recovers 26-52% of the loss vs. 10-31% for width)
+- [ ] Allocation-rule comparison on two models
 - [ ] Vision extension (Yidian Chen)
 - [ ] Recovery curves, analysis, final report (Dec 11)
